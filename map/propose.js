@@ -18,7 +18,7 @@ export class Proposal {
   async add(path, text = '', note = '') { this.put({do: 'add', path, after: whole(text), note}); return this; }
   async remove(path, note = '') {
     const s = {do: 'remove', path, note};
-    if (this.now().has(path)) s.before = await this.text(path);
+    if (this.now().has(path)) s.before = await this.text(path).catch(() => undefined);       // a picture can be taken away, too
     this.put(s); return this;
   }
   async move(path, to, note = '') { this.put({do: 'move', path, to, note}); return this; }
@@ -47,29 +47,29 @@ export class Proposal {
     this.steps.push(s);
   }
 
-  /** what is left when all steps are taken together: [{do, path, from, before, after}], before and after only where the text matters */
+  /** what is left when all steps are taken together: [{do, path, from, before, after}], before and after only where the text matters; no: why it can't stand in a patch */
   async changes() {
-    const now = this.now(), there = new Set(this.world.files.list.map(f => f.path)), old = p => this.old(p), all = [], moved = new Set();
+    const now = this.now(), there = new Set(this.world.files.list.map(f => f.path)), old = p => this.old(p), all = [], as = async (c, more) => { try { all.push({...c, ...await more()}); } catch (x) { all.push({...c, no: x.message}); } }, moved = new Set();
     for (const [path, f] of now) {
       if (f.from === path && f.text === undefined) continue;
       if (there.has(path)) {                                       // the same place holds another text
-        const before = await old(path), after = f.text ?? await old(f.from);
-        if (before !== after) all.push({do: 'edit', path, before, after});
+        await as({do: 'edit', path}, async () => ({before: await old(path), after: f.text ?? await old(f.from)}));
       } else if (f.from !== null && !now.has(f.from) && !moved.has(f.from)) {
         moved.add(f.from);
-        const before = f.text === undefined ? undefined : await old(f.from);
-        all.push({do: 'move', path, from: f.from, ...(before === f.text ? {} : {before, after: f.text})});
-      } else all.push({do: 'add', path, after: f.text ?? await old(f.from)});
+        await as({do: 'move', path, from: f.from}, async () => { const before = f.text === undefined ? undefined : await old(f.from); return before === f.text ? {} : {before, after: f.text}; });
+      } else await as({do: 'add', path}, async () => ({after: f.text ?? await old(f.from)}));
     }
-    for (const p of there) if (!now.has(p) && !moved.has(p)) all.push({do: 'remove', path: p, before: await old(p)});
-    return all.sort((a, b) => a.path < b.path ? -1 : 1);
+    for (const p of there) if (!now.has(p) && !moved.has(p)) await as({do: 'remove', path: p}, async () => ({before: await old(p)}));
+    return all.filter(c => c.do !== 'edit' || c.no || c.before !== c.after).sort((a, b) => a.path < b.path ? -1 : 1);
   }
 
   /** text for `git apply`; save it as a file, copying it by hand can lose line ends */
   async patch() {
     const mode = new Map(this.world.files.list.map(f => [f.path, f.mode === '100755' ? '100755' : '100644'])), out = [];
     for (const s of this.steps) if (s.note) out.push(...`${s.path}: ${s.note}`.split(/\r\n|[\r\n]/).map(l => `# ${l}\n`));
-    for (const c of await this.changes()) {
+    const all = await this.changes();
+    for (const c of all) if (c.no) out.push(...`NOT IN THIS PATCH: ${c.do} ${c.from ? c.from + ' to ' : ''}${c.path} (${c.no})`.split(/\r\n|[\r\n]/).map(l => `# ${l}\n`));
+    for (const c of all) if (!c.no) {
       const a = quoted('a/' + (c.from ?? c.path)), b = quoted('b/' + c.path);
       out.push(`diff --git ${a} ${b}\n`);
       if (c.do === 'add') out.push('new file mode 100644\n');
@@ -79,6 +79,15 @@ export class Proposal {
       if (h) out.push(`--- ${c.do === 'add' ? '/dev/null' : tabbed(a)}\n+++ ${c.do === 'remove' ? '/dev/null' : tabbed(b)}\n`, h);
     }
     return out.join('');
+  }
+
+  /** the same without what already lies changed in the folder (here: true): only what was proposed on the map. An error names what can't stand alone */
+  async alone() {
+    const p = new Proposal(this.world);
+    for (const {here, ...s} of this.steps) if (!here) {
+      try { if (s.before !== undefined && await p.text(s.path) !== s.before) throw 0; p.put(s); } catch { throw new Error(`the change to "${s.path}" builds on something in the folder that is not committed yet`); }
+    }
+    return p;
   }
 
   /** the address of this page with the proposal behind the #, which browsers send to no server */
@@ -119,8 +128,8 @@ export class Proposal {
       else if (s.do === 'add') await fresh.add(path, after, whole(note));
       else if (s.do === 'move') await fresh.move(path, to, whole(note));
       else if (s.do === 'edit' || s.do === 'remove') {
-        const file = fresh.now().has(path), before = file ? await fresh.text(path) : undefined;
-        if (file && mark(before) !== was) throw new Error(`"${path}" is not the same here as where the proposal was made`);
+        const file = fresh.now().has(path), before = file ? await (s.do === 'remove' && was === undefined ? fresh.text(path).catch(() => undefined) : fresh.text(path)) : undefined;
+        if (file && (before === undefined ? was : mark(before)) !== was) throw new Error(`"${path}" is not the same here as where the proposal was made`);
         if (s.do === 'edit') await fresh.edit(path, mended(before, l), whole(note)); else await fresh.remove(path, whole(note));
       } else throw new Error('this link holds a change that nobody can read');
     }

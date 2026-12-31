@@ -16,7 +16,7 @@ The website opens any repository or folder in the browser and shows it as one ne
 
 ## draw.js: from the tree to the map
 - `new NestingMap(canvas, {onSelect(node), onOpen(node)})`; `.show(world)`, `.go(node)`, `.changed(node)`, `.lines(namesOrNull)`, `.marks(proposal)`, `.dim(set | null)`.
-- The whole at once in the beginning; wheel, two fingers and double tap zoom, dragging moves. The closer, the more a box shows: colour, name, sentence, boxes inside, text.
+- The whole at once in the beginning; wheel, two fingers and double tap zoom, dragging moves. Zooming is distance only: at every distance the same things are drawn in the same places, each box as big as what is in it, its name in a strip of its own. How the inside lies comes from `n.lay` = down, right or bag.
 
 ## propose.js: changes that are proposed, not made
 - `new Proposal(world)`; `.edit(path, newText)`, `.add(path, text)`, `.remove(path)`, `.move(path, newPath)`, `.note(path, text)`, `.undo()`, `.list` = `[{do, path, to, before, after, note}]`.

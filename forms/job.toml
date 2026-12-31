@@ -5,4 +5,4 @@ face   = "design"
 
 [draw]
 colour = "#7b2d8e"
-kids   = "flow"
+kids   = "right"

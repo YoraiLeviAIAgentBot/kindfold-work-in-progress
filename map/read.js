@@ -1,12 +1,14 @@
 // From files to a tree: any repository. A folder is a node, a file a node, each class and function in a code file a node.
 // Where Kindfold files lie, they are read by the same rules as in kindfold/read.py, with the forms of that folder.
 import { toml, table, isTable } from './toml.js';
-import { firstOf, headOf, imports, isMarkdown, language, mentions, names, pieces, readable, tested } from './code.js';
-export { fromGitHub, fromPicker, fromInput, fromDrop, address } from './files.js';
+import { around, firstOf, headOf, imports, isMarkdown, language, mentions, names, pieces, readable, tested } from './code.js';
+export { fromGitHub, fromPicker, fromInput, fromDrop, fromLive, address } from './files.js';
+export { readable };
 
 const BIG = 400000, AT_ONCE = 32, FILL = { files: 700, bytes: 8e6 }, FOUND = { imports: '#1f5fbf', mentions: '#7a5c00', names: '#55555f', tests: '#0b6b3a', extends: '#6b2fa0' };
 const listed = v => Array.isArray(v) ? v : v === undefined || v === null || v === '' || isTable(v) && !Object.keys(v).length ? [] : [v];
 const base = p => p.slice(p.lastIndexOf('/') + 1), dirOf = p => p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '', plain = n => n.replace(/[-_]/g, ' ');
+const LAY = { down: 'down', right: 'right', bag: 'bag', list: 'down', flow: 'right', grid: 'bag' };                     // how the inside lies; the last three are the older words
 const lf = s => s.replace(/\r\n?/g, '\n');
 async function pool(L, n, f) { let i = 0; await Promise.all(Array.from({ length: Math.min(n, L.length) }, async () => { while (i < L.length) await f(L[i++]); })); }
 
@@ -126,7 +128,7 @@ class Reader {
 
   concept(n, scope, data, key) {
     n.concept = true; n.scope = scope; n.key = key; n.data = data; n.kind = data.is ?? 'thing'; n.name = data.name ?? plain(key);
-    const k = scope.forms.kinds[n.kind]; n.colour = k?.draw?.colour; n.says = typeof data.promise === 'string' ? data.promise : typeof data.says === 'string' ? data.says : '';
+    const k = scope.forms.kinds[n.kind]; n.colour = k?.draw?.colour; n.lay = LAY[data.draw?.kids ?? k?.draw?.kids]; n.says = typeof data.promise === 'string' ? data.promise : typeof data.says === 'string' ? data.says : '';
   }
   find(c) {
     for (const [n, k] of Object.entries(c.scope.forms.kinds)) {
@@ -184,8 +186,8 @@ class Reader {
     else {
       const lang = language(p), L = t.split('\n'); n.says ||= lang || /\.(ya?ml|toml|cfg|ini|conf|css|sql|proto|tf|nix|make|mk)$|(^|\/)(Makefile|Dockerfile|Containerfile)$/i.test(p) ? headOf(L, lang) : '';
       if (lang) {
-        const twice = new Map(), add = (x, up, at) => { const id = at + x.name, c = (twice.get(id) || 0) + 1; twice.set(id, c); const k = new Node(this.world, `${p}#${id}${c > 1 ? '~' + c : ''}`, x.name, x.kind, up); k.file = p; k.says = x.says; k.bases = x.bases; k.from = x.from + 1; k.to = x.to + 1; const b = L.slice(x.from, x.to + 1).join('\n'); k.size = b.length; k.texts = [[`${base(p)}, line ${k.from}`, b]]; k.got = true; k.loading = Promise.resolve(k); up.kids.push(k); for (const y of x.kids) add(y, k, id + '.'); };
-        for (const x of pieces(t, p)) add(x, n, '');
+        const twice = new Map(), add = (x, up, at) => { const id = at + x.name, c = (twice.get(id) || 0) + 1; twice.set(id, c); const k = new Node(this.world, `${p}#${id}${c > 1 ? '~' + c : ''}`, x.name, x.kind, up); k.file = p; k.says = x.says; k.bases = x.bases; k.from = x.from + 1; k.to = x.to + 1; const b = L.slice(x.from, x.to + 1).join('\n'); k.size = b.length; k.texts = [[`${base(p)}, line ${k.from}`, b]]; k.got = true; k.loading = Promise.resolve(k); up.kids.push(k); for (const y of around(x.kids, L, x.from, x.to)) add(y, k, id + '.'); };
+        for (const x of around(pieces(t, p), L, 0, L.length - 1)) add(x, n, '');
         n.uses = imports(t, p, q => this.sizes.has(q), x => this.ending(x)); for (const q of n.uses) this.link(n, 'imports', q);
       }
     }

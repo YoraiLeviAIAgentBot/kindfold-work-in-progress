@@ -17,6 +17,7 @@ must = []                    # fields without which it isn't one
 [draw]
 as     = "box"               # box, row, steps, chip, hidden
 colour = "#1f5fbf"
+kids   = "bag"             # how its inside lies: down (one below the other), right (one after the other), bag (no order)
 '''
 
 [fields.says]

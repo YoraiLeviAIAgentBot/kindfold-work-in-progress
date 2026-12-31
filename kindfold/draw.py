@@ -100,7 +100,7 @@ def page(world, folders_at='', tried=()):
         if c.kids:
             col = d.get('columns'); w = d.get('kid_width', 230 if deep == 0 else 180)
             st = f' style="grid-template-columns:repeat(auto-fit,minmax(min(100%,max(150px,calc((100% - {9 * (col - 1)}px) / {col}))),1fr))"' if col else f' style="grid-template-columns:repeat(auto-fit,minmax(min(100%,{w}px),1fr))"'
-            ins = f'<div class="kids {q(d.get("kids", "grid"))}"{st}>' + ''.join(box(x, deep + 1) for x in c.kids) + '</div>'
+            ins = f'<div class="kids {q({"down": "list", "right": "flow", "bag": "grid"}.get(d.get("kids", "bag"), d.get("kids")))}"{st}>' + ''.join(box(x, deep + 1) for x in c.kids) + '</div>'
         T = world.templates.get(c.kind)
         if T:                                            # the form brings its own piece of page
             P = {'name': e(c.name), 'kind': e(plain(c.kind)), 'fields': fs, 'links': ls, 'text': tx, 'inside': ins}

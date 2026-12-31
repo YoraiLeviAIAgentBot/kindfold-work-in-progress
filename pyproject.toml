@@ -14,9 +14,10 @@ requires-python = ">=3.11"
 kindfold = "kindfold.__main__:run"
 
 [tool.setuptools]
-packages    = ["kindfold", "kindfold.forms"]
-package-dir = {"kindfold.forms" = "forms"}          # the base forms lie beside the program, and are packed inside it
+packages    = ["kindfold", "kindfold.forms", "kindfold.map"]
+package-dir = {"kindfold.forms" = "forms", "kindfold.map" = "map"}          # the base forms and the map lie beside the program, and are packed inside it
 
 [tool.setuptools.package-data]
 kindfold         = ["*.css", "*.js"]
 "kindfold.forms" = ["*.toml", "*.html"]
+"kindfold.map"   = ["*.html", "*.js", "*.css", "*.json"]

@@ -1,0 +1,7 @@
+is = "part"
+name = "Open"
+promise = "the map of a folder, here or over ssh, with everything not committed yet standing on it as proposed; it follows every change, and changes nothing"
+takes = "where: str"
+calls = "place"
+talks_to = [{ to = "read", says = "where the map lies" }]
+order = 18

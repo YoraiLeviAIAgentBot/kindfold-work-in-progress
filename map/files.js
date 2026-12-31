@@ -2,12 +2,13 @@
 //   Files = {name, at, start, list: [{path, size, mode?}], left: [path], wrong: [[path, what]], cut: was the list cut?, text(path) → Promise<string>}
 
 const CLOSED = new Set(['node_modules', '__pycache__', '.venv', 'venv', '.next', '.nuxt', '.cache', '.tox', '.mypy_cache', '.pytest_cache', '.gradle', '.terraform']);   // made by programs: one closed box each
+export { fromLive } from './live.js';
 const MOST = 60000, QUIET = () => { };
 
 /** the exact text of a file, or an error: nothing is replaced and no first sign swallowed, or a patch would not fit */
-const exact = b => { try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(b); } catch { throw new Error('is not UTF-8 text'); } };
-const tidy = L => L.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
-const shutAt = p => { const L = p.split('/'), i = L.findIndex(x => x === '.git' || CLOSED.has(x)); return i < 0 ? null : L.slice(0, i + 1).join('/'); };
+export const exact = b => { try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(b); } catch { throw new Error('is not UTF-8 text'); } };
+export const tidy = L => L.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+export const shutAt = p => { const L = p.split('/'), i = L.findIndex(x => x === '.git' || CLOSED.has(x)); return i < 0 ? null : L.slice(0, i + 1).join('/'); };
 
 /** owner/repo, or any address of a repository, branch or folder on github.com */
 export function address(s) {
@@ -68,10 +69,10 @@ async function copy(O, ref, start, say) {
   const id = /^[0-9a-f]{40}$/.test(ref), no = { credentials: 'omit', referrerPolicy: 'no-referrer' }, all = 'https://data.jsdelivr.com/v1/packages/gh/';
   const last = ref === 'HEAD' ? (await fetch(`${all}${O}/resolved`, no).then(r => r.json())).version : null, at = `${O}@${encodeURIComponent(last || ref)}`;
   const r = await fetch(`${all}${at}?structure=flat`, no); if (!r.ok) throw new Error(`jsDelivr answered ${r.status}`);
-  const list = [], left = new Set(), wrong = id ? [] : [['', `GitHub's limit for this hour is used up. ` + (last ? `This is the latest release, ${last}, from jsDelivr` : 'This is the copy at jsDelivr; it can be older')]];
+  const list = [], left = new Set(), wrong = id ? [] : [['', `GitHub's limit for this hour is used up. ` + (last ? `This is the latest release, ${last}, from jsDelivr` : 'This is the copy at jsDelivr; it can be older, so a change proposed on it may not fit')]];
   for (const { name, size } of (await r.json()).files) { const path = String(name).slice(1), shut = shutAt(path); if (shut) left.add(shut); else list.push({ path, size: Number(size) || 0 }); }
   return {
-    name: O.split('/')[1], at: `github:${O}${id ? '@' + ref : ''}`, start: start || '', list: tidy(list), left: [...left], wrong, cut: false,
+    name: O.split('/')[1], at: `github:${O}${id ? '@' + ref : ref === 'HEAD' ? '' : '/tree/' + encodeURIComponent(ref)}`, start: start || '', list: tidy(list), left: [...left], wrong, cut: false,
     async text(path) { const f = await fetch(`https://cdn.jsdelivr.net/gh/${at}/${path.split('/').map(encodeURIComponent).join('/')}`, no).catch(() => null); if (!f?.ok) throw new Error(f ? `jsDelivr answered ${f.status}` : 'could not be fetched'); return exact(await f.arrayBuffer()); }
   };
 }

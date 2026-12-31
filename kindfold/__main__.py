@@ -1,10 +1,11 @@
-"""python3 -m kindfold check FOLDER | try FOLDER | draw FOLDER OUT | site OUT | new KIND PATH"""
+"""python3 -m kindfold open WHERE | check FOLDER | try FOLDER | draw FOLDER OUT | site OUT | new KIND PATH"""
 import sys
 if __name__ == '__main__' and sys.path and sys.path[0] != __file__.rsplit('/kindfold/', 1)[0]: sys.path.pop(0)   # python3 -m looks into the current folder first: a json.py lying there would run
 import json, os
 from .read import FORMS, load
 
-HELP = '''python3 -m kindfold check FOLDER       every broken promise, with file and field
+HELP = '''python3 -m kindfold open  WHERE        the map of a folder, host:path or owner/repository in your browser, with everything not committed yet; --no-browser only tells the address; at most five tabs at once
+python3 -m kindfold check FOLDER       every broken promise, with file and field
 python3 -m kindfold draw  FOLDER OUT   one page: OUT/index.html; with --try behind it, what try sees stands in the picture
 python3 -m kindfold site  OUT          the whole of this repository: first page, examples, vocabulary
 python3 -m kindfold try   FOLDER       runs each program against the examples of its idea (runs code from FOLDER)
@@ -78,6 +79,11 @@ def main(a):
         if not all(map(os.path.exists, ('README.md', 'LANGUAGE.md', 'examples'))): print('site draws the repository of kindfold itself, from inside it; for a folder of your own: draw', file=sys.stderr); return 2
         site(a[1], os.getcwd()); return 0
     if a == ['new']: kinds(); return 0
+    if a[:1] == ['open'] and len(a) in (2, 3) and a[2:] in ([], ['--no-browser']):
+        from .live import Trouble, go
+        try: go(a[1], len(a) == 2); return 0
+        except Trouble as x: print(x, file=sys.stderr); return 1
+        except KeyboardInterrupt: return 130
     if len(a) == 3 and a[0] == 'new':
         bad = new(a[1], a[2])
         if bad: print(bad, file=sys.stderr)

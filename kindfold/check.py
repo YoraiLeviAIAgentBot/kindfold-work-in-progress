@@ -3,7 +3,7 @@ import difflib, os, re
 from .read import listed, toml, plain_file
 
 SHOWS = ('text', 'list', 'count', 'pairs', 'files', 'table', 'bars', 'code', 'hidden')
-AS, LINES, KIDS, FACES = ('box', 'row', 'steps', 'chip', 'hidden'), ('arrow', 'line', 'dashed', 'way', 'none'), ('grid', 'flow', 'list'), ('idea', 'design', 'code')
+AS, LINES, KIDS, FACES = ('box', 'row', 'steps', 'chip', 'hidden'), ('arrow', 'line', 'dashed', 'way', 'none'), ('down', 'right', 'bag', 'list', 'flow', 'grid'), ('idea', 'design', 'code')
 EVERYWHERE = {'is', 'name', 'order', 'draw'}            # what every concept may say
 EMPTY = (None, '', [], {})
 REMARK = 'remark'                                       # worth a look, but no broken promise

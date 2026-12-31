@@ -48,7 +48,7 @@ one_of = ["yes", "no"]           # left out: anything
 [draw]
 as     = "box"                   # box, row, steps, chip, hidden
 colour = "#1f5fbf"
-kids   = "grid"                  # how it lays out what lies inside: grid, flow (one after the other), list
+kids   = "bag"                   # how its inside lies: down (one below the other), right (one after the other), bag (things without an order)
 columns = 3                      # at most so many side by side, fewer where it is narrow; left out: as many as fit
 ```
 
@@ -62,7 +62,7 @@ columns = 3                      # at most so many side by side, fewer where it 
 
 **Forms are concepts, too.** `forms/kind.toml`, `link.toml` and `view.toml` say what a form has to say. So the program can check and draw `forms/` like any other folder.
 
-A single concept may have a `[draw]` of its own, too: it changes only what it names. The first folder can say there which question its picture opens with, `opens = "what-comes-first"` (the name of a view); left out, it opens with the first one in order.
+A single concept may have a `[draw]` of its own, too: it changes only what it names, for instance `kids = "down"` for this one alone. The first folder can say there which question its picture opens with, `opens = "what-comes-first"` (the name of a view); left out, it opens with the first one in order.
 
 **Found, not written.** Some concepts lie in a text already, such as the functions in pseudocode. A form can say how to find them; then nobody writes them down twice.
 

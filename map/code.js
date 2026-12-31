@@ -76,6 +76,14 @@ export function pieces(text, path) {
   };
   all.forEach(say); return all;
 }
+const LEAD = /^\s*(\/\/|\*|\/\*|#(?!\s*(include|define|if|end|pragma))|--|@)/, ONLY_ENDS = /^[\s(){}\[\];,]*(end)?[\s;]*$/;
+/** the pieces with the lines around them, in the order of the file: what belongs to no class and no function is a piece, too. A comment right above a piece goes with it; a line that only closes something is left out */
+export function around(kids, lines, from, to) {
+  if (!kids.length) return [];
+  const o = [], rest = (a, b) => { while (a <= b && !lines[a].trim()) a++; while (b >= a && !lines[b].trim()) b--; if (a <= b && !lines.slice(a, b + 1).every(l => l.length < 200 && ONLY_ENDS.test(l))) o.push({ kind: 'lines', name: 'around them', from: a, to: b, says: '', kids: [], bases: [] }); };
+  let at = from; for (const k of kids) { let a = k.from; while (a > at && LEAD.test(lines[a - 1])) a--; rest(at, a - 1); o.push({ ...k, from: Math.max(a, at) }); at = Math.max(at, k.to + 1); }
+  rest(at, to); return o;
+}
 function basesOf(l, name, lang) {                           // the names after "class X(" or "extends", as they are written
   const rest = l.slice(l.indexOf(name) + name.length), m = lang === 'python' ? /^\s*(?:\[[^\]]*\])?\(([^)]*)/.exec(rest) : lang === 'ruby' ? /^\s*<\s*([\w:]+)/.exec(rest) : lang === 'c' ? /^(?:\s*final)?\s*:(?!:)([^{]*)/.exec(rest) : ['javascript', 'java', 'php'].includes(lang) ? /\b(?:extends|implements)\s+([^{]*)/.exec(rest) || lang === 'java' && /^[^:{]*:([^{]*)/.exec(rest) : null;
   return m ? [...new Set(m[1].replace(/<[^>]*>|\([^)]*\)?/g, '').split(/,|\b(?:implements|extends|with|public|private|protected|virtual)\b/).filter(x => !x.includes('=')).map(x => x.trim()).filter(x => /^[A-Za-z_][\w.:]*$/.test(x)))] : [];

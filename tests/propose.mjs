@@ -78,6 +78,15 @@ await p.add('longer', Array.from({length: 3000}, (_, i) => 'line ' + i * 7919).j
 assert.equal(await new Proposal(world(T, 'folder:mine')).issue(), null); n++;
 assert.equal(seen({before: 'a\nb\n', after: 'a\nb\u202e\n'}), '@@ -1,2 +1,2 @@\n a\n-b\n+b⟨202E⟩\n'); assert.equal(Proposal.where('#at=github:some_firm/x@' + 'a'.repeat(40)), 'github:some_firm/x@' + 'a'.repeat(40)); n++;
 const pic = world(T); pic.files.list.push({path: 'p.png', size: 9}); pic.files.text = async p => { if (p === 'p.png') throw new Error('is not UTF-8 text'); return T[p]; };
-await assert.rejects(new Proposal(pic).remove('p.png'), /"p.png" is not/); assert.match(await (await new Proposal(pic).move('p.png', 'q.png')).patch(), /rename to q.png/); n++;
+{ // a picture is taken away: said in the patch, and the rest still applies; a link carries it
+  const p = new Proposal(pic); await p.remove('p.png'); await p.edit('a.txt', 'one\n'); const d = await p.patch(); assert.match(d, /^# NOT IN THIS PATCH: remove p\.png \(.*UTF-8 text\)\n/); assert.equal(applied(T, d)['a.txt'], 'one\n');
+  const l = await p.link('https://x.invalid/'), q = await new Proposal(pic).fromLink(l); assert(!q.now().has('p.png')); assert.equal(await q.patch(), d);
+  await assert.rejects(new Proposal(world({...T, 'p.png': 'text here'})).fromLink(l), /not the same here/); n++;
+  const s = new Proposal(pic); await s.move('p.png', 'q.png'); await s.move('a.txt', 'p.png'); assert.match(await s.patch(), /NOT IN THIS PATCH: edit p\.png/); n++; }
+{ // a folder that is alive: what lies changed in it (here) is left out, unless something proposed builds on it
+  const p = new Proposal(world(T)); await p.edit('a.txt', 'secret\n'); await p.add('key.env', 'secret\n'); for (const s of p.steps) s.here = true; await p.edit('no end', 'mine\n'); p.note('empty', 'why?');
+  const o = await p.alone(), d = await o.patch(); assert.doesNotMatch(d + JSON.stringify(o.list), /secret|here/); assert.equal(applied(T, d)['no end'], 'mine\n'); assert.deepEqual(o.list.map(s => s.do), ['edit', 'note']); assert.equal(p.list.length, 4); n++;
+  await p.edit('a.txt', 'secret\nand mine\n'); await assert.rejects(p.alone(), /"a\.txt" builds on/); n++; }
+assert.match(await (await new Proposal(pic).move('p.png', 'q.png')).patch(), /rename to q.png/); n++;
 const big = Array.from({length: 40000}, (_, i) => 'l' + i + '\n'), t0 = Date.now(), r = new Proposal(world({big: big.join('')})); await r.edit('big', big.map((l, i) => i % 3 ? l : 'x' + l).join('')); await r.patch(); assert(Date.now() - t0 < 5000, 'slow'); n++;
 console.log(n + ' right');

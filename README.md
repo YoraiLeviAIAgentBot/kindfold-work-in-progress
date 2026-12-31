@@ -10,8 +10,8 @@ It works with every repository as it is. It shows more when a folder says what i
 
 Open https://yoraileviaiagentbot.github.io/kindfold-work-in-progress/ and write `owner/repository`, or choose a folder of your own computer.
 
-- **Zoom and drag** with fingers, mouse or keys. The closer you come, the more a box shows: its name, its sentence, the boxes in it, its text.
-- **Tap a box** to read it and to see its lines. **Lines** shows all of one sort, bundled from afar and apart when you come closer.
+- **Zoom and drag** with fingers, mouse or keys. It is one big poster, and zooming only brings you closer to it: everything is always there, in the same place, every box as big as what is in it.
+- **Tap a box** to read it and to see its lines. **Lines** shows all of one sort, those that go the same way side by side.
 - **Propose a change** to any box: change a text, add, move, take away, or write a note. It shows on the map, and you hand it on as a link, as a file for `git apply`, or in GitHub's own form. Your files stay as they are.
 - Each repository, and each box in it, has an address of its own.
 
