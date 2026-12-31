@@ -43,7 +43,7 @@ promise = "everybody comes, and nobody plans alone"
 
 To use it anywhere, not only inside this repository: `pip install .` here, and then `kindfold draw my-folder out`. Take this way for folders of other people, too: `python3 -m` looks for programs in the folder you stand in first, the installed command doesn't.
 
-**Your own folder as a website.** Copy [website-of-your-own-folder.yml](website-of-your-own-folder.yml) into your repository as `.github/workflows/pages.yml` and change the two names at its top. GitHub then checks and draws your folder at every push. This repository is drawn the same way at every push. The file to copy itself has not run on GitHub yet.
+**Your own folder as a website.** Copy [website-of-your-own-folder.yml](website-of-your-own-folder.yml) into your repository as `.github/workflows/pages.yml` and change the one name at its top, that of your folder. GitHub then checks and draws your folder at every push. This repository is drawn the same way at every push. The file to copy itself has not run on GitHub yet.
 
 The whole language is described in [LANGUAGE.md](LANGUAGE.md).
 

@@ -5,6 +5,7 @@ promise = "Notices when a program has died or is stuck, and starts it again."
 started_by = ["start-stop-and-update"]
 how_many = "one for each agent"
 runs_where = "container ada-adapter, as its first program"
+keeps = ["between-adapter-and-its-sound-parts", "between-adapter-and-whoever-starts-it"]
 
 [if_it_dies]
 noticed_by = "start-stop-and-update"

@@ -35,6 +35,16 @@ def fits(value, show):
     if show == 'count' and not isinstance(value, (list, dict)): return 'is counted, so it has to be a list'
 
 
+def misspelt(rows):
+    """(row, its field, the field meant) where one row says twise and lacks the twice that every other row has"""
+    for i, row in enumerate(rows, 1):
+        others = [r for r in rows if r is not row]
+        if not others or not all(isinstance(r, dict) for r in rows): return
+        for x in row:
+            m = difflib.get_close_matches(x, [y for y in others[0] if y not in row and all(y in r for r in others)], 1, 0.7)
+            if m and not any(x in r for r in others) and (len(rows) > 2 or i == 2): yield i, x, m[0]
+
+
 def concepts(w):
     for c in w.all():
         f, k = file_of(c), w.kinds.get(c.kind)
@@ -54,6 +64,7 @@ def concepts(w):
             if n not in fields: yield f, n, f'the form {c.kind} knows no such field{near(n, [*fields, *w.links])}', REMARK; continue
             bad = fits(v, fields[n].get('show', 'text'))
             if bad: yield f, n, bad
+            for i, x, y in misspelt(v) if fields[n].get('show') == 'table' and not bad else (): yield f, f'{n}.{x}', f'stands only in row {i}; is "{y}" meant, as in the others?', REMARK
             may = fields[n].get('one_of')
             if may and v not in may: yield f, n, f'"{v}" is none of: {", ".join(may)}'
         crooked = set()

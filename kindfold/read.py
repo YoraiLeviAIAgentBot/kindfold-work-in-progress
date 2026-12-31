@@ -39,7 +39,7 @@ class World:
         self.templates = {}                              # forms/part.html: how a kind is drawn, when a shape isn't enough
         for at in reversed(forms):
             for f in self._own(at):
-                if f.endswith('.html'): self.templates[f[:-5]] = words(os.path.join(at, f))
+                if f.endswith('.html'): self.templates[f[:-5]] = self._text(os.path.join(at, f))
         self.root = self._read(folder, '', None)
         self.by = {}
         for c in self.all(): self.by.setdefault(c.key, []).append(c)
@@ -56,13 +56,19 @@ class World:
         """what lies in this folder itself. A symbolic link isn't followed: it could bring a file from anywhere into the page"""
         L = sorted(os.listdir(p)); away = {f for f in L if os.path.islink(os.path.join(p, f))}
         if say is not None: self.wrong += [(say + f, 'is a symbolic link; links are not followed') for f in sorted(away)]
-        return [f for f in L if f not in away]
+        odd = {f for f in L if f not in away and not os.path.isfile(os.path.join(p, f)) and not os.path.isdir(os.path.join(p, f))}
+        if say is not None: self.wrong += [(say + f, 'is neither a file nor a folder') for f in sorted(odd)]      # a pipe, a device: reading it might never end
+        return [f for f in L if f not in away | odd]
+
+    def _text(self, p):
+        try: return words(p)
+        except UnicodeDecodeError: self.wrong.append((p, 'is not UTF-8 text')); return ''
 
     def _read(self, p, rel, up):
         names = self._own(p, rel + '/' if rel else '')
         d = toml(os.path.join(p, 'about.toml'), self.wrong) or {} if 'about.toml' in names else {}
         md = sorted((f for f in names if f.endswith('.md')), key=lambda f: (f != 'README.md', f))
-        c = Concept(rel, os.path.basename(os.path.abspath(p)), d, [(f, words(os.path.join(p, f))) for f in md], up)
+        c = Concept(rel, os.path.basename(os.path.abspath(p)), d, [(f, self._text(os.path.join(p, f))) for f in md], up)
         own = set()
         for f in names:
             q, r = os.path.join(p, f), (rel + '/' if rel else '') + f
@@ -184,6 +190,7 @@ def toml(p, wrong):
     try:
         with open(p, 'rb') as f: return tomllib.load(f)
     except tomllib.TOMLDecodeError as e: wrong.append((p, f'cannot be read: {e}'))
+    except UnicodeDecodeError: wrong.append((p, 'is not UTF-8 text'))
     except FileNotFoundError: pass
 
 

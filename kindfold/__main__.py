@@ -25,14 +25,16 @@ def forms_for(path):
 def kinds():
     w = forms_for('x')
     for what, L in (('kinds', w.kinds), ('links: a field that names another concept', w.links), ('views: a question to all of them', w.views)):
-        print(f'\n{what}')
-        for n, d in sorted(L.items()): print(f'  {n:14} {d.get("says") or d.get("asks", "")}')
+        print(f'\n{what}'); wide = max(map(len, L), default=0)
+        for n, d in sorted(L.items()): print(f'  {n:{wide}}  {d.get("says") or d.get("asks", "")}')
     print('\nkindfold new KIND PATH makes one; kindfold new kind forms/NAME.toml makes a new kind (or link, or view)')
 
 
 def new(kind, path):
     w = forms_for(path)
-    if kind not in w.kinds: return f'no form is called "{kind}"; kindfold new shows all of them'
+    if kind not in w.kinds:
+        from .check import near
+        return f'no form is called "{kind}"{near(kind, w.kinds) or "."} kindfold new shows all of them'
     k = w.kinds[kind]; f = path if path.endswith('.toml') else os.path.join(path, 'about.toml')
     if os.path.exists(f): return f'{f} is there already; nothing was written'
     empty = {'list': '[]', 'table': '[]', 'bars': '[]', 'count': '[]', 'pairs': '{}', 'files': '{}'}
@@ -68,7 +70,9 @@ def main(a):
         return 1 if n['wrong'] else 0
     if len(a) in (3, 4) and a[0] == 'draw' and a[3:] in ([], ['--try']):
         from .draw import draw
-        w = draw(a[1], a[2], run=len(a) == 4); print(f'{os.path.join(a[2], "index.html")}: {sum(1 for _ in w.all())} concepts'); return 0
+        w = draw(a[1], a[2], run=len(a) == 4)
+        for f, what in w.wrong: print(f'left out: {os.path.relpath(f, a[1]) if os.path.isabs(f) or f.startswith(a[1]) else f}: {what}', file=sys.stderr)
+        print(f'{os.path.join(a[2], "index.html")}: {sum(1 for _ in w.all())} concepts'); return 0
     if len(a) == 2 and a[0] == 'site':
         from .site import site
         if not all(map(os.path.exists, ('README.md', 'LANGUAGE.md', 'examples'))): print('site draws the repository of kindfold itself, from inside it; for a folder of your own: draw', file=sys.stderr); return 2

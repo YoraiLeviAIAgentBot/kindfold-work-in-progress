@@ -1,9 +1,9 @@
 # Copy this to .github/workflows/pages.yml in the repository that holds your folder.
-# Change the two names at the top. Then, on GitHub: Settings, Pages, Source: "GitHub Actions".
+# Change the one name at the top. Then, on GitHub: Settings, Pages, Source: "GitHub Actions".
 name: draw my folder
 env:
-  FOLDER: my-folder                                              # the folder with your first about.toml
-  KINDFOLD: git+https://github.com/WHO-HAS-IT/kindfold           # where kindfold lies
+  FOLDER: my-folder                                              # change this: the folder with your first about.toml
+  KINDFOLD: git+https://github.com/YoraiLeviAIAgentBot/kindfold-work-in-progress
 on:
   push:
     branches: [main]

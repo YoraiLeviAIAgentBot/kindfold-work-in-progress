@@ -5,6 +5,12 @@ made_with = ["Python", "SQLite"]
 status = "planned"
 promise = "Nothing that was said is lost without a sign, and what is judgment stays with the agent."
 order = 1
+keeps = [
+  "between-adapter-and-harness",
+  "between-adapter-and-room",
+  "between-adapter-and-speech-products",
+  "between-adapter-and-whoever-starts-it",
+]
 tests = [
   "ring_to_inside",
   "unclear_before_step",

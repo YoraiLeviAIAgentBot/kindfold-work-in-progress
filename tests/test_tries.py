@@ -32,6 +32,9 @@ class Tries(unittest.TestCase):
 
     def test_a_language_without_a_form(self): self.assertEqual(self.seen('x', end='.zig'), [('not tried', 'no form says how double.zig is called')])
 
+    def test_a_misspelt_field_is_named(self):
+        (r, w), = self.seen('def double(n): return 2 * n', IDEA.replace('twice = -2', 'twise = -2')); self.assertEqual(r, 'not tried'); self.assertIn('twise instead of twice', w)
+
     # five ways in which it was fooled
     def test_always_the_same_and_a_list_at_the_end(self):
         self.assertEqual(self.seen('import atexit\natexit.register(print, "[]")\ndef double(n): return 99')[0][0], 'wrong')

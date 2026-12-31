@@ -6,6 +6,7 @@ started_by = ["the-person-who-installs-it"]
 how_many = "one for each big model; none if no big model is used"
 runs_where = "beside the containers, in an image of its own"
 made_by_others = true
+no_contract = "the maker’s own way of talking; behind_gate.py turns it into ours"
 
 [if_it_dies]
 noticed_by = "waiting-line-for-big-speech-models"

@@ -131,6 +131,7 @@ def page(world, folders_at='', tried=()):
             W += [[a, b, n, N[id(c)], col, i + 1] for i, (a, b) in enumerate(zip(S, S[1:]))]
     data = {'views': V, 'edges': W, 'links': {n: l.get('draw', {}) for n, l in world.links.items()}}
     used = sorted({c.kind for c in world.all()})
+    lkey = ''.join(f'<span class="key" style="--c:{q(l.get("draw", {}).get("colour", "#16161a"))}"><b>{e(plain(n))} →</b> {e(l.get("says", ""))}</span>' for n, l in {n: l for _, n, l, _, _ in E}.items())
     key = ''.join(f'<span class="key" style="--c:{q(world.kinds[k].get("draw", {}).get("colour", "#55555f"))}"><b>{e(plain(k))}</b> {e(world.kinds[k].get("says", ""))}</span>' for k in used if k in world.kinds)
     r = world.root
     buttons = ''.join(f'<button data-v="{i}">{e(v["asks"])}</button>' for i, v in enumerate(V)) 
@@ -141,6 +142,7 @@ def page(world, folders_at='', tried=()):
             + (f'<div class="bar"><b>Show lines:</b> {lines}</div>' if lines else '') +
             '<div class="bar"><button data-z="1.3">+ bigger</button><button data-z="0.77">− smaller</button><button data-z="0">all of it</button><button data-z="-1">readable</button> <span>Tap a box to stand in front of it and see its lines. Tap small print to read it.</span></div>'
             f'<div id="view"><div id="page"><svg id="over"></svg>{box(r, 0)}</div></div><h2>The kinds in this picture</h2><div class="keys">{key}</div>'
+            + (f'<h2>The lines in this picture</h2><div class="keys">{lkey}</div>' if lkey else '') +
             f'<script>{script}</script></html>')
 
 

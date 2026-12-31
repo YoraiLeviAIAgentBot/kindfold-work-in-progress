@@ -37,6 +37,10 @@ class Rules(Folder):
     def test_must(self): self.rule(OVEN, {'oven.toml': 'is = "part"\npromise = ""'}, 'oven.toml', 'promise')
     def test_field_is_known(self): self.rule(OVEN, {'oven.toml': 'is = "part"\npromise = "gets hot"\npromize = "x"'}, 'oven.toml', 'promize', True)
 
+    def test_misspelt_in_a_table(self):
+        x = 'is = "idea"\npromise = "x"\nexamples = [{ n = 2, twice = 4 }, { n = 3, %s = 6 }]'
+        self.rule({'double.toml': x % 'twice'}, {'double.toml': x % 'twise'}, 'double.toml', 'examples.twise', True)
+
     def test_must_alone_makes_a_field_known(self):
         f = {'forms/plant.toml': RECIPE + 'must = ["water"]'}; x = 'is = "plant"\npromise = "x"\n'
         self.rule({**f, 'fern.toml': x + 'water = "daily"'}, {**f, 'fern.toml': x}, 'fern.toml', 'water')
@@ -112,6 +116,10 @@ class Commands(unittest.TestCase):
         self.assertEqual(self.run_('new', 'prat', os.path.join(tempfile.gettempdir(), 'never-written'))[0], 1)
         code, says = self.run_('new'); self.assertEqual(code, 0)
         for x in ('part', 'talks_to', 'What is there?'): self.assertIn(x, says)
+
+    def test_new_says_what_may_be_meant(self):
+        from kindfold.__main__ import new
+        self.assertIn('is "idea" meant?', new('ida', 'x.toml'))
 
     def test_new_leaves_strange_forms_alone(self):
         with tempfile.TemporaryDirectory() as t:

@@ -29,10 +29,30 @@ class Safe(unittest.TestCase):
         self.put('secret.txt', 'SECRET'); self.put('secret.toml', 'is = "thing"\npromise = "SECRET"\n'); os.symlink(self.t + '/secret.txt', self.f + '/a.txt'); os.symlink(self.t + '/secret.toml', self.f + '/b.toml'); os.symlink(self.f, self.f + '/again')
         w, s = self.page(); self.assertNotIn('SECRET', s); self.assertEqual({f for f, _ in w.wrong}, {'a.txt', 'b.toml', 'again'})
 
+    def test_a_pipe_is_never_opened(self):
+        os.mkfifo(self.t + '/outside.svg')
+        for f in ('note.md', 'forms/odd.toml', 'thing.toml', 'body.py', 'p.svg'): os.mkfifo(self.f + '/' + f)
+        self.put('folder/README.md', '![p](../outside.svg)\n![q](p.svg)\n')
+        o = subprocess.run([sys.executable, '-B', '-m', 'kindfold', 'draw', self.f, self.t + '/out'], env={**os.environ, 'PYTHONPATH': HERE}, cwd=HERE, capture_output=True, text=True, timeout=10)
+        self.assertEqual(o.returncode, 0); self.assertIn('note.md: is neither a file nor a folder', o.stderr)
+
     def test_python_m_inside_the_folder_runs_nothing_of_it(self):
         self.put('folder/json.py', 'print("IT RAN")'); self.put('folder/tomllib.py', 'print("IT RAN")')
         o = subprocess.run([sys.executable, '-B', '-m', 'kindfold', 'check', '.'], cwd=self.f, env={**os.environ, 'PYTHONPATH': HERE}, capture_output=True, text=True)
         self.assertNotIn('IT RAN', o.stdout + o.stderr); self.assertIn('no broken promise', o.stdout)
+
+
+class Broken(unittest.TestCase):
+    def test_what_cannot_be_read_is_named_and_the_rest_drawn(self):
+        from kindfold.__main__ import main
+        with tempfile.TemporaryDirectory() as t:
+            F = {'about.toml': b'is = "thing"\npromise = "x"\n', 'note.md': 'café'.encode('latin-1'), 'old.toml': 'is = "thing"\npromise = "café"'.encode('latin-1'), 'oops.toml': b'is = ', 'pic.md': b'![p](p.svg)\n![q](q.svg)', 'p.svg': 'é<svg>'.encode('latin-1'), 'q.svg': b'no picture', 'good.toml': b'is = "thing"\npromise = "still here"\n'}
+            for f, b in F.items():
+                with open(os.path.join(t, f), 'wb') as o: o.write(b)
+            for what in (['check', t], ['draw', t, os.path.join(t, '.out')]):
+                with contextlib.redirect_stdout(io.StringIO()) as o, contextlib.redirect_stderr(o): main(what)
+                for f in ('note.md: ', 'old.toml: ', 'oops.toml: '): self.assertIn(f, o.getvalue())
+            self.assertIn('still here', words(os.path.join(t, '.out', 'index.html')))
 
 
 if __name__ == '__main__': unittest.main()

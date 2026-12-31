@@ -25,6 +25,14 @@ def split(examples, takes):
     return L
 
 
+def odd(examples):
+    """the first example whose fields are not those of the one before it, such as twise beside twice; or None"""
+    for i, (a, b) in enumerate(zip(examples, examples[1:]), 2):
+        if isinstance(a, dict) and isinstance(b, dict) and a.keys() != b.keys():
+            says = lambda x, y: ', '.join(k for k in x if k not in y) or 'nothing more'
+            return f'example {i} has other fields than example {i - 1}: {says(b, a)} instead of {says(a, b)}'
+
+
 def same(a, b):
     """2 and 2.0 are the same, 1 and true are not"""
     if isinstance(a, bool) or isinstance(b, bool): return a is b
@@ -77,6 +85,7 @@ def one(world, c, examples, techs):
     if E is None and in_words(examples): return NOT, IN_WORDS
     f, tech, why = program(c, techs)
     if why: return NOT, why
+    if odd(examples): return NOT, odd(examples)
     if E is None: return NOT, f'“takes” says {c.data.get("takes") or "nothing"}, and that doesn’t leave exactly one value of each example to come out'
     try: json.dumps(E)
     except TypeError: return NOT, 'an example holds something that can’t be handed over, such as a date'

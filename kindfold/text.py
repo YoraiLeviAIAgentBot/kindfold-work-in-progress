@@ -27,8 +27,12 @@ def md(txt,base,root=None):
             B[-1][1].append('<table style="border-collapse:collapse;width:100%;color:#16161a">'+(b(T[0],'th')+''.join(b(r,'td') for r in T[2:]) if hd else ''.join(b(r,'td') for r in T))+'</table>'); i=j; continue
         elif (m:=re.match(r'!\[[^\]]*\]\(([^)]+)\)\s*$',l)):
             f=os.path.realpath(os.path.join(base,m[1])); home=os.path.realpath(root or base)      # only pictures out of the drawn folder
-            if f.startswith(home+os.sep) and os.path.isfile(f) and f.endswith('.svg'):
-                s=open(f,encoding='utf8').read(); s=s[s.index('<svg'):]; B[-1][1].append('<div style="margin:6px 0">'+re.sub(r'<svg ','<svg style="max-width:100%;height:auto" ',s,1)+'</div>')
+            v=''
+            if f.startswith(home+os.sep) and f.endswith('.svg') and os.path.isfile(f):      # ask first, then open: a pipe would never end
+                try:
+                    with open(f,encoding='utf8') as o: v=o.read()
+                except (OSError,UnicodeDecodeError): pass
+            if '<svg' in v: B[-1][1].append('<div style="margin:6px 0">'+re.sub(r'<svg\b','<svg style="max-width:100%;height:auto"',v[v.index('<svg'):],count=1)+'</div>')
             else: B[-1][1].append(f'<div style="background:#b3261e;color:#fff;padding:4px 8px"><b>can’t be drawn:</b> {e(m[1])}</div>')
         elif re.match(r'\s*[-*] ',l): B[-1][1].append(f'<div style="padding-left:14px">· {inl(re.sub(r"^ *[-*] ","",l))}</div>')
         elif l.strip(): B[-1][1].append(f'<div style="margin:4px 0">{inl(l)}</div>')
