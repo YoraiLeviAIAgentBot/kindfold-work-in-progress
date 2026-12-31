@@ -33,7 +33,7 @@ function answer(world, v, n) {
       const L = Object.keys(a.scope.forms.links).flatMap(l => listed(a.data[l])).filter(table).flatMap(x => listed(x[f])); if (L.length) return [L, a];
     }
     if (v.words?.length) { const L = withWords(v.words, a); if (L.length) return [L, a]; }
-    if (v.back) { const L = [...new Set(world.nodes.filter(k => k.links.some(l => l.name === v.back && l.to === a)).map(k => k.name))]; if (L.length) return [L, a]; }
+    if (v.back) { const L = [...new Set([...walk(world.root)].filter(k => k.links.some(l => l.name === v.back && l.to === a)).map(k => k.name))]; if (L.length) return [L, a]; }
   }
   return null;
 }

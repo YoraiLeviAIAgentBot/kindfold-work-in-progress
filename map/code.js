@@ -32,9 +32,9 @@ export function sentence(s) {
 
 /** the first plain sentence of a Markdown text: no heading, badge, table, list or code */
 export function firstOf(md) {
-  const t = md.replace(/^\ufeff?---\n[\s\S]*?\n---\n/, '').replace(/<!--[\s\S]*?-->/g, '').replace(/^(```|~~~)[\s\S]*?^\1.*$/gm, '').replace(/^.+\n(=+|-{3,})[ \t]*$/gm, '');
-  for (const b of t.split(/\n[ \t]*\n/)) {
-    const L = b.split('\n').filter(l => !/^\s*(#|\||!\[|\[!|\[[^\]]+\]:|[-*+] |\d+[.)] |```|:::|=|\.\. |:\w+:|import |export )/.test(l) && !/^\s{4}/.test(l)).join(' ')
+  const t = md.slice(0, 20000).replace(/^\ufeff?---\n[\s\S]*?\n---\n/, '').replace(/<!--[\s\S]*?-->/g, '').replace(/^(```|~~~)[\s\S]*?^\1.*$/gm, '').replace(/^.+\n(=+|-{3,})[ \t]*$/gm, '');
+  for (const b of t.split(/\n[ \t]*\n/).slice(0, 80)) {
+    const L = b.slice(0, 1500).split('\n').filter(l => !/^\s*(#|\||!\[|\[!|\[[^\]]+\]:|[-*+] |\d+[.)] |```|:::|=|\.\. |:\w+:|import |export )/.test(l) && !/^\s{4}/.test(l)).join(' ')
       .replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\[([^\]]*)\]\[[^\]]*\]/g, '$1').replace(/<[^>]+>/g, ' ').replace(/^\s*>\s?/, '').replace(/`([^`<]+) ?<[^>]*>`_+/g, '$1').replace(/\*\*|__|`/g, '').replace(/&nbsp;/g, ' ').trim();
     if (/\p{L}{2,}\P{L}+\p{L}+\P{L}+\p{L}+/u.test(L)) return sentence(L);
   }
@@ -65,7 +65,7 @@ export function pieces(text, path) {
     for (const [r, kind] of rx) {
       const m = r.exec(l); if (!m || WORDS.has(m[2])) continue;
       const up = stack[stack.length - 1]; if (up && up.kind === 'function' && kind === 'function' && lang !== 'python') return;            // helpers inside a function stay in its text
-      const p = { kind, name: m[2], from: i, to: i, w, kids: [], says: '' }; (up ? up.kids : all).push(p); stack.push(p); break;
+      const p = { kind, name: m[2], from: i, to: i, w, kids: [], says: '', bases: kind === 'class' ? basesOf(l, m[2], lang) : [] }; (up ? up.kids : all).push(p); stack.push(p); break;
     }
   });
   while (stack.length) close(lines.length - 1);
@@ -76,9 +76,13 @@ export function pieces(text, path) {
   };
   all.forEach(say); return all;
 }
+function basesOf(l, name, lang) {                           // the names after "class X(" or "extends", as they are written
+  const rest = l.slice(l.indexOf(name) + name.length), m = lang === 'python' ? /^\s*(?:\[[^\]]*\])?\(([^)]*)/.exec(rest) : lang === 'ruby' ? /^\s*<\s*([\w:]+)/.exec(rest) : lang === 'c' ? /^(?:\s*final)?\s*:(?!:)([^{]*)/.exec(rest) : ['javascript', 'java', 'php'].includes(lang) ? /\b(?:extends|implements)\s+([^{]*)/.exec(rest) || lang === 'java' && /^[^:{]*:([^{]*)/.exec(rest) : null;
+  return m ? [...new Set(m[1].replace(/<[^>]*>|\([^)]*\)?/g, '').split(/,|\b(?:implements|extends|with|public|private|protected|virtual)\b/).filter(x => !x.includes('=')).map(x => x.trim()).filter(x => /^[A-Za-z_][\w.:]*$/.test(x)))] : [];
+}
 function inText(lines) {                                    // lines of Python that lie inside a long text
   const o = new Set(); let q = null;
-  lines.forEach((l, i) => { if (q) o.add(i); for (const m of l.matchAll(/"""|'''|(?<q>["'])(?:\\.|(?!\k<q>).)*\k<q>|#.*/g)) { if (q) { if (m[0].includes(q)) q = null; } else if (m[0] === '"""' || m[0] === "'''") q = m[0]; } });
+  lines.forEach((l, i) => { if (q) o.add(i); for (const m of l.matchAll(l.length > 2000 ? /"""|'''/g : /"""|'''|(?<q>["'])(?:\\.|(?!\k<q>)[^\\])*\k<q>|#.*/g)) { if (q) { if (m[0].includes(q)) q = null; } else if (m[0] === '"""' || m[0] === "'''") q = m[0]; } });
   return o;
 }
 
@@ -91,7 +95,7 @@ export function imports(text, path, there, ends) {
     const mod = (base, name) => { const p = at(base, name.replace(/\./g, '/')); return p === null ? [] : [p + '.py', p + '/__init__.py', p + '.pyi']; };
     const find = name => { for (let i = dir.length; i >= 0; i--) if (first(mod(dir.slice(0, i), name))) return true; const L = name.includes('.') ? ends(name.replace(/\./g, '/') + '.py').concat(ends(name.replace(/\./g, '/') + '/__init__.py')) : []; return L.length === 1 && first(L); };
     for (const m of all(/^[ \t]*import[ \t]+([^\n#;]+)/gm)) for (const x of m[1].split(',')) { let n = x.trim().split(/\s+as\s+/)[0]; if (!/^[\w.]+$/.test(n)) continue; while (!find(n) && n.includes('.')) n = n.slice(0, n.lastIndexOf('.')); }
-    for (const m of all(/^[ \t]*from[ \t]+(\.*)([\w.]*)[ \t]+import[ \t]+(\([^)]*\)|[^\n#;]+)/gm)) {
+    for (const m of all(/^[ \t]*from[ \t]+(\.*)([\w.]*)[ \t]+import[ \t]+(\([^()]{0,8000}\)|[^\n#;]+)/gm)) {
       const names = m[3].replace(/[()]|#.*/g, ' ').split(',').map(x => x.trim().split(/\s+/)[0]).filter(x => /^\w+$/.test(x)), base = m[1] ? dir.slice(0, dir.length - m[1].length + 1) : null; if (m[1].length - 1 > dir.length) continue;
       let whole = false; for (const n of names) { const q = m[2] ? m[2] + '.' + n : n; if (base ? !first(mod(base, q)) : !find(q)) whole = true; }
       if (whole || !names.length) { if (!base) find(m[2]); else if (m[2]) first(mod(base, m[2])); else first([[...base, '__init__.py'].join('/')]); }
@@ -101,23 +105,46 @@ export function imports(text, path, there, ends) {
       const p = at(dir, m[2].split(/[?#]/)[0]); if (p === null) continue; const b = p.replace(/\.(m|c)?jsx?$/, '');
       first([p, ...['.ts', '.tsx', '.js', '.jsx', '.mjs', '.mts', '.vue', '.svelte', '.json'].flatMap(e => [p + e, b + e]), ...['ts', 'tsx', 'js', 'jsx', 'mjs'].map(e => (p ? p + '/' : '') + 'index.' + e)]);
     }
-  } else if (lang === 'c') { for (const m of all(/^\s*#\s*(?:include|import)\s*"([^"\n]+)"/gm)) { if (!first([at(dir, m[1])])) { const L = ends(m[1]); if (L.length === 1) first(L); } } }
-  else if (lang === 'java') { for (const m of all(/^\s*import\s+(?:static\s+)?([\w.]+)/gm)) { let p = m[1].replace(/\./g, '/'); for (let n = 0; n < 2 && p.includes('/'); n++, p = p.slice(0, p.lastIndexOf('/'))) { const L = ends(p + '.' + ending(path)); if (L.length === 1) { first(L); break; } } } }
-  else if (lang === 'rust') { const f = path.split('/').pop(), base = ['mod.rs', 'lib.rs', 'main.rs'].includes(f) ? dir : [...dir, f.replace(/\.rs$/, '')]; for (const m of all(/^\s*(?:pub(?:\([^)]*\))?\s+)?mod\s+(\w+)\s*;/gm)) first([[...base, m[1] + '.rs'].join('/'), [...base, m[1], 'mod.rs'].join('/')]); }
-  else if (lang === 'ruby') { for (const m of all(/^\s*require_relative\s+["']([^"'\n]+)["']/gm)) first([at(dir, m[1]) + '.rb', at(dir, m[1])]); }
-  else if (lang === 'php') { for (const m of all(/\b(?:require|include)(?:_once)?\b[^;\n]*?["']\/?([\w./-]+\.php)["']/g)) first([at(dir, m[1])]); }
-  else if (lang === 'shell') { for (const m of all(/^\s*(?:source|\.|bash|sh)\s+["']?(?:\$\{?\w+\}?\/)?([\w./-]+)/gm)) first([at(dir, m[1]), m[1]]); }
+  } else if (lang === 'c') { for (const m of all(/^[ \t]*#\s*(?:include|import)\s*"([^"\n]+)"/gm)) { if (!first([at(dir, m[1])])) { const L = ends(m[1]); if (L.length === 1) first(L); } } }
+  else if (lang === 'java') { for (const m of all(/^[ \t]*import\s+(?:static\s+)?([\w.]+)/gm)) { let p = m[1].replace(/\./g, '/'); for (let n = 0; n < 2 && p.includes('/'); n++, p = p.slice(0, p.lastIndexOf('/'))) { const L = ends(p + '.' + ending(path)); if (L.length === 1) { first(L); break; } } } }
+  else if (lang === 'rust') { const f = path.split('/').pop(), base = ['mod.rs', 'lib.rs', 'main.rs'].includes(f) ? dir : [...dir, f.replace(/\.rs$/, '')]; for (const m of all(/^[ \t]*(?:pub(?:\([^)]*\))?\s+)?mod\s+(\w+)\s*;/gm)) first([[...base, m[1] + '.rs'].join('/'), [...base, m[1], 'mod.rs'].join('/')]); }
+  else if (lang === 'ruby') { for (const m of all(/^[ \t]*require_relative\s+["']([^"'\n]+)["']/gm)) first([at(dir, m[1]) + '.rb', at(dir, m[1])]); }
+  else if (lang === 'php') { for (const m of all(/\b(?:require|include)(?:_once)?\b[^;\n]{0,200}?["']\/?([\w./-]+\.php)["']/g)) first([at(dir, m[1])]); }
+  else if (lang === 'shell') { for (const m of all(/^[ \t]*(?:source|\.|bash|sh)\s+["']?(?:\$\{?\w+\}?\/)?([\w./-]+)/gm)) first([at(dir, m[1]), m[1]]); }
   return [...o];
 }
 
 /** the files and folders here that a Markdown text links to */
 export function mentions(text, path, there) {
   const dir = path.split('/').slice(0, -1), o = new Set();
-  for (const m of text.replace(/^(```|~~~)[\s\S]*?^\1.*$/gm, '').matchAll(/\]\(\s*<?([^)\s>]+)>?(?:\s+["'(][^)]*)?\)|^\[[^\]]+\]:\s*(\S+)|(?:href|src)="([^"]+)"/gm)) {
+  for (const m of text.replace(/^(```|~~~)[\s\S]*?^\1.*$/gm, '').matchAll(/\]\(\s{0,9}<?([^)\s>]{1,500})>?(?:\s{1,9}["'(][^)]{0,300})?\)|^\[[^\]]{1,300}\]:[ \t]{0,9}(\S{1,500})|(?:href|src)="([^"]{1,500})"/gm)) {
     let u = (m[1] || m[2] || m[3]).split(/[?#]/)[0]; if (!u || /^[a-z][\w+.-]*:|^\/\//i.test(u)) continue;
     try { u = decodeURIComponent(u); } catch { continue; }
     const L = u[0] === '/' ? [] : [...dir]; let out = false; for (const x of u.split('/')) { if (x === '..') { if (!L.length) out = true; L.pop(); } else if (x && x !== '.') L.push(x); }
     const p = L.join('/'); if (!out && p !== path && there(p)) o.add(p);
   }
   return [...o];
+}
+
+/** the files and folders whose path is written out in a text, in a script, a workflow, a setting: only where it exists here, and only with a / in it */
+export function names(text, path, there) {
+  const dir = path.includes('/') ? path.slice(0, path.lastIndexOf('/') + 1) : '', o = new Set();
+  for (const m of text.slice(0, 400000).matchAll(/[\w.@+\/:-]+/g)) {                     // whole words, and only then a look inside: a long one costs no more than its length
+    if (m[0].length > 1000 || !m[0].includes('/') || m[0].includes('//')) continue;                                     // // stands in a web address
+    for (const u of m[0].split(':')) {
+      const p = u.replace(/^(?:\.?\/)+/, '').replace(/[./]+$/, ''); if (!p.includes('/')) continue;
+      for (const q of [p, dir + p]) if (q !== path && there(q)) { o.add(q); break; }
+    }
+  }
+  return [...o];
+}
+
+const dirs = p => p.split('/').slice(0, -1), PLAIN = new Set('src lib libs js ts test tests spec specs __tests__ unit integration main java app packages pkg internal'.split(' '));
+/** the file that a test is about, by the name every test runner uses: test_x.py, x.test.js, x_test.go, XTest.java. Only if exactly one fits, and
+    something besides the name speaks for it: it lies in the same folder, the test uses it, or both lie in folders of one name */
+export function tested(path, ends, uses) {
+  const f = path.slice(path.lastIndexOf('/') + 1), e = ending(path), b = f.slice(0, f.length - e.length - 1), m = /^test[_-](.+)$/i.exec(b) || /^(.+?)[._-](?:test|tests|spec)$/i.exec(b) || /^(.+)(?:Tests?|Spec)$/.exec(b) || /^Test(.+)$/.exec(b);
+  if (!m || !language(path)) return null;
+  const L = [...new Set([e, ...(language(path) === 'javascript' ? ['js', 'ts', 'jsx', 'tsx', 'mjs', 'vue', 'svelte'] : [])])].flatMap(x => ends(`${m[1]}.${x}`)).filter(p => p !== path && (dirs(p).join('/') === dirs(path).join('/') || uses.has(p) || dirs(p).some(x => !PLAIN.has(x) && dirs(path).includes(x)))); if (L.length < 2) return L[0] || null;
+  const A = path.split('/'), near = p => { const B = p.split('/'); let i = 0; while (i < B.length && A[i] === B[i]) i++; return i; }, S = L.map(p => [near(p), p]).sort((a, b) => b[0] - a[0]); return S[0][0] > S[1][0] ? S[0][1] : null;
 }

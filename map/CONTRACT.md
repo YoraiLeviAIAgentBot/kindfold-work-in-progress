@@ -26,5 +26,5 @@ The website opens any repository or folder in the browser and shows it as one ne
 - Nothing is ever written into the opened folder.
 
 ## index.html and app.js: the page around it
-- Every foreign text goes in by textContent or onto the canvas, never as HTML. The page may talk only to itself, api.github.com and raw.githubusercontent.com.
+- Every foreign text goes in by textContent or onto the canvas, never as HTML. The page may talk only to itself, api.github.com, raw.githubusercontent.com and, only when GitHub's limit is reached, jsDelivr (data.jsdelivr.com, cdn.jsdelivr.net).
 - `own.json` beside the page holds this repository, so the first map needs no question to GitHub.

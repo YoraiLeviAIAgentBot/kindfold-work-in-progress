@@ -24,13 +24,16 @@ export async function fromGitHub(where, { branch, say = QUIET } = {}) {
     if (r.ok) return r;
     if ((r.status === 403 || r.status === 429) && (r.headers.get('x-ratelimit-remaining') === '0' || r.status === 429)) {
       const t = Number(r.headers.get('x-ratelimit-reset')) * 1000;
-      throw new Error('GitHub answers about 60 questions an hour without a login, and they are used up' + (t ? `; again from ${new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : '') + '. A folder of your own computer opens at any time');
+      throw Object.assign(new Error('GitHub answers about 60 questions an hour without a login, and they are used up' + (t ? `; again from ${new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : '') + '. A folder of your own computer opens at any time'), { used: true });
     }
     if (r.status === 404 || r.status === 422) throw new Error(`${O}${ref === 'HEAD' ? '' : ' at ' + ref} is not there, or it is private`);
     if (r.status === 409) throw new Error(`${O} is empty`);
     throw new Error(`GitHub answered ${r.status}`);
   };
   const api = `https://api.github.com/repos/${owner}/${encodeURIComponent(repo)}`;
+  try { return await direct(); } catch (x) { if (!x.used) throw x; return copy(O, ref, start, say).catch(() => { throw x; }); }
+
+  async function direct() {
   say(`asking GitHub for ${O} …`);
   const id = (await (await ask(`${api}/commits/${encodeURIComponent(ref)}`, 'application/vnd.github.sha')).text()).trim();
   if (!/^[0-9a-f]{40}$/.test(id)) throw new Error('GitHub gave no commit');
@@ -55,6 +58,21 @@ export async function fromGitHub(where, { branch, say = QUIET } = {}) {
         await new Promise(f => setTimeout(f, 400 * 2 ** n));
       }
     }
+  };
+  }
+}
+
+/** GitHub's questions are used up: the same public repository from jsDelivr, a free copy of what lies on GitHub. A commit or a release is exact there; its list of a branch can be old, so without a branch asked for it gives the latest release. */
+async function copy(O, ref, start, say) {
+  say(`GitHub's limit is reached; asking jsDelivr for its copy of ${O} …`);
+  const id = /^[0-9a-f]{40}$/.test(ref), no = { credentials: 'omit', referrerPolicy: 'no-referrer' }, all = 'https://data.jsdelivr.com/v1/packages/gh/';
+  const last = ref === 'HEAD' ? (await fetch(`${all}${O}/resolved`, no).then(r => r.json())).version : null, at = `${O}@${encodeURIComponent(last || ref)}`;
+  const r = await fetch(`${all}${at}?structure=flat`, no); if (!r.ok) throw new Error(`jsDelivr answered ${r.status}`);
+  const list = [], left = new Set(), wrong = id ? [] : [['', `GitHub's limit for this hour is used up. ` + (last ? `This is the latest release, ${last}, from jsDelivr` : 'This is the copy at jsDelivr; it can be older')]];
+  for (const { name, size } of (await r.json()).files) { const path = String(name).slice(1), shut = shutAt(path); if (shut) left.add(shut); else list.push({ path, size: Number(size) || 0 }); }
+  return {
+    name: O.split('/')[1], at: `github:${O}${id ? '@' + ref : ''}`, start: start || '', list: tidy(list), left: [...left], wrong, cut: false,
+    async text(path) { const f = await fetch(`https://cdn.jsdelivr.net/gh/${at}/${path.split('/').map(encodeURIComponent).join('/')}`, no).catch(() => null); if (!f?.ok) throw new Error(f ? `jsDelivr answered ${f.status}` : 'could not be fetched'); return exact(await f.arrayBuffer()); }
   };
 }
 
@@ -88,6 +106,7 @@ export function fromInput(files) {
     const path = L.join('/'), shut = shutAt(path);
     if (shut) left.add(shut); else if (!full(found, wrong)) found.push({ path, file });
   }
+  if (found.length && ![...files].some(f => f.webkitRelativePath)) wrong.push(['', 'this browser hands over single files, not a folder (Safari on an iPhone does since 18.4)']);
   return own(name, found, left, wrong);
 }
 

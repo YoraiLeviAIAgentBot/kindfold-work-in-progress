@@ -21,19 +21,21 @@ async function open(get, hash = '') {
   const mine = ++turn; say('opening …'); close();
   await trying(async () => {
     const files = await get(t => mine === turn && say(t)); if (mine !== turn) return;
-    const w = await from.read(files, { say: t => mine === turn && say(t), changed: n => { if (mine === turn) { map.changed(n); if (map.here === n && !$('panel').hidden) box(n, true); } } }); if (mine !== turn) return;
+    const w = await from.read(files, { say: t => mine === turn && say(t), changed: n => { if (mine === turn) { map.changed(n); if (n && map.here === n && !$('panel').hidden) box(n, true); } } }); if (mine !== turn) return;
     if (waiting && Proposal.where(waiting) === files.at) hash = waiting;
     world = w; prop = new Proposal(w); shown = new Set(); map.lines(null); $('proposal').hidden = true; $('lines').classList.remove('on'); $('find').value = ''; document.title = `${w.name} · Kindfold`;
     map.show(w); say(''); wrong(); asked = null; $('ask').classList.remove('on'); $('ask').hidden = !questions(w).length;
     const h = new URLSearchParams(hash.replace(/^#/, '')), b = h.get('b'), n = b ? w.nodes.find(n => n.path === b) : files.start ? w.nodes.find(n => n.path === files.start) : null;
     if (h.get('p')) { await prop.fromLink(hash); waiting = ''; await changed(); proposal(); } else if (n) { map.go(n, false); map.select(n); box(n); }
     if (!h.get('p')) address(n || null);
-    w.fill?.().then(({ left }) => { if (mine !== turn) return; wrong(); const cut = w.wrong.find(x => x[0] === ''); say(cut ? cut[1] : left ? `${left} files are read when you come near them` : ''); if (!cut && left) setTimeout(() => mine === turn && say(''), 6000); });
+    w.fill?.().then(({ left }) => { if (mine !== turn) return; wrong(); const cut = w.wrong.find(x => x[0] === ''); say(cut ? cut[1] : left ? `${left} files are read when you come near them` : ''); const t = $('say').textContent; if (t) setTimeout(() => $('say').textContent === t && say(''), 8000); });
   });
 }
+const whole = at => Proposal.where('#at=' + encodeURIComponent(at));                          // null for the copy of a branch: there the commit is not known
 async function address(n) {                                // each repository, and each box in it, has an address of its own; a proposal stays in it until it is empty
-  if (prop.list.length) { try { history.replaceState(null, '', await prop.link()); held = location.hash; } catch { say('This proposal is too big for the address: a reload would lose it. Save it as a file.', true); } return; }
-  const at = world.files.at; if (!at.startsWith('github:')) { history.replaceState(null, '', location.pathname); return; }
+  if (prop.list.length && whole(world.files.at)) { try { history.replaceState(null, '', await prop.link()); held = location.hash; } catch { say('This proposal is too big for the address: a reload would lose it. Save it as a file.', true); } return; }
+  const at = world.files.at; if (at.startsWith('github:') && !whole(at)) { history.replaceState(null, '', '#' + at.slice(7)); return; }
+  if (!at.startsWith('github:')) { history.replaceState(null, '', location.pathname); return; }
   history.replaceState(null, '', '#' + new URLSearchParams({ at, ...(n?.path ? { b: n.path } : {}) }));
 }
 const repo = s => { try { from.address(s); return s.trim(); } catch { return null; } };
@@ -136,9 +138,9 @@ function proposal() {
   $('panel').classList.remove('big'); const W = { edit: 'change', add: 'new', remove: 'take away', move: 'move', note: 'note' }, C = { edit: '#c77700', add: '#0b6b3a', remove: '#b3261e', move: '#6b2fa0', note: '#1f5fbf' }, L = prop.list;
   if (!L.length) { close(); return; }
   panel(el('h2', { textContent: `Proposed: ${L.length}` }), ...L.map(p => el('div', { className: 'one', style: { '--l': C[p.do] } }, el('b', { textContent: W[p.do] + ' ' }), p.path + (p.to ? ` → ${p.to}` : ''), p.note && el('pre', { textContent: visible(p.note) }), !['move', 'note'].includes(p.do) && el('pre', { textContent: seen(p) }))),
-    el('div', { className: 'row' }, el('button', { textContent: 'Copy a link to it', on: b => handing(b.currentTarget, async () => { const l = await prop.link(); try { await navigator.clipboard.writeText(l); return 'The link is copied. Whoever opens it sees the map with your proposal.'; } catch { const i = el('input', { value: l, readOnly: true, ariaLabel: 'the link', style: { width: '100%' } }); $('panel').querySelector('h2').after(el('p', { textContent: 'Copy this link:' }), i); i.focus(); i.select(); return ''; } }) }),
+    el('div', { className: 'row' }, el('button', { textContent: 'Copy a link to it', on: b => handing(b.currentTarget, async () => { if (!whole(world.files.at)) throw new Error('A link needs the commit, and GitHub tells it only when its limit is over. “Save as a file” works now.'); const l = await prop.link(); try { await navigator.clipboard.writeText(l); return 'The link is copied. Whoever opens it sees the map with your proposal.'; } catch { const i = el('input', { value: l, readOnly: true, ariaLabel: 'the link', style: { width: '100%' } }); $('panel').querySelector('h2').after(el('p', { textContent: 'Copy this link:' }), i); i.focus(); i.select(); return ''; } }) }),
       el('button', { textContent: 'Save as a file', on: () => trying(async () => { const u = URL.createObjectURL(new Blob([await prop.patch()], { type: 'text/x-diff' })); el('a', { href: u, download: `${world.name.replace(/[^\w.-]+/g, '-')}.patch` }).click(); setTimeout(() => URL.revokeObjectURL(u), 9000); }) }),
-      world.files.at.startsWith('github:') && el('button', { className: 'soft', textContent: 'Bring it to GitHub', on: () => trying(async () => { const w = window.open('', '_blank'); let a; try { a = await prop.issue(location.href.split('#')[0]); } catch (x) { w?.close(); throw x; } if (w) { w.opener = null; w.location = a; } else location.href = a; }) }), el('button', { className: 'soft', textContent: 'Undo the last one', on: async () => { prop.undo(); await changed(); proposal(); } })),
+      whole(world.files.at)?.startsWith('github:') && el('button', { className: 'soft', textContent: 'Bring it to GitHub', on: () => trying(async () => { const w = window.open('', '_blank'); let a; try { a = await prop.issue(location.href.split('#')[0]); } catch (x) { w?.close(); throw x; } if (w) { w.opener = null; w.location = a; } else location.href = a; }) }), el('button', { className: 'soft', textContent: 'Undo the last one', on: async () => { prop.undo(); await changed(); proposal(); } })),
     el('p', {}, el('small', { textContent: 'The link and the file carry the lines you changed. The file is for “git apply”. GitHub opens a form with your proposal in it; you send it yourself.' })));
 }
 async function handing(b, go) { try { say(await go()); setTimeout(() => say(''), 5000); } catch (x) { say(x.message, true); } }

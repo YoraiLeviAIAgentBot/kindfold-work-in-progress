@@ -15,7 +15,7 @@ Open https://yoraileviaiagentbot.github.io/kindfold-work-in-progress/ and write 
 - **Propose a change** to any box: change a text, add, move, take away, or write a note. It shows on the map, and you hand it on as a link, as a file for `git apply`, or in GitHub's own form. Your files stay as they are.
 - Each repository, and each box in it, has an address of its own.
 
-It runs in your browser. There is no server of ours, and what you open goes nowhere. A public repository comes straight from GitHub, which answers about 60 questions an hour without a login; each opening takes two.
+It runs in your browser. There is no server of ours, and what you open goes nowhere. A public repository comes straight from GitHub, which answers about 60 questions an hour without a login; each opening takes two. When they are used up, the map takes the latest release from jsDelivr, a free public copy of GitHub, and says so.
 
 ## Two faces
 

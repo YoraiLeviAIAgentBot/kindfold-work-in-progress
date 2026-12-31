@@ -160,7 +160,7 @@ function step(now, s) {
 }
 
 function good(p) {
-  if (typeof p !== 'string' || !p || p.length > MOST.path || !p.isWellFormed() || /[\p{Cc}\u2028\u2029\u200e\u200f\u202a-\u202e\u2066-\u2069\\]/u.test(p)
+  if (typeof p !== 'string' || !p || p.length > MOST.path || /\p{Cs}/u.test(p) || /[\p{Cc}\u2028\u2029\u200e\u200f\u202a-\u202e\u2066-\u2069\\]/u.test(p)
       || p.split('/').some(x => !x || x === '.' || x === '..' || /^\.git$/i.test(x))) throw new Error(`"${String(p).slice(0, 80)}" can't be the path of a file here`);
 }
 function free(now, p) {
@@ -169,7 +169,7 @@ function free(now, p) {
   for (let i = p.indexOf('/'); i > 0; i = p.indexOf('/', i + 1)) if (now.has(p.slice(0, i))) throw new Error(`"${p}" can't lie there: "${p.slice(0, i)}" is a file`);
   for (const q of now.keys()) if (q.startsWith(p + '/')) throw new Error(`there is a folder "${p}" already`);
 }
-function whole(t) { if (typeof t !== 'string') throw new Error('a text is missing'); return t.toWellFormed(); }
+function whole(t) { if (typeof t !== 'string') throw new Error('a text is missing'); return t.replace(/\p{Cs}/gu, '\ufffd'); }       // half a sign; Safari has toWellFormed only since 16.4
 
 // ---- lines and patches
 
@@ -255,7 +255,9 @@ function mark(t) {
 
 // ---- small enough for a link
 
+const OLD = 'this browser is too old for proposals in a link (it takes Safari 16.4, Firefox 113 or Chrome 103). A proposal can still be saved as a file';
 async function pack(t) {
+  if (typeof CompressionStream === 'undefined') throw new Error(OLD);
   const b = new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
   let s = '';
   for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));

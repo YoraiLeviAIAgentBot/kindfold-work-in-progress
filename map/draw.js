@@ -55,7 +55,7 @@ export class NestingMap {
   }
 
   // ---- going somewhere
-  whole(soft = true) { this.untouched = true; this.to({ x: 8, y: 8, s: 1 }, soft); }
+  whole(soft = true) { if (!this.world) return; this.untouched = true; this.to({ x: 8, y: 8, s: 1 }, soft); }
   go(n, soft = true) {
     const b = this.box(n, { x: 0, y: 0, s: 1 }), low = this.on.covered?.() || 0, up = 44, H = this.H - low - up, m = 12, s = Math.min((this.W - 2 * m) / b.w, (H - m) / b.h);
     this.untouched = !n.up; this.to(n.up ? { s, x: this.W / 2 - (b.x + b.w / 2) * s, y: up + (H - m) / 2 - (b.y + b.h / 2) * s } : { x: 8, y: 8, s: 1 }, soft);
@@ -70,8 +70,8 @@ export class NestingMap {
     const w = q => ({ x: (this.W / 2 - q.x) / q.s, y: (this.H / 2 - q.y) / q.s }), p = w(f.a), q = w(f.b), u = f.b.s > f.a.s ? 1 - (1 - e) * f.a.s / s : e * f.b.s / s, X = p.x + (q.x - p.x) * u, Y = p.y + (q.y - p.y) * u;
     this.cam = t >= 1 ? f.b : { s, x: this.W / 2 - X * s, y: this.H / 2 - Y * s }; if (t >= 1) this.fly = null; else this.draw();
   }
-  zoom(f, x = this.W / 2, y = this.H / 2) { const s = Math.max(.5, Math.min(1e9, this.cam.s * f)); f = s / this.cam.s; this.untouched = false; this.fly = null; this.cam = { s, x: x - (x - this.cam.x) * f, y: y - (y - this.cam.y) * f }; this.draw(); }
-  pan(dx, dy) { this.untouched = false; this.fly = null; this.cam.x += dx; this.cam.y += dy; this.hold(); this.draw(); }
+  zoom(f, x = this.W / 2, y = this.H / 2) { if (!this.world) return; const s = Math.max(.5, Math.min(1e9, this.cam.s * f)); f = s / this.cam.s; this.untouched = false; this.fly = null; this.cam = { s, x: x - (x - this.cam.x) * f, y: y - (y - this.cam.y) * f }; this.draw(); }
+  pan(dx, dy) { if (!this.world) return; this.untouched = false; this.fly = null; this.cam.x += dx; this.cam.y += dy; this.hold(); this.draw(); }
   hold() { const r = this.rootBox(), k = 60; this.cam.x = Math.min(this.W - k, Math.max(k - r.w, this.cam.x)); this.cam.y = Math.min(this.H - k, Math.max(k - r.h, this.cam.y)); }
 
   // ---- what the page asks for
@@ -215,7 +215,8 @@ export class NestingMap {
       const a = F.get(e.pointerId); F.delete(e.pointerId); if (!a || F.size || !this.world) return;
       if (way >= 6) { if (way < 99 && e.type === 'pointerup' && e.timeStamp - v.t < 60 && Math.hypot(v.x, v.y) > .25) this.slide(v.x, v.y); return; }
       if (e.type !== 'pointerup') return; const n = this.under(a.x, a.y); if (!n) { this.select(null); this.on.onSelect?.(null); return; }
-      const again = last && last.n === n && e.timeStamp - last.t < 450; last = { n, t: e.timeStamp }; if (again) { last = null; this.go(n); this.on.onOpen?.(n); return; } this.select(n); this.on.onSelect?.(n);
+      // what the page shows for a box waits a moment: it could move or cover the box before the second tap of a double tap
+      const again = last && last.n === n && e.timeStamp - last.t < 450; last = { n, t: e.timeStamp }; clearTimeout(this.telling); this.select(n); if (again) { last = null; this.go(n); this.on.onOpen?.(n); return; } this.telling = setTimeout(() => { if (this.here === n) this.on.onSelect?.(n); }, 280);
     };
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
     c.addEventListener('wheel', e => { if (!this.world) return; e.preventDefault(); const a = at(e), k = e.deltaMode === 1 ? 30 : e.deltaMode ? 400 : 1; if (e.shiftKey) { this.pan(-(e.deltaX || e.deltaY) * k, 0); return; } this.zoom(Math.exp(-Math.max(-240, Math.min(240, e.deltaY * k)) * (e.ctrlKey ? .01 : .0022)), a.x, a.y); }, { passive: false });

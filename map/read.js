@@ -1,10 +1,10 @@
 // From files to a tree: any repository. A folder is a node, a file a node, each class and function in a code file a node.
 // Where Kindfold files lie, they are read by the same rules as in kindfold/read.py, with the forms of that folder.
 import { toml, table, isTable } from './toml.js';
-import { firstOf, headOf, imports, isMarkdown, language, mentions, pieces, readable } from './code.js';
+import { firstOf, headOf, imports, isMarkdown, language, mentions, names, pieces, readable, tested } from './code.js';
 export { fromGitHub, fromPicker, fromInput, fromDrop, address } from './files.js';
 
-const BIG = 400000, AT_ONCE = 32, FILL = { files: 700, bytes: 8e6 }, FOUND = { imports: '#1f5fbf', mentions: '#7a5c00' };
+const BIG = 400000, AT_ONCE = 32, FILL = { files: 700, bytes: 8e6 }, FOUND = { imports: '#1f5fbf', mentions: '#7a5c00', names: '#55555f', tests: '#0b6b3a', extends: '#6b2fa0' };
 const listed = v => Array.isArray(v) ? v : v === undefined || v === null || v === '' || isTable(v) && !Object.keys(v).length ? [] : [v];
 const base = p => p.slice(p.lastIndexOf('/') + 1), dirOf = p => p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '', plain = n => n.replace(/[-_]/g, ' ');
 const lf = s => s.replace(/\r\n?/g, '\n');
@@ -184,12 +184,26 @@ class Reader {
     else {
       const lang = language(p), L = t.split('\n'); n.says ||= lang || /\.(ya?ml|toml|cfg|ini|conf|css|sql|proto|tf|nix|make|mk)$|(^|\/)(Makefile|Dockerfile|Containerfile)$/i.test(p) ? headOf(L, lang) : '';
       if (lang) {
-        const twice = new Map(), add = (x, up, at) => { const id = at + x.name, c = (twice.get(id) || 0) + 1; twice.set(id, c); const k = new Node(this.world, `${p}#${id}${c > 1 ? '~' + c : ''}`, x.name, x.kind, up); k.file = p; k.says = x.says; k.from = x.from + 1; k.to = x.to + 1; const b = L.slice(x.from, x.to + 1).join('\n'); k.size = b.length; k.texts = [[`${base(p)}, line ${k.from}`, b]]; k.got = true; k.loading = Promise.resolve(k); up.kids.push(k); for (const y of x.kids) add(y, k, id + '.'); };
+        const twice = new Map(), add = (x, up, at) => { const id = at + x.name, c = (twice.get(id) || 0) + 1; twice.set(id, c); const k = new Node(this.world, `${p}#${id}${c > 1 ? '~' + c : ''}`, x.name, x.kind, up); k.file = p; k.says = x.says; k.bases = x.bases; k.from = x.from + 1; k.to = x.to + 1; const b = L.slice(x.from, x.to + 1).join('\n'); k.size = b.length; k.texts = [[`${base(p)}, line ${k.from}`, b]]; k.got = true; k.loading = Promise.resolve(k); up.kids.push(k); for (const y of x.kids) add(y, k, id + '.'); };
         for (const x of pieces(t, p)) add(x, n, '');
-        for (const q of imports(t, p, q => this.sizes.has(q), x => this.ending(x))) this.link(n, 'imports', q);
+        n.uses = imports(t, p, q => this.sizes.has(q), x => this.ending(x)); for (const q of n.uses) this.link(n, 'imports', q);
       }
     }
-    n.got = true; return n;
+    if (!isMarkdown(p)) for (const q of names(t, p, q => this.at.has(q))) if (!n.links.some(l => l.to === this.at.get(q))) this.link(n, 'names', q);
+    n.got = true; if (this.filled) this.bases([n]); return n;
+  }
+  /** what can be said only when the files around are read, too. extends: a class and the one it is made from, only where that one can be seen from there: in the
+      same file, or at the top of a file this one imports, or one step further for a package that passes it on. tests: see tested() */
+  bases(L) {
+    const within = function* (n) { for (const k of n.kids) { yield k; yield* within(k); } }, top = (p, b) => this.at.get(p)?.kids.find(k => k.kind === 'class' && !k.concept && k.name === b), only = P => [...new Set(P.filter(Boolean))];
+    for (const n of L) if (n.kind === 'file' && n.uses) {
+      const one = n.uses, two = only(one.flatMap(p => this.at.get(p)?.uses || [])), about = tested(n.file, x => this.ending(x), new Set(one)); if (about) this.link(n, 'tests', about);
+      for (const k of within(n)) for (const w of k.bases || []) {
+        const b = w.split(/\.|::/).pop(), near = () => { for (let u = k.up; u; u = u.up) { const x = u.kids.find(x => x !== k && x.kind === 'class' && x.name === b); if (x) return [x]; if (u === n) return []; } return []; };
+        const F = [w === b ? near() : [], only(one.map(p => top(p, b))), only(two.map(p => top(p, b)))].find(x => x.length);
+        if (F?.length === 1 && F[0] !== k && !k.links.some(l => l.to === F[0])) k.links.push({ name: 'extends', to: F[0], says: '', colour: FOUND.extends, dashed: true, found: true });
+      }
+    }
   }
   told(n, p, t) { for (const q of mentions(t, p, q => this.at.has(q))) this.link(n, 'mentions', q); }
 
@@ -198,6 +212,7 @@ class Reader {
     const w = this.world, deep = n => n.path.split('/').length, F = w.nodes.filter(n => !n.got && n.dir !== undefined).sort((a, b) => deep(a) - deep(b)), C = w.nodes.filter(n => !n.got && n.dir === undefined && readable(n.file) && n.size <= BIG).sort((a, b) => (!!language(b.file)) - (!!language(a.file)) || deep(a) - deep(b));
     let bytes = 0, left = 0; const L = [...F.slice(0, FILL.files)]; for (const n of C) if (L.length < FILL.files && bytes + n.size < FILL.bytes) { L.push(n); bytes += n.size; } else left++;
     let n = 0; await pool(L, AT_ONCE, async x => { try { await x.load(); this.changed(x); } catch (e) { w.wrong.push([x.path, e.message]); } if (++n % 25 === 0) this.say(`${n} of ${L.length} files read …`); });
+    this.filled = true; this.bases(w.nodes); this.changed(null);
     this.say(left ? `${left} files are read when you come near them` : ''); return { read: L.length, left };
   }
 }
