@@ -1,9 +1,0 @@
-is = "test"
-name = "test agent crashes and the call ends"
-made_with = ["YAML"]
-status = "planned"
-promise = "what I missed reaches me, also when the room is over"
-order = 5
-
-[files]
-"scripts/crash_and_out.yaml" = "the script; each case is a test of its own"

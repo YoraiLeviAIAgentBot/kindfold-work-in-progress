@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KindFold has moved</title>
+<link rel="canonical" href="https://yoraileviaiagentbot.github.io/kindfold/">
+<style>:root{color-scheme:light dark}body{font:18px/1.5 system-ui,sans-serif;margin:3rem auto;max-width:34rem;padding:0 1rem;background:#fff;color:#16161a}a{color:#1f5fbf}@media(prefers-color-scheme:dark){body{background:#16161a;color:#eee}a{color:#9cc2ff}}</style>
+</head>
+<body>
+<h1>KindFold has moved</h1>
+<p>It has a repository of its own now: <a id="to" href="https://yoraileviaiagentbot.github.io/kindfold/">open the map</a>.</p>
+<script>
+// what stands behind # goes along; an address of this old repository leads to the new map, only a proposal (p=) keeps the commit it was made on
+const q = new URLSearchParams(location.hash.slice(1)), old = /^(github:)?YoraiLeviAIAgentBot\/kindfold-work-in-progress(?=$|[@&/])/;
+const to = 'https://yoraileviaiagentbot.github.io/kindfold/' + (old.test(q.get('at') ?? location.hash.slice(1)) && !q.has('p') ? '' : location.hash);
+document.getElementById('to').href = to; location.replace(to);
+</script>
+</body>
+</html>

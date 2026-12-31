@@ -1,7 +1,0 @@
-is         = "function"
-name       = "shares, in JavaScript"
-promise    = "for the page on a phone"
-made_with  = ["JavaScript"]
-takes      = "total: integer, people: integer"
-gives      = "array of integers"
-makes_real = "split-evenly"

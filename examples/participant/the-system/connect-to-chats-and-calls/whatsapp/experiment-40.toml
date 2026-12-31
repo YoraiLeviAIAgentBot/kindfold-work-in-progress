@@ -1,9 +1,0 @@
-is = "experiment"
-name = "experiment 40"
-order = 803
-promise = "Is a person always the same account, also after a new log-in?"
-takes = "a number that may be lost, a group of our own, the owner’s yes"
-can_change = "connect to chats and calls: whatsapp/account.ts · packages: start-list.example.toml"
-how = "50 posts before and after a new log-in; compare the account on each"
-good_enough = "50 of 50"
-if_not = "both addresses go on the list"

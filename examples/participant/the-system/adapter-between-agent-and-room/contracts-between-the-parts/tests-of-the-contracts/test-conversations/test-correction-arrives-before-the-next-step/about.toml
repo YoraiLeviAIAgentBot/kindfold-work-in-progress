@@ -1,9 +1,0 @@
-is = "test"
-name = "test correction arrives before the next step"
-made_with = ["YAML"]
-status = "planned"
-promise = "my words reach me before the next step I decide on"
-order = 1
-
-[files]
-"scripts/keep_march.yaml" = "the script; each case is a test of its own"

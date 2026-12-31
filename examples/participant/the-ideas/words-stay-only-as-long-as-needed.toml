@@ -1,9 +1,0 @@
-is = "idea"
-name = "People’s words stay only as long as they are needed"
-promise = "What people say is there to be delivered, not to be collected."
-order = 9
-examples = [
-  {given = "a line was read", get = "its words are gone after a while; only its number and its times stay a few days longer"},
-  {given = "a line was never read", get = "it stays until it is"},
-  {given = "something went wrong and is looked into", get = "times and numbers of every stop, and not one word"},
-]

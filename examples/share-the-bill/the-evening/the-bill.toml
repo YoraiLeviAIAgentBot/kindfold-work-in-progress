@@ -1,8 +1,0 @@
-is      = "receipt"
-name    = "The bill"
-promise = "one table, three people"
-total   = "10.00"
-order   = 0
-[lines]
-"3 soups"  = "7.50"
-"1 bread"  = "2.50"

@@ -1,8 +1,0 @@
-is = "experiment"
-name = "experiment 8"
-order = 803
-promise = "How long does the hook take? And if it is missing, dies or hangs: does the step run?"
-takes = "login"
-can_change = "contracts between the parts: between-adapter-and-harness · adapter between agent and room: door_into_me.py · connect to agent harnesses: shared-by-all-harnesses/asked-before-each-step/main.go · packages: status-page/status_page.py"
-good_enough = "0.3 s in 99 of 100; yes"
-if_not = "a program that stays; one broken hook would stop every step for good: the page for whoever runs it says so"

@@ -1,8 +1,0 @@
-is = "step"
-name = "open only that part"
-order = 2
-reads = [
-  "from-the-room-to-the-agent/speech-to-text",
-]
-check = "the broken promise is named"
-hands_on = "one sentence: what it should have done"

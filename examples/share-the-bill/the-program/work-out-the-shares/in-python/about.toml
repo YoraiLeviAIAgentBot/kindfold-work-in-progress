@@ -1,7 +1,0 @@
-is         = "function"
-name       = "shares, in Python"
-promise    = "for the program on a computer"
-made_with  = ["Python"]
-takes      = "total: int, people: int"
-gives      = "list[int]"
-makes_real = "split-evenly"

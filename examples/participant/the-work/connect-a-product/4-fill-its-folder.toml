@@ -1,9 +1,0 @@
-is = "step"
-name = "fill its folder"
-order = 4
-reads = [
-  "shared-by-all-chats-and-calls",
-  "chat-between-two",
-]
-check = "its card says nothing that no check has seen"
-hands_on = "the plug and its card"

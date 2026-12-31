@@ -1,8 +1,0 @@
-is = "experiment"
-name = "experiment 36"
-order = 800
-promise = "A Hebrew voice: is a sentence with an English name in it said rightly? BlueTTS and ZONOS3-Mini side by side. And when is each word out? A small program that lays text over sound (hebrew-ctc-aligner), against 20 sentences marked by hand"
-takes = "own computer, people"
-can_change = "adapter between agent and room: voice.py · connect to speech products: text-to-speech-products/PRODUCT/plug.py"
-good_enough = "18 of 20 sentences understood by a person; 19 of 20 words found within 0.2 s"
-if_not = "the next product; “about word 5” stays a guess worked out from the length"

@@ -1,9 +1,0 @@
-is = "experiment"
-name = "experiment 7"
-order = 800
-promise = "Does the echo remover hold up with several loudspeakers?"
-takes = "own computer"
-can_change = "contracts between the parts: between-adapter-and-speech-products/ echo, finder, writer, voice, listener · adapter between agent and room: echo_remover.py · connect to speech products: echo-removers/PRODUCT/plug.py, PRODUCT/card.toml"
-how = "my voice comes back twice: 0.2 and 0.9 s late, then 0.9 and 3 s; somebody speaks over it. Our own part finds the delays, two products side by side take them out, Speex as a third: it has a call for several loudspeakers"
-good_enough = "1 false line in 10 min, 1 lost word in 20"
-if_not = "headphones or writing in such rooms; “perhaps me” on the line"

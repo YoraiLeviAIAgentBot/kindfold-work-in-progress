@@ -1,8 +1,0 @@
-is = "step"
-name = "read what it promises"
-order = 1
-reads = [
-  "deliver-words-to-the-agent",
-]
-check = "can say what others may rely on, and what happens if it fails"
-hands_on = "the promise, in one sentence"

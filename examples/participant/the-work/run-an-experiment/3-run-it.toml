@@ -1,8 +1,0 @@
-is = "step"
-name = "run it, and keep everything raw"
-order = 3
-reads = [
-  "how-an-experiment-is-written-down",
-]
-check = "the versions that really ran are noted, by the program itself"
-hands_on = "a folder with question, raw results and versions"

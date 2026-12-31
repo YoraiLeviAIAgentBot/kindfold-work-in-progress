@@ -1,7 +1,0 @@
-is   = "link"
-says = "what this stage builds, and how much of it"
-back = "is built in"
-
-[draw]
-line   = "dashed"
-colour = "#b3261e"

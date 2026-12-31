@@ -1,9 +1,0 @@
-is = "experiment"
-name = "experiment 38"
-order = 801
-promise = "The same post sent twice: one post in the group?"
-takes = "a number that may be lost, a group of our own, the owner’s yes"
-can_change = "connect to chats and calls: whatsapp/chat.ts, cards/chat_group · the adapter: my_sentence.py stays as it is"
-how = "send, cut the net before the answer, send again with the same number; look from a second phone"
-good_enough = "20 of 20"
-if_not = "after a break my sentence is “perhaps sent”, never sent again by itself"

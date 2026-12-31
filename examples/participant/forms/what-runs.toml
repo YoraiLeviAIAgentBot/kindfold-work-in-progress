@@ -1,8 +1,0 @@
-is     = "view"
-order  = 11
-asks   = "What runs, and what may crash alone?"
-of     = ["program"]
-look   = ["if_it_dies"]
-shows  = ["program", "outside"]
-lines  = ["started_by"]
-silent = "nobody has thought of it"

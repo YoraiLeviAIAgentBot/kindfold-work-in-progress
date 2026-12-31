@@ -1,8 +1,0 @@
-is = "experiment"
-name = "experiment 32"
-order = 800
-promise = "Gemini CLI: do the system’s and the project’s hooks both run; does Enter arrive while a step runs?"
-takes = "login"
-can_change = "connect to agent harnesses: shared-by-all-harnesses/screen.ts, shared-by-all-harnesses/driver_line.ts, gemini-cli/src/driver.ts, gemini-cli/settings.json"
-good_enough = "49 of 50"
-if_not = "not offered in the first version"

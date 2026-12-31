@@ -1,7 +1,0 @@
-is     = "view"
-order  = 18
-asks   = "What has to be tried first?"
-of     = ["experiment"]
-look   = ["good_enough"]
-shows  = ["experiment"]
-silent = "no verdict fixed"

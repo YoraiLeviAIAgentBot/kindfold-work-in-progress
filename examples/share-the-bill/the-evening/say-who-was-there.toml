@@ -1,7 +1,0 @@
-is       = "action"
-name     = "Say who was there"
-promise  = "the total and the names are written down while everybody still sits there"
-who      = "the one who paid"
-order    = 2
-talks_to = "ask-for-the-bill"
-then     = [{ to = "see-what-i-owe", says = "when everybody has eaten about the same" }, { to = "only-had-water", says = "when somebody hasn't" }]

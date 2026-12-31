@@ -1,8 +1,0 @@
-is = "experiment"
-name = "experiment 23"
-order = 800
-promise = "Send nothing for 0.7 s, ten times: a click? Marks after emptying? Hold from three phones?"
-takes = "own computer, line"
-can_change = "contracts: contracts-between-the-parts/between-adapter-and-room · connect to chats and calls: base/sending.py, ROOM/cards/, phone/calls.py, phone/sound.py"
-good_enough = "none; yes; a sign"
-if_not = "less sound ready ahead; a listener for music"

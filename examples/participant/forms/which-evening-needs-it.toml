@@ -1,7 +1,0 @@
-is     = "view"
-order  = 12
-asks   = "Which moment needs which part?"
-of     = ["moment"]
-back   = "closes"
-faces  = ["idea", "design"]
-silent = "no part says that it closes this"

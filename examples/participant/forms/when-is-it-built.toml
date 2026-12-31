@@ -1,6 +1,0 @@
-is     = "view"
-order  = 19
-asks   = "In which stage is it built?"
-of     = ["part", "project", "contract"]
-back   = "builds"
-silent = "in none of the eight stages: later, or forgotten"

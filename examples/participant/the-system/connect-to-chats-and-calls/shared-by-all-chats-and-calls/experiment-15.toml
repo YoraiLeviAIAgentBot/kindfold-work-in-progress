@@ -1,9 +1,0 @@
-is = "experiment"
-name = "experiment 15"
-order = 802
-promise = "Lost, or quiet?"
-takes = "own computer, line"
-can_change = "contracts: contracts-between-the-parts/between-adapter-and-room, contracts-between-the-parts/piece-of-sound, readers/…/piece · the adapter: door_into_room.py · connect to chats and calls: python/room_adapters/base/plug.py, base/numbering.py, ROOM/cards/, recorded/numbering.jsonl, python/room_adapters/mock/plug.py"
-how = "1 % and 5 % loss made here"
-good_enough = "the room lets us see it"
-if_not = "its card: “can’t tell a lost word from silence”"

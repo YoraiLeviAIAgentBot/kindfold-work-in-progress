@@ -1,9 +1,0 @@
-is = "step"
-name = "add, never change a meaning"
-order = 2
-reads = [
-  "between-adapter-and-room",
-  "code-that-reads-the-messages",
-]
-check = "the old examples can still be read; a new meaning is a new version beside the old one"
-hands_on = "the new version and its examples"

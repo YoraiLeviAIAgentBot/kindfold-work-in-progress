@@ -1,7 +1,0 @@
-is     = "view"
-order  = 13
-asks   = "What happens if it fails?"
-of     = ["part", "project", "program"]
-look   = ["if", "if_it_dies"]
-above  = true
-silent = "nobody has thought of it"

@@ -1,8 +1,0 @@
-is = "consideration"
-name = "TOML files, and no language of our own"
-promise = "people and programs can already read and write it"
-because = "a folder of small files can be moved, compared and kept in Git without us"
-[turned_down]
-"a language of our own" = "everybody would have to learn it, and no editor would know it"
-"facts at the top of Markdown files" = "nested facts become hard to read there"
-"one big file" = "then the folder says nothing"

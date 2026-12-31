@@ -1,8 +1,0 @@
-is = "experiment"
-name = "experiment 12"
-order = 807
-promise = "When is a go over? Command and sentence in one go; all refused; a helper in between. And which hook speaks when a step fails or is refused?"
-takes = "login"
-can_change = "contracts between the parts: between-adapter-and-harness, tests-of-the-contracts/expect.py, tests-of-the-contracts/scripts/in_one_go.yaml · adapter between agent and room: door_into_me.py, my_sentence.py · connect to agent harnesses: shared-by-all-harnesses/asked-before-each-step/as_claude_code.go, as_codex.go, as_grok.go, as_gemini.go, HARNESS/card.toml, grok/src/driver.ts, mock-agent/agent.py"
-good_enough = "told 20 of 20, never too early; ten each"
-if_not = "my sentence may come back once too often, never go out blind"

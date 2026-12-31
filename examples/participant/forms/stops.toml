@@ -1,7 +1,0 @@
-is   = "link"
-says = "where the word comes by, in this order"
-back = "a word comes by"
-
-[draw]
-line   = "way"
-colour = "#0e7490"

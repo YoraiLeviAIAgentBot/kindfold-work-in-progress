@@ -1,6 +1,0 @@
-is = "outside"
-name = "the person who installs it"
-promise = "Starts it and says five things: which rooms, who may come in, which languages, may sound leave, what may it do."
-order = 2
-passes = "start list, keys"
-talks_to = ["packages"]

@@ -1,9 +1,0 @@
-is = "experiment"
-name = "experiment 5"
-order = 801
-promise = "How long do I still sound after “stop”?"
-takes = "line"
-can_change = "the adapter: voice.py · connect to chats and calls: python/room_adapters/base/plug.py, base/sending.py, telegram/sound_out.py, ROOM/cards/, node/discord/src/sound_out.ts"
-how = "a long tone, stopped at 20 moments, recorded at the other end"
-good_enough = "0.3 s in 19 of 20"
-if_not = "less sound ready ahead; if that stutters, that much counts as “perhaps heard”"

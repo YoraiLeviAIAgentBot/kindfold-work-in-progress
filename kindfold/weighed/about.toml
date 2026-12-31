@@ -1,8 +1,0 @@
-is = "picture"
-name = "What was weighed"
-promise = "why it is as it is, and what was turned down"
-order = 2
-
-[draw]
-wide = true
-columns = 2

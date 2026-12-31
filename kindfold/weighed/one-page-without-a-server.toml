@@ -1,7 +1,0 @@
-is = "consideration"
-name = "One page, no server"
-promise = "the picture is one file: it can be sent, kept, and opened without a network"
-because = "GitHub Pages can show it as it is"
-[turned_down]
-"a program that keeps running" = "one more thing that can be down"
-"to change the files by touching the picture" = "needs a server; perhaps later"

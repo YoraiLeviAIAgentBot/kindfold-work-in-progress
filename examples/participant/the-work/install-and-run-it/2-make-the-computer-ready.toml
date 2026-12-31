@@ -1,8 +1,0 @@
-is = "step"
-name = "make the computer ready, put “participant” on it, and get the accounts"
-order = 2
-reads = [
-  "before-the-first-start",
-]
-check = "signed out and in again once; then “participant check” prints “fits” for each row; what costs money or is signed, a person did"
-hands_on = "a computer with Podman, and the keys in its password store"

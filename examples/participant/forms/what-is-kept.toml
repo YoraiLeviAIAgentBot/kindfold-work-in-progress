@@ -1,7 +1,0 @@
-is     = "view"
-order  = 16
-asks   = "What is kept, and how long?"
-of     = ["part", "class"]
-look   = ["stored"]
-above  = true                   # what a folder says of all its parts
-silent = "says nothing about it"

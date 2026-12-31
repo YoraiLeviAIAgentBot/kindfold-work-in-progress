@@ -1,7 +1,0 @@
-is   = "link"
-says = "after it comes"
-back = "comes after"
-
-[draw]
-line   = "arrow"
-colour = "#c2410c"

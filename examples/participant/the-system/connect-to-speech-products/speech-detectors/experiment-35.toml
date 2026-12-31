@@ -1,8 +1,0 @@
-is = "experiment"
-name = "experiment 35"
-order = 801
-promise = "Three voices on one mixed line, live: does each line get its own voice, also when two speak at once? Nemotron 3 Diarization; a first look with the test part of AMI, because it learned from the rest; then Hebrew talks where each voice was recorded alone and we mix them ourselves, so we know who spoke when"
-takes = "own computer, people"
-can_change = "adapter between agent and room: hearing.py · connect to speech products: speech-detectors/PRODUCT/plug.py"
-good_enough = "9 of 10 lines right, within 1 s"
-if_not = "“voice unclear” on the line more often; who said it only where the room tells"

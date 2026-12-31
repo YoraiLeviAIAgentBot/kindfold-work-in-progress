@@ -1,9 +1,0 @@
-is = "test"
-name = "test connection lost for 12 seconds"
-made_with = ["YAML"]
-status = "planned"
-promise = "a dead line is never told as quiet"
-order = 3
-
-[files]
-"scripts/net_gone_12s.yaml" = "the script; each case is a test of its own"

@@ -1,9 +1,0 @@
-is = "step"
-name = "answer the five questions of the start list"
-order = 7
-reads = [
-  "between-adapter-and-whoever-starts-it",
-  {to = "packages/start-stop-and-update", says = "only README.md"},
-]
-check = "“participant list ada” names the line that is wrong; one answer missing: nothing starts"
-hands_on = "start-list.toml"

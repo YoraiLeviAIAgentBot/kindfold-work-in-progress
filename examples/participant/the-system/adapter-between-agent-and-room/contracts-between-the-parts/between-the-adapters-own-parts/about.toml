@@ -1,9 +1,0 @@
-is = "contract"
-name = "between the adapters own parts"
-made_with = ["JSON Schema"]
-status = "planned"
-promise = "between the adapter’s own parts; nobody outside may use them"
-order = 12
-
-[tests]
-integration = ["all_calls_in_contracts: connect and swap parts"]

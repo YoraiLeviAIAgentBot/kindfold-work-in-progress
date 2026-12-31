@@ -1,9 +1,0 @@
-is = "step"
-name = "give it out"
-order = 5
-reads = [
-  "release",
-  "the-person-who-installs-and-runs-it",
-]
-check = "fetched anew by its checksums, on a computer that has nothing of ours, it gives the same package. Which person gives it out: not decided yet"
-hands_on = "layers and a recipe with a number, and the one before it"

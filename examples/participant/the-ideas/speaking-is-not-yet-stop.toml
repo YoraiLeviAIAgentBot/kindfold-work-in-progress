@@ -1,9 +1,0 @@
-is = "idea"
-name = "That somebody speaks doesn’t mean stop"
-promise = "A sound makes the agent’s voice give way for a moment. Its work goes on until somebody means it to stop."
-order = 4
-examples = [
-  {given = "“mhm” while the agent speaks", get = "a short pause, and it goes on"},
-  {given = "“no, wait” while the agent speaks", get = "its voice stays quiet; what runs goes on in the background"},
-  {given = "somebody talks to somebody else", get = "the voice gives way; nothing else happens"},
-]

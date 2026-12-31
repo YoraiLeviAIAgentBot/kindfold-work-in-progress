@@ -1,7 +1,0 @@
-is = "job"
-name = "What is left"
-promise = "what we know is missing"
-order = 4
-
-[draw]
-wide = true

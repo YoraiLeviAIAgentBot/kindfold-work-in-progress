@@ -1,7 +1,0 @@
-is       = "action"
-name     = "See what I owe"
-promise  = "everybody gets one number"
-who      = "everybody else"
-order    = 3
-talks_to = "work-out-the-shares"
-then     = "pay-it-back"

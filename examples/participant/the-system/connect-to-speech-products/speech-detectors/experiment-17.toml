@@ -1,8 +1,0 @@
-is = "experiment"
-name = "experiment 17"
-order = 800
-promise = "When is a speech over, in Hebrew and English? Four ways side by side, real voices, a talk with marked ends. And does a speech-to-text product do well with pieces of 5 s?"
-takes = "people"
-can_change = "contracts between the parts: between-adapter-and-speech-products/ echo, finder, writer, voice, listener · adapter between agent and room: door_into_me.py, hearing.py, ways/…, settings.default.toml · connect to speech products: speech-detectors/PRODUCT/plug.py, speech-to-text-products/PRODUCT/plug.py, checks/hebrew_english/"
-good_enough = "at most 1 in 10 pauses for thought cut off, and sooner than a fixed pause; each language alone"
-if_not = "the fixed pause stays, for that language"

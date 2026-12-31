@@ -1,8 +1,0 @@
-is = "step"
-name = "run the shared check"
-order = 5
-reads = [
-  "tests-of-the-contracts",
-]
-check = "the mock and the new one pass the same check; no file of the adapter was changed"
-hands_on = "a green check, with day and version"

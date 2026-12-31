@@ -1,8 +1,0 @@
-is      = "consideration"
-name    = "Who pays the odd cent"
-promise = "ten euros don't split into three, so somebody pays one cent more"
-because = "whoever paid stands first in the list and pays it: nobody else sees a strange amount"
-decides = "split-evenly"
-[turned_down]
-"by lot" = "ask twice, get two answers"
-"round everybody up" = "the one who paid earns money from their friends"

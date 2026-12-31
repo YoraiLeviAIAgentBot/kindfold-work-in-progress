@@ -1,8 +1,0 @@
-is = "experiment"
-name = "experiment 10"
-order = 805
-promise = "How does each harness tell that a thought was broken off, and what does “end” do to a step that runs, and to a tidying of the memory?"
-takes = "login"
-can_change = "contracts between the parts: between-adapter-and-harness · adapter between agent and room: tapping_me.py · connect to agent harnesses: HARNESS/card.toml, claude-code/src/states.ts, grok/src/driver.ts, antigravity/src/driver.ts, mock-agent/agent.py"
-good_enough = "a sign each time; the step goes on"
-if_not = "“unknown” for 5 s, then another sign; “ending stops the step” on the card"

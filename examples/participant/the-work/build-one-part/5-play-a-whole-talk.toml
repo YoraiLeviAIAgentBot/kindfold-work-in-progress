@@ -1,9 +1,0 @@
-is = "step"
-name = "play a whole talk"
-order = 5
-reads = [
-  "test-group-chat-in-writing",
-  "test-conversations",
-]
-check = "the judge is green, and red with a planted mistake"
-hands_on = "status in the part’s about.toml: which test, and when"

@@ -1,9 +1,0 @@
-is = "experiment"
-name = "experiment 16"
-order = 803
-promise = "How soon is a dead line noticed? Which phones send nothing in a silence?"
-takes = "line"
-can_change = "contracts: contracts-between-the-parts/between-adapter-and-room, checks/expect.py, checks/scripts/net_gone_12s.yaml · the adapter: door_into_room.py · connect to chats and calls: python/room_adapters/base/plug.py, telegram/line_alive.py, ROOM/cards/, phone/sound.py, python/room_adapters/mock/plug.py"
-how = "net pulled ten times"
-good_enough = "as the card says"
-if_not = "another number; “a dead line may look like quiet”"

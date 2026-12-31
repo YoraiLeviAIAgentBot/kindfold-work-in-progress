@@ -1,9 +1,0 @@
-is = "idea"
-name = "Everybody in the room counts the same"
-promise = "One adapter serves one agent. It treats people and other agents alike and knows of no other adapter; whatever has to be settled between them is settled in the room, as among people."
-order = 7
-examples = [
-  {given = "two agents begin to speak at the same moment", get = "both stop, and chance decides who begins again"},
-  {given = "two agents in one room", get = "neither is told by its adapter that the other one is an agent"},
-  {given = "an agent among five people", get = "it has no shorter way to the word than they have"},
-]

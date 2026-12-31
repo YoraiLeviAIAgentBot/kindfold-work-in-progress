@@ -1,8 +1,0 @@
-is   = "link"
-says = "the program it runs in"
-back = "runs here"
-to   = ["program"]
-
-[draw]
-line   = "dashed"
-colour = "#a21caf"

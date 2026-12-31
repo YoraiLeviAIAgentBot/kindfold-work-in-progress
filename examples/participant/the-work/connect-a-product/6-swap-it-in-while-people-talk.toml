@@ -1,8 +1,0 @@
-is = "step"
-name = "swap it in while people talk"
-order = 6
-reads = [
-  "connect-and-swap-parts",
-]
-check = "no line is lost, and the way back works"
-hands_on = "status in its about.toml: tested, with which test, and when"

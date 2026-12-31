@@ -1,7 +1,0 @@
-is = "idea"
-name = "Looking is safe"
-promise = "to check or draw somebody else's folder never runs what lies in it"
-order = 5
-examples = [
-  { given = "a folder with a harmful program in it", get = "its text is shown; only “try” would run it" },
-]

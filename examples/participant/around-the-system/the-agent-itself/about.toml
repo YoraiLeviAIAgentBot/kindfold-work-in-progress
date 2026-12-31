@@ -1,7 +1,0 @@
-is = "outside"
-name = "the agent itself"
-promise = "Judgment stays here: whether something concerns me, whether I answer, whether I stop."
-order = 0
-passes = "words in; what I say and do out"
-talks_to = ["connect-to-agent-harnesses"]
-closes = ["B2"]

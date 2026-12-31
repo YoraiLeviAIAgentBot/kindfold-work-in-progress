@@ -1,6 +1,0 @@
-is       = "action"
-name     = "Pay the waiter"
-promise  = "one person pays everything, so the waiter needn't wait"
-who      = "the one who paid"
-order    = 1
-then     = "say-who-was-there"

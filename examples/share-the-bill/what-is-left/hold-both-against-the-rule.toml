@@ -1,5 +1,0 @@
-is      = "task"
-name    = "Hold both programs against the rule"
-promise = "`kindfold try` runs both against the three examples. The one in Python came out right; the one in JavaScript was run once by hand in a browser, with the same three answers"
-who     = "whoever changes the program"
-needs   = "split-evenly"

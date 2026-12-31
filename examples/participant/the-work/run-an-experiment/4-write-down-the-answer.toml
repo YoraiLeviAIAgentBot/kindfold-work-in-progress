@@ -1,9 +1,0 @@
-is = "step"
-name = "write down the answer"
-order = 4
-reads = [
-  "how-an-experiment-is-written-down",
-  {to = "telegram", says = "only about.toml"},
-]
-check = "yes, no or not known, with day and version"
-hands_on = "the answer, beside its question"

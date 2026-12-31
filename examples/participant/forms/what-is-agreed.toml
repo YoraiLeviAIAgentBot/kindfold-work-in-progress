@@ -1,8 +1,0 @@
-is     = "view"
-order  = 14
-asks   = "What was agreed at its border?"
-of     = ["part", "project", "program"]
-look   = ["keeps", "no_contract"]
-above  = true
-lines  = ["keeps", "holds_for"]
-silent = "no contract, and no reason"

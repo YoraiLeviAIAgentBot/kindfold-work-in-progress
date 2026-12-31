@@ -1,9 +1,0 @@
-is = "experiment"
-name = "experiment 4"
-order = 800
-promise = "Is the first syllable whole?"
-takes = "line"
-can_change = "contracts: contracts-between-the-parts/between-adapter-and-room · the adapter: door_into_room.py · connect to chats and calls: python/room_adapters/base/plug.py, telegram/sound_in.py, ROOM/cards/, node/discord/src/sound_in.ts"
-how = "silence for 5 s, then “no”, 50 times in each room; in Discord also right after coming in"
-good_enough = "49 of 50"
-if_not = "we can’t mend it: another library for that room, or its card says “may miss the first word”"

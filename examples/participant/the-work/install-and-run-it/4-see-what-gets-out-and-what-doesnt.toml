@@ -1,8 +1,0 @@
-is = "step"
-name = "see what gets out and what doesn’t"
-order = 4
-reads = [
-  "sandboxes",
-]
-check = "“participant check ada” tries it from inside the walls: what is not on the list doesn’t get out"
-hands_on = "the names the net may reach"

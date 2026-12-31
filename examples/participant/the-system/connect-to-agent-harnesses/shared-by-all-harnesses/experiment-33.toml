@@ -1,8 +1,0 @@
-is = "experiment"
-name = "experiment 33"
-order = 809
-promise = "How long may listen() wait? Gemini CLI, OpenCode. And does each harness start without a login when the address of its model is ours? By the manuals: Claude Code very likely, Codex and OpenCode likely, Gemini CLI open"
-takes = "own computer for the second half; login for listen()"
-can_change = "contracts between the parts: commands-the-agent-can-use, tests-of-the-contracts/contract_check.py, tests-of-the-contracts/check_harness_plug.py, tests-of-the-contracts/check_room_plug.py, tests-of-the-contracts/check_echo … · adapter between agent and room: door_into_me.py · connect to agent harnesses: shared-by-all-harnesses/run-the-commands-of-the-agent/server.ts, HARNESS/card.toml, mock-agent/model.py, mock-agent/forms/"
-good_enough = "a minute"
-if_not = "it answers earlier"

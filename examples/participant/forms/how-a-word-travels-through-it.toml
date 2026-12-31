@@ -1,8 +1,0 @@
-is     = "view"
-order  = 20
-asks   = "Which way does a word take?"
-of     = ["part", "project", "outside"]
-shows  = ["path"]
-back   = "stops"
-lines  = ["stops"]
-silent = ""

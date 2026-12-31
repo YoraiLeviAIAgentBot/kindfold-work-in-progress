@@ -1,9 +1,0 @@
-is = "step"
-name = "get the layers, and the harness from its maker: one command. Then make the new agent: one more"
-order = 3
-reads = [
-  "before-the-first-start",
-  "release",
-]
-check = "the harness has the version that was tried; “participant new ada claude-code 4” made /srv/ada and wrote both down. Whoever is unsure starts with the mock agent: no login, no money"
-hands_on = "an image on this computer, and the empty folders of ada"

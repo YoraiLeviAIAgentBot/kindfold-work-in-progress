@@ -1,9 +1,0 @@
-is = "idea"
-name = "What went out isn’t yet heard"
-promise = "The agent learns how far its words really went, and never that they were heard: only somebody’s reaction shows that."
-order = 6
-examples = [
-  {given = "its voice is broken off", get = "“went out up to word 5”, and the rest comes back to it"},
-  {given = "somebody spoke over it", get = "“went out, spoken over from word 4 on”"},
-  {given = "nobody knows whether a post arrived", get = "“perhaps written”; it isn’t written a second time by itself"},
-]

@@ -1,6 +1,0 @@
-is     = "view"
-order  = 12
-asks   = "In which program does it run?"
-of     = ["part"]
-look   = ["runs_in"]
-silent = "runs nowhere: files that only lie there"

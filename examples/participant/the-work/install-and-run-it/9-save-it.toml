@@ -1,8 +1,0 @@
-is = "step"
-name = "save it, and put the copy back once"
-order = 9
-reads = [
-  "upkeep",
-]
-check = "the copy put back knows the talk"
-hands_on = "a copy that is known to work"

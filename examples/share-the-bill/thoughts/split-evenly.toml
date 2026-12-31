@@ -1,8 +1,0 @@
-is       = "rule"
-name     = "Split evenly, and lose no cent"
-promise  = "all shares together are exactly the bill, and no two shares differ by more than one cent"
-examples = [
-  { total = 1000, people = 3, shares = [334, 333, 333] },
-  { total = 900,  people = 3, shares = [300, 300, 300] },
-  { total = 2,    people = 3, shares = [1, 1, 0] },
-]

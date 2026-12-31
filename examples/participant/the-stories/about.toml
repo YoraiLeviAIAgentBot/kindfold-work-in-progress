@@ -1,8 +1,0 @@
-is = "story"
-name = "the stories"
-promise = "What people notice, told as evenings. Each step names the parts it passes."
-order = 1
-
-[draw]
-columns = 3
-wide = true

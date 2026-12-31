@@ -1,6 +1,0 @@
-is = "outside"
-name = "calls chats and people"
-promise = "People and other agents speak, write and interrupt me there."
-order = 4
-passes = "sound, lines, status"
-talks_to = ["connect-to-chats-and-calls"]

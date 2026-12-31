@@ -1,8 +1,0 @@
-is = "experiment"
-name = "experiment 14"
-order = 800
-promise = "OpenCode: is a step really not done when its permission hook says “deny”, do I read the reason, and which steps are checked for no permission?"
-takes = "login"
-can_change = "contracts between the parts: between-adapter-and-harness · adapter between agent and room: door_into_me.py · connect to agent harnesses: HARNESS/card.toml, opencode/plugin/index.ts"
-good_enough = "20 of 20; the list of those without a check"
-if_not = "its card says “can’t before a step”; words come by “steer”, after it"

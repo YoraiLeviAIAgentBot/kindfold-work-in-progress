@@ -1,5 +1,0 @@
-is       = "part"
-name     = "Ask for the bill"
-promise  = "takes the total and the names, and gives nothing on that can't be split"
-order    = 1
-talks_to = [{ to = "work-out-the-shares", says = "the total in cents, and how many people" }]

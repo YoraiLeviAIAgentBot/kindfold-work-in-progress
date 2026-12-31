@@ -1,8 +1,0 @@
-is = "experiment"
-name = "experiment 19"
-order = 800
-promise = "How long do a speech-to-text product and a voice take to start? And while they work, does the part still give its sign of life each second, or does the product hold Python’s lock?"
-takes = "own computer"
-can_change = "contracts between the parts: service-gate · adapter between agent and room: plugin_manager.py, part.py, health_check.py · connect to speech products: base.py, service.py, gate_client.py, text-to-speech-products/PRODUCT/plug.py, PRODUCT/card.toml"
-good_enough = "10 s; every sign there, in 10 min of work"
-if_not = "one always stands ready beside it; a product that holds the lock runs behind the gate, in a program of its own"

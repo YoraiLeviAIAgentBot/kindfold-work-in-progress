@@ -1,8 +1,0 @@
-is   = "kind"
-like = "thing"
-says = "everything we build: the border between ours and the others’"
-face = "design"
-
-[draw]
-colour = "#1f5fbf"
-columns = 1

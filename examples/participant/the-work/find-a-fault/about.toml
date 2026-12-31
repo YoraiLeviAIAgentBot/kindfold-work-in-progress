@@ -1,6 +1,0 @@
-is = "job"
-name = "find a fault"
-promise = "A word was lost or came late: find the part, not a guess."
-order = 7
-for_whom = "whoever repairs it"
-example_of = "any part; shown with “speech to text”. The beginning and the end are always the same, only the folder in the middle changes"

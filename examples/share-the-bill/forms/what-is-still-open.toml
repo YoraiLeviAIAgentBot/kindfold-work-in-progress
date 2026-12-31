@@ -1,7 +1,0 @@
-is      = "view"
-order   = 7
-asks    = "Which task is still open?"
-of      = ["task"]
-look    = ["done"]
-missing = true
-silent  = "still open"
