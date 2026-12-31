@@ -6,12 +6,12 @@
 <link rel="icon" href="data:,"><link rel="stylesheet" href="map.css">
 <header>
   <form id="open"><b>Kindfold</b><input id="repo" placeholder="owner/repository" aria-label="GitHub repository" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button>Open</button><button type="button" id="folder">My folder</button><input type="file" id="pick" webkitdirectory multiple hidden></form>
-  <div id="bar"><input id="find" placeholder="Find a box" aria-label="Find a box" autocapitalize="off" spellcheck="false"><button id="lines" aria-expanded="false">Lines</button><button id="proposal" hidden></button><button id="wrong" class="soft" hidden></button><a href="about.html">What is this?</a></div>
+  <div id="bar"><input id="find" placeholder="Find a box" aria-label="Find a box" autocapitalize="off" spellcheck="false"><button id="lines">Lines</button><button id="ask" hidden>Ask</button><button id="proposal" hidden></button><button id="wrong" class="soft" hidden></button><a href="about.html">What is this?</a></div>
 </header>
 <main>
   <canvas id="map" aria-label="Map: boxes in boxes. Arrow keys move, plus and minus zoom, Escape goes one box up."></canvas>
   <nav id="crumbs" aria-label="Where you are"></nav>
-  <div id="say" role="status"></div>
+  <div id="say" role="status">opening … If this stays, the browser is too old for the map: it takes Safari 14.5, Firefox 90 or Chrome 92, or a newer one.</div>
   <div id="zoom"><button data-z="1.6" aria-label="closer">+</button><button data-z="0.625" aria-label="farther">−</button><button data-z="0" aria-label="the whole map">▣</button></div>
   <div id="found" hidden></div>
   <aside id="panel" hidden></aside>

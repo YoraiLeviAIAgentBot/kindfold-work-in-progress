@@ -2,11 +2,12 @@
 import { NestingMap } from './draw.js';
 import { Proposal, seen } from './propose.js';
 import * as from from './read.js';
+import { questions } from './ask.js';
 
 const $ = id => document.getElementById(id), plain = s => String(s).replace(/[_-]/g, ' ');
 const el = (tag, over = {}, ...kids) => { const { style, on, ...o } = over, e = Object.assign(document.createElement(tag), o); for (const [k, v] of Object.entries(style || {})) e.style.setProperty(k, v); if (on) e.addEventListener('click', on); e.append(...kids.filter(k => k !== null && k !== undefined && k !== false)); return e; };
 const colour = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#8a8f9c';
-let world = null, prop = null, shown = new Set(), turn = 0, waiting = '';                   // waiting: a link to a proposal for a folder that is not open yet
+let world = null, prop = null, shown = new Set(), asked = null, turn = 0, held = '', waiting = '';                   // waiting: a link to a proposal for a folder that is not open yet
 
 const map = new NestingMap($('map'), { onSelect: n => n ? box(n) : close(), onOpen: () => { }, moved: crumbs, covered: () => $('panel').hidden || innerWidth >= 900 ? 0 : $('panel').offsetHeight });
 window.kindfold = { map, get world() { return world; }, get proposal() { return prop; } };       // for whoever wants to try something in the browser's console
@@ -23,7 +24,7 @@ async function open(get, hash = '') {
     const w = await from.read(files, { say: t => mine === turn && say(t), changed: n => { if (mine === turn) { map.changed(n); if (map.here === n && !$('panel').hidden) box(n, true); } } }); if (mine !== turn) return;
     if (waiting && Proposal.where(waiting) === files.at) hash = waiting;
     world = w; prop = new Proposal(w); shown = new Set(); map.lines(null); $('proposal').hidden = true; $('lines').classList.remove('on'); $('find').value = ''; document.title = `${w.name} · Kindfold`;
-    map.show(w); say(''); wrong();
+    map.show(w); say(''); wrong(); asked = null; $('ask').classList.remove('on'); $('ask').hidden = !questions(w).length;
     const h = new URLSearchParams(hash.replace(/^#/, '')), b = h.get('b'), n = b ? w.nodes.find(n => n.path === b) : files.start ? w.nodes.find(n => n.path === files.start) : null;
     if (h.get('p')) { await prop.fromLink(hash); waiting = ''; await changed(); proposal(); } else if (n) { map.go(n, false); map.select(n); box(n); }
     if (!h.get('p')) address(n || null);
@@ -31,7 +32,7 @@ async function open(get, hash = '') {
   });
 }
 async function address(n) {                                // each repository, and each box in it, has an address of its own; a proposal stays in it until it is empty
-  if (prop.list.length) { try { history.replaceState(null, '', await prop.link()); } catch { } return; }
+  if (prop.list.length) { try { history.replaceState(null, '', await prop.link()); held = location.hash; } catch { say('This proposal is too big for the address: a reload would lose it. Save it as a file.', true); } return; }
   const at = world.files.at; if (!at.startsWith('github:')) { history.replaceState(null, '', location.pathname); return; }
   history.replaceState(null, '', '#' + new URLSearchParams({ at, ...(n?.path ? { b: n.path } : {}) }));
 }
@@ -54,7 +55,7 @@ function start() {
   else if (at) { waiting = location.hash; open(own).then(() => say(`This link belongs to a folder named "${at.slice(7)}". Open the same folder with "My folder", and the proposal shows on it.`)); }
   else { const r = repo(location.hash.slice(1)); r ? open(say => from.fromGitHub(r, { say })) : open(own); }
 }
-addEventListener('hashchange', () => { const at = Proposal.where(location.hash); if (world && at === world.files.at && location.hash.includes('p=')) trying(async () => { await prop.fromLink(location.hash); await changed(); proposal(); }); else start(); });
+addEventListener('hashchange', () => { const at = Proposal.where(location.hash); if (world && at === world.files.at && location.hash.includes('p=')) trying(async () => { if (prop.list.length && location.hash !== held && !confirm(`${prop.list.length} proposed changes are not handed on yet. Put the ones from this link in their place?`)) return; await prop.fromLink(location.hash); await changed(); proposal(); }); else start(); });
 
 // ---- where one is
 let last = null;
@@ -63,7 +64,7 @@ for (const b of $('zoom').children) b.addEventListener('click', () => { const z 
 
 // ---- finding
 $('find').addEventListener('input', () => {
-  const q = $('find').value.trim().toLowerCase(), F = $('found'); if (!q || !world) { F.hidden = true; map.dim(null); return; }
+  const q = $('find').value.trim().toLowerCase(), F = $('found'); if (!q || !world) { F.hidden = true; return; }
   const L = world.nodes.map(n => { const a = n.name.toLowerCase(), i = a === q ? 0 : a.startsWith(q) ? 1 : a.includes(q) ? 2 : n.path.toLowerCase().includes(q) ? 3 : (n.says || '').toLowerCase().includes(q) ? 4 : 9; return [i, n]; }).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1].path.length - b[1].path.length);
   F.replaceChildren(el('button', { disabled: true }, el('small', { textContent: L.length ? `${L.length} found${L.length > 40 ? ', the first 40' : ''}` : 'nothing of that name' })), ...L.slice(0, 40).map(([, n]) => el('button', { on: () => { F.hidden = true; $('find').blur(); visit(n); } }, el('b', { textContent: n.name }), ' ', el('small', { textContent: `${plain(n.kind)} · ${n.path || world.name}` })))); F.hidden = false;
 });
@@ -82,7 +83,7 @@ function box(n, again) {
   for (const l of n.links) put(out, l.name, l.to, l); for (const m of world.nodes) for (const l of m.links) if (l.to === n) put(back, l.name, m, l);
   const strings = (M, a) => [...M].map(([k, { l, L }]) => el('div', { className: 'one', style: { '--l': colour(l.colour) } }, el('b', { textContent: a ? `${plain(k)} → ` : `${plain(k)} ← ` }), ...[...L].slice(0, 60).flatMap(([x, s]) => [link(x), s ? ` ${s} ` : ' ']), L.size > 60 ? `… ${L.size} in all` : ''));
   const facts = Object.entries(n.data || {}).filter(([k, v]) => !['is', 'name', 'promise', 'order', 'draw', '_body'].includes(k) && !world.forms?.links?.[k] && v !== '' && v !== null), text = el('div');
-  panel(el('h2', { textContent: n.name }), el('small', { textContent: `${plain(n.kind)}${n.path ? ' · ' + n.path : ''}` }), n.says && el('p', { textContent: n.says }),
+  panel(el('h2', { textContent: n.name }), el('small', { textContent: `${plain(n.kind)}${n.path ? ' · ' + n.path : ''}` }), n.says && el('p', { textContent: n.says }), asked?.on.get(n)?.text && el('div', { className: 'one', style: { '--l': asked.on.get(n).yes ? '#0b6b3a' : '#b3261e' } }, el('b', { textContent: asked.asks + ' ' }), asked.on.get(n).text),
     el('div', { className: 'row' }, el('button', { textContent: 'Go there', on: () => map.go(n) }), n.up && el('button', { className: 'soft', textContent: 'One box up', on: () => visit(n.up) }), el('button', { className: 'soft', textContent: 'Propose a change', on: () => propose(n) })),
     out.size + back.size > 0 && el('h3', { textContent: 'Hangs together with' }), ...strings(out, true), ...strings(back, false),
     ...facts.map(([k, v]) => el('p', {}, el('b', { textContent: plain(k) + ': ' }), typeof v === 'object' && !(Array.isArray(v) && v.every(x => typeof x !== 'object')) ? el('pre', { textContent: told(v) }) : [].concat(v).join(' · '))),
@@ -92,9 +93,21 @@ function box(n, again) {
 }
 function told(v, d = 0) { const s = '  '.repeat(d); if (Array.isArray(v)) return v.map(x => typeof x === 'object' ? told(x, d) : s + x).join('\n'); if (v && typeof v === 'object') return Object.entries(v).map(([k, x]) => typeof x === 'object' ? `${s}${plain(k)}:\n${told(x, d + 1)}` : `${s}${plain(k)}: ${x}`).join('\n'); return s + v; }
 
+// signs that nobody sees, or that turn the writing round, are written out
+const visible = t => t.replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, c => `⟨${c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')}⟩`);
+
 // ---- what could not be read
 function wrong() { const L = world.wrong; $('wrong').hidden = !L.length; $('wrong').textContent = `${L.length} not read`; }
 $('wrong').addEventListener('click', () => panel(el('h2', { textContent: 'Not read, or not as meant' }), ...world.wrong.slice(0, 200).map(([p, x]) => el('p', {}, el('b', { textContent: (p || world.name) + ' ' }), x)), world.wrong.length > 200 && `… ${world.wrong.length} in all`));
+
+// ---- asking: the boxes that answer stay bright and carry their answer, all others fade
+$('ask').addEventListener('click', () => {
+  panel(el('h2', { textContent: 'Ask the map' }), asked && el('button', { className: 'soft', textContent: 'No question: show everything', on: () => { asked = null; map.answers(null); $('ask').classList.remove('on'); close(); } }),
+    el('div', { className: 'row' }, ...questions(world).map(q => el('button', { className: 'to' + (asked?.name === q.name ? ' on' : ''), textContent: `${q.asks} (${q.on.size})`, on: () => {
+      asked = q; $('ask').classList.add('on'); map.answers(q.on); map.whole(); const L = [...q.on], no = L.filter(([, a]) => !a.yes);
+      panel(el('h2', { textContent: q.asks }), el('p', { textContent: `${L.length} boxes` + (no.length ? `, ${no.length} without an answer` : '') }), el('button', { className: 'soft', textContent: '← all questions', on: () => $('ask').click() }), ...[...no, ...L.filter(([, a]) => a.yes)].map(([n, a]) => el('div', { className: 'one', style: { '--l': a.yes ? '#0b6b3a' : '#b3261e' } }, link(n), a.text && ' ' + a.text)));
+    } }))));
+});
 
 // ---- lines
 $('lines').addEventListener('click', () => {
@@ -122,7 +135,7 @@ $('proposal').addEventListener('click', () => proposal());
 function proposal() {
   $('panel').classList.remove('big'); const W = { edit: 'change', add: 'new', remove: 'take away', move: 'move', note: 'note' }, C = { edit: '#c77700', add: '#0b6b3a', remove: '#b3261e', move: '#6b2fa0', note: '#1f5fbf' }, L = prop.list;
   if (!L.length) { close(); return; }
-  panel(el('h2', { textContent: `Proposed: ${L.length}` }), ...L.map(p => el('div', { className: 'one', style: { '--l': C[p.do] } }, el('b', { textContent: W[p.do] + ' ' }), p.path + (p.to ? ` → ${p.to}` : ''), p.note && p.do !== 'note' && el('p', { textContent: p.note }), p.do !== 'move' && el('pre', { textContent: seen(p) }))),
+  panel(el('h2', { textContent: `Proposed: ${L.length}` }), ...L.map(p => el('div', { className: 'one', style: { '--l': C[p.do] } }, el('b', { textContent: W[p.do] + ' ' }), p.path + (p.to ? ` → ${p.to}` : ''), p.note && el('pre', { textContent: visible(p.note) }), !['move', 'note'].includes(p.do) && el('pre', { textContent: seen(p) }))),
     el('div', { className: 'row' }, el('button', { textContent: 'Copy a link to it', on: b => handing(b.currentTarget, async () => { const l = await prop.link(); try { await navigator.clipboard.writeText(l); return 'The link is copied. Whoever opens it sees the map with your proposal.'; } catch { const i = el('input', { value: l, readOnly: true, ariaLabel: 'the link', style: { width: '100%' } }); $('panel').querySelector('h2').after(el('p', { textContent: 'Copy this link:' }), i); i.focus(); i.select(); return ''; } }) }),
       el('button', { textContent: 'Save as a file', on: () => trying(async () => { const u = URL.createObjectURL(new Blob([await prop.patch()], { type: 'text/x-diff' })); el('a', { href: u, download: `${world.name.replace(/[^\w.-]+/g, '-')}.patch` }).click(); setTimeout(() => URL.revokeObjectURL(u), 9000); }) }),
       world.files.at.startsWith('github:') && el('button', { className: 'soft', textContent: 'Bring it to GitHub', on: () => trying(async () => { const w = window.open('', '_blank'); let a; try { a = await prop.issue(location.href.split('#')[0]); } catch (x) { w?.close(); throw x; } if (w) { w.opener = null; w.location = a; } else location.href = a; }) }), el('button', { className: 'soft', textContent: 'Undo the last one', on: async () => { prop.undo(); await changed(); proposal(); } })),

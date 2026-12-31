@@ -1,4 +1,5 @@
 is = "task"
 name = "Change a folder by touching the picture"
-promise = "move a box, and the folder moves"
+promise = "drag a box to another place, and the move is proposed"
 who = "nobody yet"
+done = "half of it, since 31 December 2026: on the map one can propose to change, add, move or take away; dragging is still missing"

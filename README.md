@@ -6,6 +6,17 @@ Kindfold opens any repository or folder as one map: boxes inside boxes, from the
 
 It works with every repository as it is. It shows more when a folder says what it means: Each folder and each file stands for one concept: a big picture, an action, a thought, a task, a part of a program, a function. You write down what it is and what it hangs together with. The program draws it, and the picture can answer questions.
 
+## The map
+
+Open https://yoraileviaiagentbot.github.io/kindfold-work-in-progress/ and write `owner/repository`, or choose a folder of your own computer.
+
+- **Zoom and drag** with fingers, mouse or keys. The closer you come, the more a box shows: its name, its sentence, the boxes in it, its text.
+- **Tap a box** to read it and to see its lines. **Lines** shows all of one sort, bundled from afar and apart when you come closer.
+- **Propose a change** to any box: change a text, add, move, take away, or write a note. It shows on the map, and you hand it on as a link, as a file for `git apply`, or in GitHub's own form. Your files stay as they are.
+- Each repository, and each box in it, has an address of its own.
+
+It runs in your browser. There is no server of ours, and what you open goes nowhere. A public repository comes straight from GitHub, which answers about 60 questions an hour without a login; each opening takes two.
+
 ## Two faces
 
 | The concept | Its body |
@@ -20,7 +31,9 @@ An idea stands once. It can have many bodies, in any language or technology, and
 
 All kinds lie side by side in one flat folder, `forms/`. A form says what this kind of thing is, what it must say, and how it is drawn. **The program knows no kind by name.** Do you need a kind that nobody thought of? Add a file to `forms/`, and it is drawn. The forms are concepts, too, so the same program draws them.
 
-## Try it
+## On your own computer
+
+The map needs nothing of this. The program checks a folder against its forms, runs its examples, and draws the folder as one long page.
 
 It needs Python 3.11 or newer, and nothing else.
 
@@ -64,5 +77,7 @@ Own kinds, links and questions exist elsewhere: LikeC4 has them for software dia
 - It doesn't check whether a design is good. It only sees what is missing, misspelt, or points at nothing.
 - `try` calls one function with plain values: numbers, texts, lists. A program that waits, listens or talks to others needs tests of its own.
 - `try` runs the code that lies in the folder. Use it only on folders you trust. `check` and `draw` never run anything, unless you write `--try` behind `draw`: then the results stand in the picture. The page tells the browser to run only its own script, so a picture or template from the folder can't bring one along. Symbolic links aren't followed.
-- The picture is made from the files. You can't change the files by touching the picture.
-- A very big folder makes a very big picture. The largest we drew has about four hundred concepts.
+- The map proposes; it never writes into your files. Boxes can't be moved by dragging them yet.
+- The map reads classes and functions from the text, without running it. In unusual code it can miss some.
+- Lines in ordinary repositories are the ones that can be read from the files: what imports what, and which text links to which file.
+- The map was tried in Chrome only so far, and never on a real iPhone.

@@ -7,13 +7,13 @@ const LEAST = 34;                                         // so many pixels a bo
 
 export class NestingMap {
   constructor(canvas, on = {}) {
-    this.c = canvas; this.g = canvas.getContext('2d'); this.ruler = document.createElement('canvas').getContext('2d'); this.on = on; this.world = null; this.here = null; this.names = null; this.only = null; this.list = [];
+    this.c = canvas; this.g = canvas.getContext('2d'); this.ruler = document.createElement('canvas').getContext('2d'); this.on = on; this.world = null; this.here = null; this.names = null; this.told = null; this.list = [];
     this.wide = new Map(); this.cut = new Map(); this.pins = new Map(); this.asked = false; this.fly = null;
     new ResizeObserver(() => this.size()).observe(canvas); this.hands(); this.size();
   }
 
   // ---- where things lie
-  show(world) { this.world = world; this.here = null; this.pairs = null; this.names = null; this.pins = new Map(); this.only = null; this.ghosts = []; this.hue(world.root, null, 0); this.shape(); this.whole(false); }
+  show(world) { this.world = world; this.here = null; this.pairs = null; this.names = null; this.pins = new Map(); this.told = null; this.ghosts = []; this.hue(world.root, null, 0); this.shape(); this.whole(false); }
   size() {
     const r = this.c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 3), old = this.W;
     this.W = r.width; this.H = r.height; this.d = d; this.c.width = Math.round(r.width * d); this.c.height = Math.round(r.height * d);
@@ -77,7 +77,8 @@ export class NestingMap {
   // ---- what the page asks for
   select(n) { this.here = n; this.pairs = null; this.draw(); }
   lines(names) { this.names = names && new Set(names); this.pairs = null; this.draw(); }
-  dim(set) { this.only = set; this.draw(); }
+  // the answers to a question: Map node → {yes, text}. What lies around an answer stays bright, too, or one wouldn't see where it is
+  answers(on) { this.told = on; this.path = on && new Set(); for (let n of on ? on.keys() : []) for (; n; n = n.up) this.path.add(n); this.draw(); }
   changed(n) { this.pairs = null; if (n) { n.heft = 0; for (const k of n.kids) k.at = null; this.inks(n); } this.draw(); }
   // proposed changes: what is new or moved gets a box of its own where it would lie; nothing else moves away from its place except its neighbours
   marks(list) {
@@ -106,7 +107,7 @@ export class NestingMap {
   colour(c) { return /^#[0-9a-f]{6}$/i.test(c) ? c : '#55555f'; }
   one(n, r, veil, mute) {
     if (r.x > this.W || r.y > this.H || r.x + r.w < 0 || r.y + r.h < 0) return;
-    const g = this.g, ink = this.colour(n.ink), least = Math.min(r.w, r.h), pin = this.pins.get(n); if (this.only && !n.answers) veil = .28;
+    const g = this.g, ink = this.colour(n.ink), least = Math.min(r.w, r.h), pin = this.pins.get(n); const said = this.told?.get(n); if (this.told && !this.path.has(n) && !this.under_answer(n)) veil = Math.min(veil, .16);
     g.globalAlpha = veil; if (!mute) this.seen.push([n, r]);
     if (least < 3 || mute && least < 12 && !pin) { g.fillStyle = this.tint(ink, .6); g.fillRect(r.x, r.y, r.w, r.h); return; }
     const x = Math.max(r.x, -20), y = Math.max(r.y, -20), w = Math.min(r.x + r.w, this.W + 20) - x, h = Math.min(r.y + r.h, this.H + 20) - y, R = least < 14 ? 1 : Math.min(9, least * .06);
@@ -117,6 +118,13 @@ export class NestingMap {
     if (n.kids.length && near > 7) { if (!n.kids[0].at || n.kids.some(k => !k.at)) this.place(n, r.w, r.h); for (const k of n.kids) this.one(k, this.inside(r, k), open ? veil : veil * .4, mute || !open); g.globalAlpha = veil; }
     if (mute) return;
     if (open) this.head(n, r, ink); else if (!n.kids.length && least > 90 && r.w > 130) this.leaf(n, r, ink); else this.over(n, r, ink);
+    if (said) this.answer(said, r);
+  }
+  under_answer(n) { for (; n; n = n.up) if (this.told.has(n)) return true; return false; }
+  // the answer as a stripe at the lower edge of its box
+  answer(a, r) {
+    const g = this.g, px = Math.max(9, Math.min(15, r.h * .1)), w = r.w - 8, c = a.yes ? '#0b6b3a' : '#b3261e', L = a.text && r.w > 60 && r.h > 34 ? this.wrap(a.text, px, w - 10, Math.max(1, Math.min(6, Math.floor(r.h * .42 / (px * 1.25)))), true) : [], h = L.length ? L.length * px * 1.25 + 7 : Math.max(3, Math.min(8, r.h * .12));
+    g.fillStyle = c; g.fillRect(r.x + 2, r.y + r.h - h - 2, r.w - 4, h); g.fillStyle = '#fff'; g.font = this.font(px, true); g.textAlign = 'left'; g.textBaseline = 'middle'; L.forEach((l, i) => g.fillText(l, r.x + 9, r.y + r.h - h + 2 + px * (.62 + i * 1.25)));
   }
   font(px, bold, mono) { return `${bold ? '700 ' : ''}${px}px ${mono ? MONO : FONT}`; }
   long(s, px, bold) { const k = (bold ? 'b' : 'n') + s; let v = this.wide.get(k); if (v === undefined) { this.ruler.font = this.font(20, bold); v = this.ruler.measureText(s).width / 20; if (this.wide.size > 40000) this.wide.clear(); this.wide.set(k, v); } return v * px; }
@@ -168,13 +176,14 @@ export class NestingMap {
   }
 
   // ---- what hangs together
-  ends(n, r) { while (n.up && Math.min(this.box(n).w, this.box(n).h) < 16) n = n.up; return n; }
+  // seen from afar the lines run from region to region, as one with their number; closer by they part. The lines of the chosen box always go to the very box
+  end(n, other, least) { while (n.up && !this.holds(n.up, other)) { const b = this.box(n); if (Math.min(b.w, b.h) >= least) break; n = n.up; } return n; }
   strings() {
     const g = this.g, here = this.here, mine = n => { while (n) { if (n === here) return true; n = n.up; } return false; }, D = new Map(); g.globalAlpha = 1;
     if (!here && !this.names) return;
     if (!this.pairs) { this.pairs = []; for (const n of this.each()) for (const l of n.links) { const a = !!here && mine(n), b = !!here && mine(l.to), own = a !== b; if (own || this.names?.has(l.name)) this.pairs.push([n, l, own]); } }     // found once, placed anew in each frame
     for (const [n, l, own] of this.pairs) {
-      const p = this.ends(n), q = this.ends(l.to); if (p === q || this.holds(p, q) || this.holds(q, p)) continue;
+      const p = this.end(n, l.to, own ? 16 : 100), q = this.end(l.to, n, own ? 16 : 100); if (p === q || this.holds(p, q) || this.holds(q, p)) continue;
       const k = p.i + '>' + q.i + l.name + (p.path + q.path), o = D.get(k); if (o) { o.n++; o.own ||= own; } else D.set(k, { p, q, l, n: 1, own });
     }
     for (const e of [...D.values()].sort((a, b) => a.own - b.own).slice(-600)) this.string(this.box(e.p), this.box(e.q), this.colour(e.l.colour || '#16161a'), e.l.dashed, e.own, e.n);
@@ -184,9 +193,10 @@ export class NestingMap {
   string(a, b, c, dashed, own, n) {
     const g = this.g, A = { x: a.x + a.w / 2, y: a.y + a.h / 2 }, B = { x: b.x + b.w / 2, y: b.y + b.h / 2 }, edge = (r, m, o) => { const dx = o.x - m.x, dy = o.y - m.y, t = Math.min(dx ? r.w / 2 / Math.abs(dx) : 9, dy ? r.h / 2 / Math.abs(dy) : 9, 1); return { x: m.x + dx * t, y: m.y + dy * t }; };
     const p = edge(a, A, B), q = edge(b, B, A); if (Math.max(p.x, q.x) < 0 || Math.min(p.x, q.x) > this.W || Math.max(p.y, q.y) < 0 || Math.min(p.y, q.y) > this.H) return;
-    const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, bend = Math.min(60, d * .16), mx = (p.x + q.x) / 2 - dy / d * bend, my = (p.y + q.y) / 2 + dx / d * bend, w = (own ? 2.6 : 1.4) + Math.min(4, Math.log2(n)), t = Math.atan2(q.y - my, q.x - mx), s = 6 + w * 1.6;
-    g.globalAlpha = own ? 1 : .55; g.setLineDash([]); for (const [col, wide] of [['#fff', w + 3], [c, w]]) { if (col === c && dashed) g.setLineDash([9, 6]); g.beginPath(); g.moveTo(p.x, p.y); g.quadraticCurveTo(mx, my, q.x - Math.cos(t) * s * .7, q.y - Math.sin(t) * s * .7); g.strokeStyle = col; g.lineWidth = wide; g.stroke(); }
+    const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, bend = Math.min(60, d * .16), mx = (p.x + q.x) / 2 - dy / d * bend, my = (p.y + q.y) / 2 + dx / d * bend, w = (own ? 2.6 : 1.4) + Math.min(6, Math.log2(n)), t = Math.atan2(q.y - my, q.x - mx), s = 6 + w * 1.6;
+    g.globalAlpha = own ? 1 : .85; g.setLineDash([]); for (const [col, wide] of [['#fff', w + 3], [c, w]]) { if (col === c && dashed) g.setLineDash([9, 6]); g.beginPath(); g.moveTo(p.x, p.y); g.quadraticCurveTo(mx, my, q.x - Math.cos(t) * s * .7, q.y - Math.sin(t) * s * .7); g.strokeStyle = col; g.lineWidth = wide; g.stroke(); }
     g.setLineDash([]); g.beginPath(); g.moveTo(q.x, q.y); g.lineTo(q.x - Math.cos(t - .42) * s * 1.5, q.y - Math.sin(t - .42) * s * 1.5); g.lineTo(q.x - Math.cos(t + .42) * s * 1.5, q.y - Math.sin(t + .42) * s * 1.5); g.closePath(); g.fillStyle = c; g.fill(); g.globalAlpha = 1;
+    if (n > 1 && !own) { const x = (p.x + 2 * mx + q.x) / 4, y = (p.y + 2 * my + q.y) / 4, W = this.long(String(n), 13, true) + 12; g.beginPath(); if (g.roundRect) g.roundRect(x - W / 2, y - 10, W, 20, 10); else g.rect(x - W / 2, y - 10, W, 20); g.fillStyle = c; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); g.fillStyle = '#fff'; g.font = this.font(13, true); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, x, y + .5); g.textAlign = 'left'; }
   }
   rings() { if (!this.here) return; const r = this.box(this.here), g = this.g; g.globalAlpha = 1; for (const [c, w] of [['#16161a', 7], ['#ffc83d', 4]]) { g.strokeStyle = c; g.lineWidth = w; g.strokeRect(r.x - 2, r.y - 2, r.w + 4, r.h + 4); } }
   around() { let n = this.world.root; for (; ;) { const k = n.kids.find(k => { if (!k.at) return false; const r = this.box(k); return r.x <= this.W * .3 && r.y <= this.H * .3 && r.x + r.w >= this.W * .7 && r.y + r.h >= this.H * .7; }); if (!k) return n; n = k; } }
@@ -195,7 +205,7 @@ export class NestingMap {
   // ---- hands: one finger moves, two enlarge, a tap chooses, a second tap on the same box goes to it
   hands() {
     const c = this.c, F = new Map(), at = e => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }; let way = 0, last = null, v = null; c.style.touchAction = 'none';
-    c.addEventListener('pointerdown', e => { if (e.button) return; c.setPointerCapture(e.pointerId); F.set(e.pointerId, at(e)); this.glide = 0; if (F.size === 1) { way = 0; v = { x: 0, y: 0, t: e.timeStamp }; } else way = 99; });
+    c.addEventListener('pointerdown', e => { if (e.button) return; try { c.setPointerCapture(e.pointerId); } catch { /* that finger is gone already */ } F.set(e.pointerId, at(e)); this.glide = 0; if (F.size === 1) { way = 0; v = { x: 0, y: 0, t: e.timeStamp }; } else way = 99; });
     c.addEventListener('pointermove', e => {
       const a = F.get(e.pointerId); if (!a || !this.world) return; const b = at(e), dx = b.x - a.x, dy = b.y - a.y;
       if (F.size === 1) { way += Math.hypot(dx, dy); if (way < 6) return; F.set(e.pointerId, b); const dt = Math.max(1, e.timeStamp - v.t); v = { x: .7 * dx / dt + .3 * v.x, y: .7 * dy / dt + .3 * v.y, t: e.timeStamp }; this.pan(dx, dy); return; }
@@ -209,6 +219,8 @@ export class NestingMap {
     };
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
     c.addEventListener('wheel', e => { if (!this.world) return; e.preventDefault(); const a = at(e), k = e.deltaMode === 1 ? 30 : e.deltaMode ? 400 : 1; if (e.shiftKey) { this.pan(-(e.deltaX || e.deltaY) * k, 0); return; } this.zoom(Math.exp(-Math.max(-240, Math.min(240, e.deltaY * k)) * (e.ctrlKey ? .01 : .0022)), a.x, a.y); }, { passive: false });
+    let pinch = 1;                                          // two fingers on the trackpad of a Mac: Safari tells it in events of its own
+    c.addEventListener('gesturestart', e => { e.preventDefault(); pinch = e.scale; }); c.addEventListener('gesturechange', e => { e.preventDefault(); if (this.world && !F.size && e.scale > 0) { const a = at(e); this.zoom(e.scale / pinch, a.x, a.y); } pinch = e.scale; });
     c.tabIndex = 0; c.addEventListener('keydown', e => { const k = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key]; if (k) this.pan(...k); else if (e.key === '+' || e.key === '=') this.zoom(1.4); else if (e.key === '-') this.zoom(1 / 1.4); else if (e.key === '0') this.whole(); else if (e.key === 'Enter' && this.here) this.go(this.here); else if (e.key === 'Escape' || e.key === 'Backspace') { const u = (this.here || this.around()).up || this.world.root; this.select(u); this.on.onSelect?.(u); this.go(u); } else return; e.preventDefault(); });
   }
   slide(vx, vy) { const id = this.glide = Math.random(); let t = performance.now(); const f = n => { if (this.glide !== id) return; const dt = Math.min(40, n - t); t = n; vx *= .95 ** (dt / 16); vy *= .95 ** (dt / 16); this.pan(vx * dt, vy * dt); if (Math.hypot(vx, vy) > .02) requestAnimationFrame(f); }; requestAnimationFrame(f); }
