@@ -47,6 +47,12 @@ class Safe(unittest.TestCase):
         self.put('mine.txt', 'MINE'); os.makedirs(self.f + '/out'); os.symlink(self.t + '/mine.txt', self.f + '/out/index.html')
         with self.assertRaises(SystemExit): draw(self.f, self.f + '/out')
         self.assertEqual(words(self.t + '/mine.txt'), 'MINE')
+        os.makedirs(self.t + '/site'); self.put('site/index.html', 'MINE'); os.symlink(self.t + '/site', self.f + '/linked')
+        with self.assertRaises(SystemExit): draw(self.f, self.f + '/linked')
+        with self.assertRaises(SystemExit): draw(self.f, self.f + '/linked/')
+        self.assertEqual(words(self.t + '/site/index.html'), 'MINE')
+        os.makedirs(self.t + '/piped'); os.mkfifo(self.t + '/piped/index.html')
+        with self.assertRaises(SystemExit): draw(self.f, self.t + '/piped')
 
     def test_python_m_inside_the_folder_runs_nothing_of_it(self):
         self.put('folder/json.py', 'print("IT RAN")'); self.put('folder/tomllib.py', 'print("IT RAN")')

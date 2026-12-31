@@ -4,7 +4,7 @@ Dana sits between: an agent that should speak up, and one that shouldn’t
 
 ## B1 · 21:52:00
 
-I come in. I see that an agent is there and is listening.
+Dana comes in, and sees that an agent is there and is listening.
 
 *connect to chats and calls → connect to the room → keep every message until read → show what the agent is doing*
 
@@ -18,7 +18,7 @@ I come in. I see that an agent is there and is listening.
 
 ## B2 · 21:53:00
 
-Sam and I talk with each other. It says nothing.
+Sam and Dana talk with each other. The agent says nothing.
 
 *notice who is speaking → speech to text → keep every message until read → deliver words to the agent → ME*
 
@@ -32,7 +32,7 @@ Sam and I talk with each other. It says nothing.
 
 ## B3 · 21:53:20
 
-It knows something that matters, but we leave no gap. I see its raised hand.
+The agent knows something that matters, but they leave no gap. Dana sees its raised hand.
 
 *hold the answer until it is sent → wait for a gap to speak → show what the agent is doing → connect to chats and calls*
 
@@ -60,11 +60,11 @@ It cuts in, short: “One thing: the April copy still exists.”
 
 ## B5 · 21:53:47
 
-I begin at the same moment. It stops, and I talk to my end.
+Dana begins at the same moment. The agent stops, and Dana talks to the end.
 
 *notice who is speaking → speak the answer aloud → wait for a gap to speak*
 
-**rule:** began less than 0.5 s ago: stop. It throws dice, I don’t
+**rule:** began less than 0.5 s ago: stop. The agent throws dice, Dana doesn’t
 
 **contract:** collided(11)
 
@@ -74,7 +74,7 @@ I begin at the same moment. It stops, and I talk to my end.
 
 ## B6 · 21:55:00
 
-“Bye.” I leave. A sentence that waited for me doesn’t go into the empty air.
+“Bye.” Dana leaves. A sentence that waited for Dana doesn’t go into the empty air.
 
 *connect to the room → keep every message until read → hold the answer until it is sent*
 

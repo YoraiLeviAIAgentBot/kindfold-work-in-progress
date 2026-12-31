@@ -1,3 +1,5 @@
+/* Safari on an iPhone enlarges text in wide boxes by itself, and flashes the whole picture grey at each tap: both off */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}#view{-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box}body{margin:0;padding:14px;background:#eef0f4;color:#16161a;font:16px/1.4 system-ui,sans-serif;overflow-wrap:break-word}
 h1{font-size:30px;margin:2px 0}h2{font-size:22px;margin:22px 0 8px}.say{font-size:18px;margin:0 0 10px}
 .bar{margin:0 0 8px}button{font:700 15px system-ui,sans-serif;background:#1f5fbf;color:#fff;border:2px solid #1f5fbf;border-radius:9px;padding:7px 12px;margin:0 5px 5px 0}button[data-z]{background:#fff;color:#16161a;border-color:#8a8f9c}button.ln{background:#fff;color:#16161a;border-color:var(--c);border-bottom-width:6px}button.on{outline:4px solid #ffc83d}

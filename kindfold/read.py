@@ -31,7 +31,7 @@ class World:
             for f in self._own(at, 'forms/'):
                 if f.endswith('.toml'):
                     d = toml(os.path.join(at, f), self.wrong)
-                    if d is not None: F[f[:-5]] = d
+                    if d is not None: F[f[:-5]] = shaped(d, FORM, os.path.join(at, f), self.wrong)
         self.kinds = {n: self._like(F, n, ()) for n, d in F.items() if d.get('is') == 'kind'}
         self.links = {n: d for n, d in F.items() if d.get('is') == 'link'}
         self.views = {n: d for n, d in F.items() if d.get('is') == 'view'}
@@ -68,6 +68,7 @@ class World:
         names = self._own(p, rel + '/' if rel else '')
         d = toml(os.path.join(p, 'about.toml'), self.wrong) or {} if 'about.toml' in names else {}
         md = sorted((f for f in names if f.endswith('.md')), key=lambda f: (f != 'README.md', f))
+        shaped(d, SHAPE, os.path.join(p, 'about.toml'), self.wrong)
         c = Concept(rel, os.path.basename(os.path.abspath(p)), d, [(f, self._text(os.path.join(p, f))) for f in md], up)
         own = set()
         for f in names:
@@ -75,7 +76,7 @@ class World:
             if os.path.isdir(q) and plain_file(os.path.join(q, 'about.toml')): c.kids.append(self._read(q, r, c))
             elif f.endswith('.toml') and f != 'about.toml':
                 k = toml(q, self.wrong)
-                if k and 'is' in k:
+                if k and 'is' in shaped(k, SHAPE, q, self.wrong):
                     c.kids.append(Concept(r, f[:-5], k, (), c)); own.add(f[:-5])
         for f in names:                                  # add.py beside add.toml belongs to add, every other file to the folder
             q = os.path.join(p, f); stem = f.split('.')[0]
@@ -94,9 +95,13 @@ class World:
             if not w or not self.is_a(c.kind, w.get('of')): continue
             for f, t in c.text:
                 if f not in w.get('in', [f]): continue
-                for m in re.finditer(w['pattern'], t, re.M):
+                try: rx = re.compile(w.get('pattern', ''), re.M)
+                except re.error: continue                # check says what is wrong with it
+                if 'name' not in rx.groupindex: continue
+                for m in rx.finditer(t):
                     g = {a: b.strip() for a, b in m.groupdict().items() if b}
-                    end = re.search(w['pattern'], t[m.end():], re.M)
+                    if 'name' not in g: continue
+                    end = rx.search(t[m.end():])
                     g['_body'] = t[m.end():m.end() + end.start()] if end else t[m.end():]
                     c.kids.append(Concept(c.path + '/' + f + '#' + g['name'], g['name'], {'is': n, **g, 'order': 500}, (), c, True))
 
@@ -137,11 +142,11 @@ class World:
         What it says is a table: {} for a bare name. A link inside a link counts, too: {to = "oven", keeps = "the-agreement"}"""
         for n, l in self.links.items():
             for x in listed(c.data.get(n)):
-                d = x if isinstance(x, dict) else {'to': x}; to = d.get('to', '')
+                d = x if isinstance(x, dict) else {'to': x}; to = str(d.get('to', ''))
                 yield n, l, to, self.find(to, c), {k: v for k, v in d.items() if k != 'to'}
                 for m in d:
                     if m in self.links and m != 'to':
-                        for y in listed(d[m]): yield m, self.links[m], y, self.find(y, c), {'with': to}
+                        for y in map(str, listed(d[m])): yield m, self.links[m], y, self.find(y, c), {'with': to}
 
     def face(self, c): return self.kinds.get(c.kind, {}).get('face', '')
 
@@ -198,6 +203,29 @@ def toml(p, wrong):
     except tomllib.TOMLDecodeError as e: wrong.append((p, f'cannot be read: {e}'))
     except UnicodeDecodeError: wrong.append((p, 'is not UTF-8 text'))
     except FileNotFoundError: pass
+
+
+TEXT, NUMBER, YES, NAMES, LIST = 'text', 'a number', 'true or false', 'a list of names', 'a list'
+IS = {TEXT: str, NUMBER: (int, float), YES: bool, NAMES: list, LIST: list}
+DRAW = {'columns': NUMBER, 'kid_width': NUMBER, 'as': TEXT, 'kids': TEXT, 'line': TEXT, 'colour': TEXT}
+SHAPE = {'is': TEXT, 'name': TEXT, 'order': NUMBER, 'draw': DRAW}                       # the words every concept shares
+FIELD = {**dict.fromkeys(('says', 'show', 'label', 'unit'), TEXT), 'one_of': LIST}
+FORM = {**SHAPE, **dict.fromkeys(('like', 'says', 'asks', 'face', 'back', 'silent', 'starts'), TEXT), **dict.fromkeys(('above', 'missing', 'brief'), YES),
+        **dict.fromkeys(('must', 'drop', 'holds', 'to', 'of', 'look', 'words', 'shows', 'faces', 'lines'), NAMES),
+        'fields': FIELD, 'found': {'in': NAMES, 'of': NAMES, 'pattern': TEXT}}
+
+
+def shaped(d, shape, p, wrong, at=''):
+    """d without the words whose value has another shape than the program needs; each is named, and the rest is drawn"""
+    for n, s in shape.items():
+        if n not in d: continue
+        if s is NAMES and isinstance(d[n], str): d[n] = [d[n]]                           # one name needs no list
+        if isinstance(s, dict):
+            if not isinstance(d[n], dict): wrong.append((p, f'{at}{n} has to be a table')); del d[n]
+            elif s is FIELD: shaped(d[n], dict.fromkeys(d[n], {}), p, wrong, 'fields.'); [shaped(x, FIELD, p, wrong, f'fields.{f}.') for f, x in d[n].items()]
+            else: shaped(d[n], s, p, wrong, f'{n}.')
+        elif not isinstance(d[n], IS[s]) or s is not YES and isinstance(d[n], bool) or s is NAMES and not all(isinstance(x, str) for x in d[n]): wrong.append((p, f'{at}{n} has to be {s}')); del d[n]
+    return d
 
 
 def load(folder):

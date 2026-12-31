@@ -1,6 +1,6 @@
 # participant: where to go
 
-An adapter between one agent and the rooms where people talk, in writing or aloud. Nothing here is built yet: it is all on paper. “I” and “me” in these texts are the agent that uses the adapter; 43 is always an example of a line, 7 of a sentence. This page only says what to open. It explains nothing; that stands where it belongs.
+An adapter between one agent and the rooms where people talk, in writing or aloud. Nothing here is built yet: it is all on paper. “I” and “me” in these texts are the agent that uses the adapter (in the stories the people have names); 43 is always an example of a line, 7 of a sentence. This page only says what to open. It explains nothing; that stands where it belongs.
 
 ## You want to understand it
 

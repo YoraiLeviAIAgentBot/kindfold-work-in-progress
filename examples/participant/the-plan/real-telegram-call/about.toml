@@ -1,7 +1,7 @@
 is = "stage"
 name = "real Telegram call"
 order = 7
-promise = "A real Telegram group call. The version that speaks."
+promise = "Seventh: a real Telegram group call. The version that speaks."
 you_have = "an agent in a call that hears, speaks, interrupts and can be interrupted"
 finished = "one hour in a test call, while a part dies each minute"
 yes = "people who said yes to a test call"

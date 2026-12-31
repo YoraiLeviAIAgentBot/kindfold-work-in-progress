@@ -1,7 +1,7 @@
 is = "stage"
 name = "package with mocks"
 order = 2
-promise = "The same talk, but installed: on an empty computer, behind the walls, started and stopped with the real commands."
+promise = "Second: the same talk, but installed: on an empty computer, behind the walls, started and stopped with the real commands."
 you_have = "a package somebody can install, start, update and take back, though only pretended people talk in it"
 finished = "“install and run it” is done on an empty computer, every step of it; the accounts are pretended, and beside it run only the page and the mock room; the talk plays in real time; the way back works; nobody gets out of a container"
 yes = "a virtual machine with a fresh Debian 13 on our own computer, administrator in there only; to load Linux and Python images into it; no login, no money"

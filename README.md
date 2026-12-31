@@ -1,8 +1,10 @@
 # Kindfold
 
-**Work in progress.** Everything here can still change.
+Kindfold opens any repository or folder as one map: boxes inside boxes, from the whole down to a single function, with the lines between them. You zoom in, look around, and propose changes on the map.
 
-Kindfold turns a folder into a picture you can walk through. Each folder and each file stands for one concept: a big picture, an action, a thought, a task, a part of a program, a function. You write down what it is and what it hangs together with. The program draws it, and the picture can answer questions.
+**Work in progress.** Everything here can still change. The map: https://yoraileviaiagentbot.github.io/kindfold-work-in-progress/
+
+It works with every repository as it is. It shows more when a folder says what it means: Each folder and each file stands for one concept: a big picture, an action, a thought, a task, a part of a program, a function. You write down what it is and what it hangs together with. The program draws it, and the picture can answer questions.
 
 ## Two faces
 

@@ -1,0 +1,109 @@
+// Where the files come from: GitHub, or a folder of one's own computer. Only reading; nothing is sent but the questions to GitHub.
+//   Files = {name, at, start, list: [{path, size, mode?}], left: [path], wrong: [[path, what]], cut: was the list cut?, text(path) → Promise<string>}
+
+const CLOSED = new Set(['node_modules', '__pycache__', '.venv', 'venv', '.next', '.nuxt', '.cache', '.tox', '.mypy_cache', '.pytest_cache', '.gradle', '.terraform']);   // made by programs: one closed box each
+const MOST = 60000, QUIET = () => { };
+
+/** the exact text of a file, or an error: nothing is replaced and no first sign swallowed, or a patch would not fit */
+const exact = b => { try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(b); } catch { throw new Error('is not UTF-8 text'); } };
+const tidy = L => L.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+const shutAt = p => { const L = p.split('/'), i = L.findIndex(x => x === '.git' || CLOSED.has(x)); return i < 0 ? null : L.slice(0, i + 1).join('/'); };
+
+/** owner/repo, or any address of a repository, branch or folder on github.com */
+export function address(s) {
+  const m = /^(?:(?:https?:\/\/)?(?:www\.)?github\.com\/)?([\w-]+)\/([\w.-]+?)(?:\.git)?(?:\/(?:tree|blob)\/([^/?#]+)(?:\/([^?#]*))?)?\/?(?:[?#].*)?$/.exec(String(s).trim());
+  if (!m || /^\.+$/.test(m[2])) throw new Error('write owner/repository, or paste an address from github.com');
+  const part = x => { try { return x && decodeURIComponent(x); } catch { return x; } };
+  return { owner: m[1], repo: m[2], branch: part(m[3]), start: part((m[4] || '').replace(/\/$/, '')) };
+}
+
+export async function fromGitHub(where, { branch, say = QUIET } = {}) {
+  const { owner, repo, branch: b, start } = address(where), O = `${owner}/${repo}`, ref = branch || b || 'HEAD';
+  const ask = async (url, accept) => {
+    const r = await fetch(url, { headers: accept ? { Accept: accept } : {}, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => { throw new Error('GitHub could not be reached'); });
+    if (r.ok) return r;
+    if ((r.status === 403 || r.status === 429) && (r.headers.get('x-ratelimit-remaining') === '0' || r.status === 429)) {
+      const t = Number(r.headers.get('x-ratelimit-reset')) * 1000;
+      throw new Error('GitHub answers about 60 questions an hour without a login, and they are used up' + (t ? `; again from ${new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : '') + '. A folder of your own computer opens at any time');
+    }
+    if (r.status === 404 || r.status === 422) throw new Error(`${O}${ref === 'HEAD' ? '' : ' at ' + ref} is not there, or it is private`);
+    if (r.status === 409) throw new Error(`${O} is empty`);
+    throw new Error(`GitHub answered ${r.status}`);
+  };
+  const api = `https://api.github.com/repos/${owner}/${encodeURIComponent(repo)}`;
+  say(`asking GitHub for ${O} …`);
+  const id = (await (await ask(`${api}/commits/${encodeURIComponent(ref)}`, 'application/vnd.github.sha')).text()).trim();
+  if (!/^[0-9a-f]{40}$/.test(id)) throw new Error('GitHub gave no commit');
+  say('fetching the list of files …');
+  const t = await (await ask(`${api}/git/trees/${id}?recursive=1`)).json(), list = [], left = new Set(), wrong = [];
+  for (const x of t.tree) {
+    const shut = shutAt(x.path);
+    if (shut) { left.add(shut); continue; }
+    if (x.type === 'commit') wrong.push([x.path, 'is another repository inside this one; it is not opened']);
+    else if (x.mode === '120000') wrong.push([x.path, 'is a symbolic link; links are not followed']);
+    else if (x.type === 'blob') list.push({ path: x.path, size: x.size || 0, mode: x.mode });
+  }
+  if (t.truncated) { wrong.push(['', 'GitHub gave only a part of the list: the repository is too big for one answer']); say('only a part of the files: the repository is too big for one answer'); }
+  return {
+    name: repo, at: `github:${O}@${id}`, start: start || '', list: tidy(list), left: [...left], wrong, cut: !!t.truncated,
+    async text(path) {
+      const u = `https://raw.githubusercontent.com/${owner}/${encodeURIComponent(repo)}/${id}/${path.split('/').map(encodeURIComponent).join('/')}`;
+      for (let n = 0; ; n++) {
+        const r = await fetch(u, { credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => null);
+        if (r?.ok) return exact(await r.arrayBuffer());
+        if (n === 2 || r && r.status < 500 && r.status !== 429) throw new Error(r ? `GitHub answered ${r.status}` : 'could not be fetched');
+        await new Promise(f => setTimeout(f, 400 * 2 ** n));
+      }
+    }
+  };
+}
+
+function own(name, found, left, wrong) {
+  const by = new Map(found.map(f => [f.path, f.file]));
+  return { name, at: 'folder:' + name, start: '', list: tidy(found.map(f => ({ path: f.path, size: f.file.size }))), left: [...left], wrong, async text(p) { const f = by.get(p); if (!f) throw new Error('is not there'); return exact(await f.arrayBuffer()); } };
+}
+const full = (found, wrong) => { if (found.length < MOST) return false; if (!wrong.length || wrong[wrong.length - 1][0] !== '') wrong.push(['', `only the first ${MOST} files are shown`]); return true; };
+
+/** a folder chosen with showDirectoryPicker */
+export async function fromPicker(handle, { say = QUIET } = {}) {
+  const found = [], left = new Set(), wrong = [];
+  const walk = async (h, at) => {
+    const jobs = [];
+    for await (const [n, k] of h.entries()) {
+      const p = at + n;
+      if (full(found, wrong)) return;
+      if (k.kind === 'directory') { if (n === '.git' || CLOSED.has(n)) left.add(p); else await walk(k, p + '/'); }
+      else jobs.push(k.getFile().then(file => { found.push({ path: p, file }); if (found.length % 500 === 0) say(`${found.length} files …`); }, () => wrong.push([p, 'could not be opened'])));
+    }
+    await Promise.all(jobs);
+  };
+  await walk(handle, ''); return own(handle.name, found, left, wrong);
+}
+
+/** a folder chosen with <input type=file webkitdirectory> */
+export function fromInput(files) {
+  const found = [], left = new Set(), wrong = []; let name = 'folder';
+  for (const file of files) {
+    const L = (file.webkitRelativePath || file.name).split('/'); if (L.length > 1) name = L.shift();
+    const path = L.join('/'), shut = shutAt(path);
+    if (shut) left.add(shut); else if (!full(found, wrong)) found.push({ path, file });
+  }
+  return own(name, found, left, wrong);
+}
+
+/** a folder dropped on the page; to be called at once in the drop event, before anything is awaited */
+export function fromDrop(data, { say = QUIET } = {}) {
+  const tops = [...data.items].map(i => i.webkitGetAsEntry?.()).filter(Boolean), found = [], left = new Set(), wrong = [];
+  const file = e => new Promise((y, n) => e.file(y, n)), some = r => new Promise((y, n) => r.readEntries(y, n));
+  const walk = async (e, p) => {
+    if (full(found, wrong)) return;
+    if (e.isFile) { try { found.push({ path: p, file: await file(e) }); } catch { wrong.push([p, 'could not be opened']); } if (found.length % 500 === 0) say(`${found.length} files …`); return; }
+    if (p && (e.name === '.git' || CLOSED.has(e.name))) { left.add(p); return; }
+    const r = e.createReader(); for (let L; (L = await some(r)).length;) for (const k of L) await walk(k, p ? p + '/' + k.name : k.name);
+  };
+  return (async () => {
+    if (!tops.length) throw new Error('that was no folder');
+    if (tops.length === 1 && tops[0].isDirectory) { await walk(tops[0], ''); return own(tops[0].name, found, left, wrong); }
+    for (const e of tops) await walk(e, e.name); return own('dropped', found, left, wrong);
+  })();
+}

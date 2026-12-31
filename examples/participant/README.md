@@ -4,7 +4,9 @@
 
 An agent that works can’t hear: while it thinks or runs a command, nobody reaches it. This adapter sits between the agent and the chat or call, so that it can listen, speak, be interrupted and interrupt, as a person can. An example: the agent is deleting old photos, and Dana writes “No, wait, keep March!” The words come before its next step, and March stays.
 
-This is a plan somebody could build from, not a program. Kindfold draws the picture out of these folders: `python3 -m kindfold draw examples/participant OUT`. “Proposed” means: we suggest it. “Hole”: nobody knows yet. “Needs to be tested”: only read about, or a guess. All people and agents in the examples are invented.
+This is a plan somebody could build from, not a program. **Where to begin:** tap the question “What comes first, and what needs a yes?”; it shows the eight stages, and what the owner has to agree to before each. To see what all this is good for, read the story “a person talks with an agent”. In the descriptions of the parts, “I” and “me” are the agent that uses the adapter. A “mock” is a pretended part that takes the place of a real one; a “harness” is the program an agent runs in, such as Claude Code.
+
+Kindfold draws the picture out of these folders: `python3 -m kindfold draw examples/participant OUT`. “Proposed” means: we suggest it. “Hole”: nobody knows yet. “Needs to be tested”: only read about, or a guess. All people and agents in the examples are invented.
 
 ## How this folder is organised
 

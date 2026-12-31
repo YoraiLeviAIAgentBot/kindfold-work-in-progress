@@ -1,10 +1,10 @@
 # a person talks with an agent
 
-Sam, and me one evening: what Sam notices, and below it what I notice
+One evening: what Sam notices, and below it, after “Me”, what the agent notices
 
 ## A1 · 21:46:20
 
-I say: “Please clear out the photos of March.”
+Sam says: “Please clear out the photos of March.”
 
 **Me:** I’m free, and then I’m woken with these words.
 
@@ -18,7 +18,7 @@ I say: “Please clear out the photos of March.”
 
 ## A2 · 21:46:24
 
-I see that it is thinking, so I know I was heard.
+Sam sees that the agent is thinking, and so knows: it has heard me.
 
 **Me:** I think. From now on I’m deaf.
 
@@ -30,11 +30,11 @@ I see that it is thinking, so I know I was heard.
 
 **files:**  door_into_me.py → my_status.py → telegram/call.py
 
-**without it:** I ask “are you there?”
+**without it:** Sam asks “are you there?”
 
 ## A3 · 21:46:40
 
-It says: “I’m copying March first, then I’ll delete it there.” The copy already runs.
+The agent says: “I’m copying March first, then I’ll delete it there.” The copy already runs.
 
 **Me:** Before my hand moves I’m asked: is there anything new? No: it runs.
 
@@ -48,7 +48,7 @@ It says: “I’m copying March first, then I’ll delete it there.” The copy 
 
 ## A4 · 21:46:42
 
-I cut in: “No, wait.” Its voice pauses at my first sound and doesn’t begin again.
+Sam cuts in: “No, wait.” The agent’s voice pauses at the first sound and doesn’t begin again.
 
 **Me:** My voice is stopped for me; I couldn’t have done it.
 
@@ -60,11 +60,11 @@ I cut in: “No, wait.” Its voice pauses at my first sound and doesn’t begin
 
 **files:**  hearing.py → little_listeners.py → voice.py
 
-**without it:** it talks on over me
+**without it:** it talks on over Sam
 
 ## A5 · 21:46:44
 
-I go on: “Keep March. April can go.”
+Sam goes on: “Keep March. April can go.”
 
 **Me:** The rest of my sentence is with me again: five words went out.
 
@@ -80,7 +80,7 @@ I go on: “Keep March. April can go.”
 
 ## A6 · 21:46:48
 
-The copy takes minutes, and it answers me all the same.
+The copy takes minutes, and the agent answers Sam all the same.
 
 **Me:** I get the words while the copying goes on.
 
@@ -92,11 +92,11 @@ The copy takes minutes, and it answers me all the same.
 
 **files:**  tapping_me.py → door_into_me.py → hook/main.go, driver.ts
 
-**without it:** I wait until the copy is done
+**without it:** Sam waits until the copy is done
 
 ## A7 · 21:46:54
 
-“Okay, March stays. Shall I delete April?”
+The agent: “Okay, March stays. Shall I delete April?”
 
 **Me:** The deleting is back with me, not done. **I decide** ; no part does that for me.
 
@@ -112,7 +112,7 @@ The copy takes minutes, and it answers me all the same.
 
 ## A8 · 21:46:58
 
-I say: “Yes, but only”, and my phone loses the net.
+Sam says: “Yes, but only”, and the phone loses the net.
 
 **Me:** I see: “cut off”. Half a yes is no yes.
 
@@ -130,7 +130,7 @@ I say: “Yes, but only”, and my phone loses the net.
 
 ## A9 · 21:47:05
 
-I talk on, and nobody hears it.
+Sam talks on, and nobody hears it.
 
 **Me:** Nothing yet; it is noted. Nobody knows when the gap will end.
 
@@ -144,7 +144,7 @@ I talk on, and nobody hears it.
 
 ## A10 · 21:48:10
 
-I’m in again. It says: “You were gone for a minute. The last I heard was: yes, but only.”
+Sam is in again. The agent says: “You were gone for a minute. The last I heard was: yes, but only.”
 
 **Me:** I’m woken: they’re back, and something fell into the gap.
 
@@ -156,13 +156,13 @@ I’m in again. It says: “You were gone for a minute. The last I heard was: ye
 
 **files:**  telegram/call.py → door_into_room.py → mailbox.py → door_into_me.py → my_sentence.py
 
-**without it:** silence, and I think it is broken
+**without it:** silence, and Sam thinks it is broken
 
 **gap found by this story:** coming back woke nobody. Now it does when a line was cut off or a sentence of the agent’s went out meanwhile
 
 ## A11 · 21:48:20
 
-“Only the blurred ones.” It does it, says so, and I hang up.
+Sam: “Only the blurred ones.” The agent does it, says so, and Sam hangs up.
 
 **Me:** The copy is done, that wakes me; I look whether March is really there. The unread lines still reach me.
 

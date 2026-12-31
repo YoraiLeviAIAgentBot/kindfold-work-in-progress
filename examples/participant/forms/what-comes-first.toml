@@ -1,0 +1,6 @@
+is     = "view"
+order  = 0.5
+asks   = "What comes first, and what needs a yes?"
+of     = ["stage"]
+look   = ["yes"]
+silent = "nobody has said what the owner has to agree to"

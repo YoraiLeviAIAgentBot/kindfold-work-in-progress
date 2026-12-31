@@ -1,5 +1,6 @@
 """What the picture and the questions make of a folder."""
 import json, os, re, tempfile, unittest
+from kindfold.check import check
 from kindfold.draw import bars, page
 from kindfold.read import load
 from tests.test_check import ROOT, Folder
@@ -30,6 +31,16 @@ class Picture(unittest.TestCase):
         self.assertTrue(v['only']); self.assertEqual(list(v['says'].values()), [[1, 'x · a guess']]); self.assertNotIn('False', h)
         w, h, d = self.world({})
         self.assertEqual(next(v for v in d['views'] if v['asks'] == 'Hot?')['says'], {'0': [1, 'nothing found']})
+
+    def test_opens_with(self):
+        about = ROOT['about.toml']
+        w, h, d = self.world({'about.toml': about + '\n[draw]\nopens = "hot"\n'})
+        self.assertEqual(d['views'][0]['asks'], 'Hot?'); self.assertLess(h.index('>Hot?</button>'), h.index('data-v="1"')); self.assertEqual(check(w)[0], [])
+        w, h, d = self.world({'about.toml': about + '\n[draw]\nopens = "hott"\n'})
+        self.assertNotEqual(d['views'][0]['asks'], 'Hot?'); self.assertEqual([(f, x) for _, f, x in check(w)[0]], [('draw.opens', 'no view is called "hott"; is "hot" meant?')])
+        for x in ('["hot"]', '5', 'true'):
+            w, h, d = self.world({'about.toml': about + f'\n[draw]\nopens = {x}\n'})
+            self.assertEqual([f for _, f, _ in check(w)[0]], ['draw.opens'])
 
     def test_code(self):
         w, h, d = self.world({'a.py': 'x = 1\n' * 60, 'b.py': 'y = 2\n', 'c.py': ''})

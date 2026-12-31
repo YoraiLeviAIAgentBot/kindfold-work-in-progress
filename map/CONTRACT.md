@@ -1,0 +1,30 @@
+# The map: who gives what to whom
+
+The website opens any repository or folder in the browser and shows it as one nesting map. No server, no login, nothing to install. Plain JavaScript modules, no libraries. What was opened never leaves the browser.
+
+## read.js: from files to a tree
+- `fromGitHub("owner/repo", {branch, say})` → `Files`. The list comes from `api.github.com/repos/O/R/git/trees/BRANCH?recursive=1`, texts from `raw.githubusercontent.com`. `say(text)` reports progress.
+- `fromPicker(handle)`, `fromInput(fileList)`, `fromDrop(dataTransfer)` → `Files`: a folder of one's own computer.
+- `Files = {name, at, list: [{path, size}], cut, text(path) → Promise<string>}`; `at` = "github:owner/repo@COMMIT" (the full commit, and texts come from it, so a link shows the same tomorrow) or "folder:name". `text` gives the file exactly (bytes read as strict UTF-8, a BOM kept) and rejects what is no text. `cut` = true when GitHub sent only a part of the list; the page says so, and also that GitHub answers about 60 questions an hour without a login. Left out: `.git`, `node_modules`, build output, whatever is no plain file.
+- `read(files, {say})` → `World`:
+  `World = {name, at, files, root, nodes: [Node], forms: {kinds, links, views}, wrong: [[path, what]]}`
+  `Node = {i, path, name, kind, colour, says, data, texts: [[file, text]], size, kids: [Node], up, links: [{name, to: Node, says, colour, dashed}]}`
+- EVERY repository works: a folder is a node (kind "folder"), a file a node (kind "file"), and in a code file each class and function a node (kind "class", "function"). `says` = `promise` from about.toml, else the first plain sentence of the README, else of the docstring or head comment.
+- With Kindfold files (`about.toml`, `NAME.toml` with `is`) the same rules hold as in read.py, forms and colours too.
+- `links`: those written in TOML; and found ones: "imports" (between files of this repository), "mentions" (a Markdown link to a file here).
+- `node.load()` → Promise: texts and code pieces that were not fetched yet. A big repository is first shown from the list alone.
+
+## draw.js: from the tree to the map
+- `new NestingMap(canvas, {onSelect(node), onOpen(node)})`; `.show(world)`, `.go(node)`, `.changed(node)`, `.lines(namesOrNull)`, `.marks(proposal)`, `.dim(set | null)`.
+- The whole at once in the beginning; wheel, two fingers and double tap zoom, dragging moves. The closer, the more a box shows: colour, name, sentence, boxes inside, text.
+
+## propose.js: changes that are proposed, not made
+- `new Proposal(world)`; `.edit(path, newText)`, `.add(path, text)`, `.remove(path)`, `.move(path, newPath)`, `.note(path, text)`, `.undo()`, `.list` = `[{do, path, to, before, after, note}]`.
+- `.patch()` → text for `git apply`; `.link()` → an address that opens the same map with the proposal on it (packed into the part behind `#`, no server); `.fromLink(hash)`; `.issue()` → address of a new GitHub issue with the proposal filled in, which the person sends themselves.
+- `Proposal.where(hash)` → the `at` of a link, or null: what has to be opened first. A link looks like `#at=...&p=...`.
+- Everything that needs a text returns a Promise: edit, add, remove, move, patch, link, fromLink, issue.
+- Nothing is ever written into the opened folder.
+
+## index.html and app.js: the page around it
+- Every foreign text goes in by textContent or onto the canvas, never as HTML. The page may talk only to itself, api.github.com and raw.githubusercontent.com.
+- `own.json` beside the page holds this repository, so the first map needs no question to GitHub.

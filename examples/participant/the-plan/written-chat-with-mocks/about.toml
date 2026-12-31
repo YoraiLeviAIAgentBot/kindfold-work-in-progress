@@ -1,7 +1,7 @@
 is = "stage"
 name = "written chat with mocks"
 order = 1
-promise = "The whole adapter runs once, in writing, with a pretended room and a pretended agent."
+promise = "First of eight: the whole adapter runs once, in writing, with a pretended room and a pretended agent."
 you_have = "a talk of three people and two agents that plays by itself, and a judge that says whether each word arrived, once and in time"
 finished = "“test group chat in writing” is green, and turns red with each of five mistakes put in on purpose: a post lost, twice, too late, under a wrong name, or a gap not told"
 yes = "to build it on our own computer, and to load Python and three free test libraries; no login, no money, nothing published"

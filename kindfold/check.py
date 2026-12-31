@@ -54,6 +54,8 @@ def concepts(w):
             holds = w.kinds.get(c.up.kind, {}).get('holds')
             if holds is not None and not c.found and not w.is_a(c.kind, holds): yield f, 'is', f'{a(c.up.kind)} holds only {", ".join(holds) or "nothing"}, and this {c.kind} lies in one ({c.up.path or "the first folder"})'
         if c.found: continue
+        opens = c.data.get('draw', {}).get('opens')
+        if opens is not None and not (isinstance(opens, str) and opens in w.views): yield f, 'draw.opens', f'no view is called "{opens}"{near(str(opens), w.views)}'
         if c.up is None and not c.data: yield 'about.toml', '', 'is missing: the first folder doesn’t say what the whole is', REMARK; continue
         fields = k.get('fields', {})
         for m in k.get('must', []):
@@ -66,7 +68,7 @@ def concepts(w):
             if bad: yield f, n, bad
             for i, x, y in misspelt(v) if fields[n].get('show') == 'table' and not bad else (): yield f, f'{n}.{x}', f'stands only in row {i}; is "{y}" meant, as in the others?', REMARK
             may = fields[n].get('one_of')
-            if may and v not in may: yield f, n, f'"{v}" is none of: {", ".join(may)}'
+            if may and v not in may: yield f, n, f'"{v}" is none of: {", ".join(map(str, may))}'
         crooked = set()
         for n in w.links:
             v = c.data.get(n, [])
@@ -138,7 +140,7 @@ def lost(w):
             d = toml(os.path.join(p, f), [])
             if d is None: continue                          # cannot be read: said already
             if 'is' not in d and 'promise' in d: yield r, 'is', 'has a promise but no kind, so it is not in the picture', REMARK
-            elif d.get('is') in w.kinds: yield r, '', f'is not in the picture: {rel or "the folder"} or a folder above it has no about.toml'
+            elif isinstance(d.get('is'), str) and d['is'] in w.kinds: yield r, '', f'is not in the picture: {rel or "the folder"} or a folder above it has no about.toml'
     for c in w.all():
         for f, t in c.text:
             for x in re.findall(r'\]\((?!\w+:|#)([^)\s#]+)', re.sub(r'```.*?```', '', t, flags=re.S)):

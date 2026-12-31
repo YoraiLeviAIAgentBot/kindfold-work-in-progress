@@ -2,6 +2,7 @@
 import base64, hashlib, json, os, re
 from html import escape
 from . import text
+from .read import plain_file
 from .tries import IN_WORDS, tries
 
 CSS = open(os.path.join(os.path.dirname(__file__), 'page.css'), encoding='utf8').read()
@@ -107,8 +108,8 @@ def page(world, folders_at='', tried=()):
         else: h += fs + ls + tx + ins
         return f'<div class="c {q(d.get("as", "box"))}{" wide" if d.get("wide") else ""}" data-i="{N[id(c)]}" data-k="{q(c.kind)}" style="--c:{q(d.get("colour", "#55555f"))}">{h}</div></div>'
 
-    V = []
-    for n, v in sorted(world.views.items(), key=lambda x: (x[1].get('order', 50), x[0])):
+    V = []; opens = world.root.data.get('draw', {}).get('opens')      # the question a folder opens with stands first; a big one is no wall of boxes then
+    for n, v in sorted(world.views.items(), key=lambda x: (x[0] != opens, x[1].get('order', 50), x[0])):
         A = {}
         if v.get('look') or v.get('back') or v.get('words'):
             for c in world.all():
@@ -146,14 +147,16 @@ def page(world, folders_at='', tried=()):
             f'<script>{script}</script></html>')
 
 
-def short(v, n=140):
+def short(v, n=200):
     s = ' · '.join(f'{plain(str(a))}: {short(w, 9999)}' for a, w in v.items()) if isinstance(v, dict) else ' · '.join(short(x, 9999) for x in v) if isinstance(v, list) else ('yes' if v else 'no') if isinstance(v, bool) else str(v)
     return s if len(s) <= n else s[:n].rsplit(' ', 1)[0] + ' …'
 
 
 def put(p, s):
     """writes a page; never through a symbolic link, which could lie there to have another file overwritten"""
-    if os.path.islink(p): raise SystemExit(f'{p} is a symbolic link; nothing was written')
+    at = os.path.dirname(p)
+    if os.path.islink(at): raise SystemExit(f'{at} is a symbolic link; nothing was written. If you mean where it leads, name that folder: {os.path.realpath(at)}')
+    if os.path.lexists(p) and not plain_file(p): raise SystemExit(f'{p} is no ordinary file (a link, a pipe, a folder); nothing was written')
     with open(p, 'w', encoding='utf8') as f: f.write(s)
 
 
