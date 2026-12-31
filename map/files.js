@@ -19,39 +19,59 @@ export function address(s) {
   return { owner: m[1], repo: m[2], branch: part(m[3]), start: part((m[4] || '').replace(/\/$/, '')) };
 }
 
-export async function fromGitHub(where, { branch, say = QUIET } = {}) {
+/** token: a person's own, for a private repository. It lives in this call alone, goes to api.github.com and nowhere else, and stands in no error and no address. An error with private: true means that a (better) token could help */
+export async function fromGitHub(where, { branch, token = '', say = QUIET } = {}) {
   const { owner, repo, branch: b, start } = address(where), O = `${owner}/${repo}`, ref = branch || b || 'HEAD';
+  const locked = m => Object.assign(new Error(m), { private: true });
+  token = String(token).trim(); if (token && !/^[\w.~+/=-]{1,1000}$/.test(token)) throw locked('This is no token of GitHub: it holds signs that no token has');
   const ask = async (url, accept) => {
-    const r = await fetch(url, { headers: accept ? { Accept: accept } : {}, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => { throw new Error('GitHub could not be reached'); });
+    if (token && !url.startsWith('https://api.github.com/')) throw new Error('a token goes to GitHub alone');
+    // with a token no answer may send us on to another address, and the browser keeps nothing of a private repository
+    const r = await fetch(url, { headers: { ...(accept && { Accept: accept }), ...(token && { Authorization: 'Bearer ' + token }) }, credentials: 'omit', referrerPolicy: 'no-referrer', ...(token && { redirect: 'error', cache: 'no-store' }) }).catch(() => { throw new Error('GitHub could not be reached' + (token ? ', or the repository has another name now' : '')); });
     if (r.ok) return r;
+    if (token && r.status === 401) throw locked('GitHub does not take this token: it is mistyped, expired or withdrawn');
     if ((r.status === 403 || r.status === 429) && (r.headers.get('x-ratelimit-remaining') === '0' || r.status === 429)) {
       const t = Number(r.headers.get('x-ratelimit-reset')) * 1000;
-      throw Object.assign(new Error('GitHub answers about 60 questions an hour without a login, and they are used up' + (t ? `; again from ${new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : '') + '. A folder of your own computer opens at any time'), { used: true });
+      throw Object.assign(new Error((token ? 'GitHub answers no more questions with this token for now' : 'GitHub answers about 60 questions an hour without a login, and they are used up') + (t ? `; again from ${new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : '') + '. A folder of your own computer opens at any time'), { used: true });
     }
-    if (r.status === 404 || r.status === 422) throw new Error(`${O}${ref === 'HEAD' ? '' : ' at ' + ref} is not there, or it is private`);
+    if (r.status === 422) throw new Error(`${O} has no ${ref}`);
+    if (token && r.status === 403 && /rate limit/i.test(await r.text().catch(() => ''))) throw new Error('GitHub was asked too much at once; try again in a minute');
+    if (token && r.status === 403) throw locked(`This token may not read the files of ${O}: it needs "Contents: Read-only" for it, and an organization may have to allow the token first`);
+    if (r.status === 404) throw locked(token ? `This token does not reach ${O}: it was made for other repositories, an organization has not allowed it yet, or the name is wrong` : `${O}${ref === 'HEAD' ? '' : ' at ' + ref} is not there, or it is private`);
     if (r.status === 409) throw new Error(`${O} is empty`);
-    throw new Error(`GitHub answered ${r.status}`);
+    throw Object.assign(new Error(`GitHub answered ${r.status}`), { again: r.status >= 500 });
   };
   const api = `https://api.github.com/repos/${owner}/${encodeURIComponent(repo)}`;
-  try { return await direct(); } catch (x) { if (!x.used) throw x; return copy(O, ref, start, say).catch(() => { throw x; }); }
+  try { return await direct(); } catch (x) { if (!x.used || token) throw x; return copy(O, ref, start, say).catch(() => { throw x; }); }
 
   async function direct() {
+  const queue = []; let busy = 0;
   say(`asking GitHub for ${O} …`);
   const id = (await (await ask(`${api}/commits/${encodeURIComponent(ref)}`, 'application/vnd.github.sha')).text()).trim();
   if (!/^[0-9a-f]{40}$/.test(id)) throw new Error('GitHub gave no commit');
   say('fetching the list of files …');
-  const t = await (await ask(`${api}/git/trees/${id}?recursive=1`)).json(), list = [], left = new Set(), wrong = [];
+  const t = await (await ask(`${api}/git/trees/${id}?recursive=1`)).json(), list = [], left = new Set(), wrong = [], ids = new Map();
   for (const x of t.tree) {
     const shut = shutAt(x.path);
     if (shut) { left.add(shut); continue; }
     if (x.type === 'commit') wrong.push([x.path, 'is another repository inside this one; it is not opened']);
     else if (x.mode === '120000') wrong.push([x.path, 'is a symbolic link; links are not followed']);
-    else if (x.type === 'blob') list.push({ path: x.path, size: x.size || 0, mode: x.mode });
+    else if (x.type === 'blob') { list.push({ path: x.path, size: x.size || 0, mode: x.mode }); ids.set(x.path, x.sha); }
   }
   if (t.truncated) { wrong.push(['', 'GitHub gave only a part of the list: the repository is too big for one answer']); say('only a part of the files: the repository is too big for one answer'); }
   return {
     name: repo, at: `github:${O}@${id}`, start: start || '', list: tidy(list), left: [...left], wrong, cut: !!t.truncated,
     async text(path) {
+      if (token) {                                         // the other address for texts takes no token from a page
+        const id = ids.get(path); if (!/^[0-9a-f]{40}$/.test(id)) throw new Error('is not there');
+        while (busy >= 12) await new Promise(f => queue.push(f)); busy++;
+        try {
+          for (let n = 0; ; n++) {
+            let r; try { r = await ask(`${api}/git/blobs/${id}`, 'application/vnd.github.raw+json'); } catch (x) { if (!x.again || n === 2) throw x; await new Promise(f => setTimeout(f, 400 * 2 ** n)); continue; }
+            return exact(await r.arrayBuffer());
+          }
+        } finally { busy--; queue.shift()?.(); }
+      }
       const u = `https://raw.githubusercontent.com/${owner}/${encodeURIComponent(repo)}/${id}/${path.split('/').map(encodeURIComponent).join('/')}`;
       for (let n = 0; ; n++) {
         const r = await fetch(u, { credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => null);

@@ -1,5 +1,5 @@
 """kindfold open: the committed state and what lies differently, from a real throwaway repository; nothing of it runs, nothing in it changes, and nobody else gets an answer"""
-import http.client, json, os, shutil, signal, socket, subprocess, sys, tempfile, threading, time, unittest, urllib.parse, urllib.request
+import hashlib, http.client, json, os, shutil, signal, socket, subprocess, sys, tempfile, threading, time, unittest, urllib.parse, urllib.request, zlib
 from kindfold import live
 from kindfold.read import HERE, words
 
@@ -149,6 +149,47 @@ class InThePage(Repo):
                 if how: self.git(*how)
                 now = self.same()['now']; self.assertIn('keep.log', now); self.assertIn('deep/er/er/only', now); self.assertFalse({'.env', 'deep/.env', 'a.log', 'build/a', 'in/new', 'deep/er/only'} & set(now))
 
+    def sees(self):
+        o = subprocess.run([NODE, 'tests/git.mjs', self.f], cwd=HERE, capture_output=True, text=True, timeout=60); return o.returncode, o.stdout + o.stderr
+
+    def raw(self, kind, b):
+        """an object as somebody who means harm would write it; its name need not be true"""
+        i = hashlib.sha1(kind + b).hexdigest(); return self.lay(i, kind, b)
+
+    def lay(self, i, kind, b):
+        d = f'{self.f}/.git/objects/{i[:2]}'; os.makedirs(d, exist_ok=True)
+        with open(f'{d}/{i[2:]}', 'wb') as f: f.write(zlib.compress(kind + b' %d\0' % len(b) + b, 9))
+        return i
+
+    def test_files_of_git_that_mean_harm(self):
+        """each ends with a word about it, and soon"""
+        self.put('a', 'a'); self.commit(); me = 'ab' * 20; blob = self.raw(b'blob', b'x'); E = lambda mode, name, i: mode + b' ' + name + b'\0' + bytes.fromhex(i)
+        evil = {'contains itself': E(b'40000', b'd', me), 'grows twofold': E(b'40000', b'd', me) + E(b'40000', b'e', me), 'up': E(b'100644', b'..', blob), 'way': E(b'100644', b'../../x', blob), 'git': E(b'40000', b'.GIT', blob), 'empty': E(b'100644', b'', blob), 'bomb': bytes(3 * 10 ** 8)}
+        for what, b in evil.items():
+            with self.subTest(what):
+                self.lay(me, b'tree', b); c = self.raw(b'commit', f'tree {me}\n\n{what}\n'.encode()); self.put('.git/HEAD', c + '\n'); was = time.monotonic(); code, o = self.sees()
+                self.assertEqual(code, 1, o[:300]); self.assertRegex(o, 'Error: (its folders lie too deep|it has too many files|git’s files are damaged|is too big)'); self.assertLess(time.monotonic() - was, 20)
+
+    def test_a_long_ignore_list_does_not_hold_the_page(self):
+        self.put('a', 'a'); self.commit(); self.put('.gitignore', ('**/' * 40 + '*a' * 40 + '\n') * 20 + ''.join(f'*.x{n}y*z\n' for n in range(300)) + '*.no\n')
+        for n in range(4000): self.put(f'd{n % 40}/{"a" * 40}{n}', '')
+        self.put('b.no', ''); code, o = self.sees(); w = json.loads(o); self.assertEqual(len(w['changed']), 4001); self.assertEqual(len(w['wrong']), 1); self.assertIn('more than 20 stars', w['wrong'][0][1]); self.assertLess(w['held'], 250)
+
+    def test_bases_that_need_each_other(self):
+        """two things in a pack, each only the difference to the other: no waiting for ever"""
+        self.put('a', 'a'); c = self.commit(); ids = sorted(['11' * 20, c]); one = lambda other: bytes([0x74]) + bytes.fromhex(other) + zlib.compress(b'\x01\x01\x01x'); head = b'PACK' + bytes([0, 0, 0, 2, 0, 0, 0, 2]); body = [one(ids[1]), one(ids[0])]
+        pack = head + b''.join(body); pack += hashlib.sha1(pack).digest(); fan = b''.join(sum(int(i[:2], 16) <= n for i in ids).to_bytes(4, 'big') for n in range(256))
+        idx = b'\xfftOc' + bytes([0, 0, 0, 2]) + fan + b''.join(map(bytes.fromhex, ids)) + bytes(8) + len(head).to_bytes(4, 'big') + (len(head) + len(body[0])).to_bytes(4, 'big') + pack[-20:]; idx += hashlib.sha1(idx).digest()
+        d = self.f + '/.git/objects/pack/pack-x.'; os.makedirs(os.path.dirname(d), exist_ok=True)
+        for e, b in (('pack', pack), ('idx', idx)):
+            with open(d + e, 'wb') as f: f.write(b)
+        code, o = self.sees(); self.assertEqual(code, 1, o[:300]); self.assertIn('git’s files are damaged', o)
+
+    def test_a_new_env_is_not_opened(self):
+        """the list that ignores it can lie outside the folder, where the page can't look"""
+        self.put('a', 'a'); self.put('.env.old', 'known'); self.commit(); self.put('.env', 'SECRET'); self.put('b/.env.local', 'SECRET'); self.put('.env.example', 'x'); self.put('.envrc.md', 'x')
+        code, o = self.sees(); w = json.loads(o); self.assertNotIn('SECRET', o); self.assertEqual(sorted(c[0] for c in w['changed']), ['.env.example', '.envrc.md']); self.assertEqual(sorted(x[0] for x in w['wrong']), ['.env', 'b/.env.local']); self.assertIn('.env.old', w['list'])
+
 
 @unittest.skipUnless(GIT and os.name != 'nt', 'no git here')
 class Program(Repo):
@@ -160,6 +201,19 @@ class Program(Repo):
                 self.assertEqual(p.stdout.readline(), 'thing: 1 files, 0 not committed\n'); a, word = p.stdout.readline().strip().split('/#live='); self.assertEqual(len(os.listdir(d)), 1)
                 w = json.load(urllib.request.urlopen(urllib.request.Request(a + '/live/world', headers={'X-Kindfold': word}))); self.assertEqual((w['at'], w['list'][0]['path']), (f'github:one/thing@{c}', 'a'))
                 p.send_signal(how); p.communicate(timeout=10); self.assertEqual((p.returncode, os.listdir(d)), (0, []), how)
+
+    def test_a_port_of_ones_own(self):
+        self.put('a', 'a')
+        with socket.socket() as x: x.bind(('127.0.0.1', 0)); n = str(x.getsockname()[1])
+        run = lambda *a: subprocess.Popen([sys.executable, '-B', '-m', 'kindfold', 'open', self.f, *a], cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        for again in (1, 2):
+            with run('--port', n, '--no-browser') as p:
+                p.stdout.readline(); a, word = p.stdout.readline().strip().split('/#live='); self.assertEqual(a, 'http://127.0.0.1:' + n)
+                urllib.request.urlopen(urllib.request.Request(a + '/live/world', headers={'X-Kindfold': word})).read()
+                with run('--no-browser', '--port', n) as q: self.assertIn(f"port {n} can't be used", q.communicate(timeout=20)[1]); self.assertEqual(q.returncode, 1)
+                p.send_signal(signal.SIGINT); p.communicate(timeout=10); self.assertEqual(p.returncode, 0)
+        for bad in (['--port'], ['--port', '80'], ['--port', 'x'], ['--port', n, '--port', n], ['--else']):
+            with run('--no-browser', *bad) as p: p.communicate(timeout=10); self.assertEqual(p.returncode, 2, bad)
 
 
 class Doors(unittest.TestCase):

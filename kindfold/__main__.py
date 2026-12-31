@@ -4,7 +4,7 @@ if __name__ == '__main__' and sys.path and sys.path[0] != __file__.rsplit('/kind
 import json, os
 from .read import FORMS, load
 
-HELP = '''python3 -m kindfold open  WHERE        the map of a folder, host:path or owner/repository in your browser, with everything not committed yet; --no-browser only tells the address; at most five tabs at once
+HELP = '''python3 -m kindfold open  WHERE        the map of a folder, host:path or owner/repository in your browser, with everything not committed yet; --no-browser only tells the address, --port N chooses it; at most five tabs at once
 python3 -m kindfold check FOLDER       every broken promise, with file and field
 python3 -m kindfold draw  FOLDER OUT   one page: OUT/index.html; with --try behind it, what try sees stands in the picture
 python3 -m kindfold site  OUT          the whole of this repository: first page, examples, vocabulary
@@ -13,11 +13,12 @@ python3 -m kindfold new                which kinds, links and views there are
 python3 -m kindfold new   KIND PATH    an empty concept: a folder, or one file if PATH ends with .toml'''
 
 
-OPEN = '''kindfold open WHERE [--no-browser]     the map in your browser; what is not committed yet stands on it as proposed
+OPEN = '''kindfold open WHERE [--no-browser] [--port N]     the map in your browser; what is not committed yet stands on it as proposed
   .  or  ~/work/thing                  a folder of this computer; inside a repository the whole of it is shown
   me@host:work/thing                   a folder on another computer, over your own ssh; also ssh://me@host:22/home/me/thing
   owner/repository                     from GitHub, also a private one, with your own git; a copy that goes away at the end
-It only looks. The address works on this computer alone, for five tabs at most; Ctrl+C or closing the window ends it.'''
+It only looks. The address works on this computer alone, for five tabs at most; Ctrl+C or closing the window ends it.
+To look from a phone or another computer: here  kindfold open . --no-browser --port 8123 , there  ssh -L 8123:127.0.0.1:8123 me@here , then open the address there.'''
 
 
 def forms_for(path):
@@ -87,9 +88,14 @@ def main(a):
         site(a[1], os.getcwd()); return 0
     if a == ['new']: kinds(); return 0
     if a[:1] == ['open'] and (len(a) == 1 or {'--help', '-h'} & set(a)): print(OPEN); return 0
-    if a[:1] == ['open'] and len(a) in (2, 3) and a[2:] in ([], ['--no-browser']):
+    if a[:1] == ['open']:
+        b, port, quiet = a[1:], 0, False
+        while b[1:]:                                           # WHERE stands first
+            if b[1] == '--no-browser' and not quiet: quiet = True; del b[1]
+            elif b[1] == '--port' and not port and len(b) > 2 and b[2].isascii() and b[2].isdecimal() and 1024 <= int(b[2][:9]) < 65536: port = int(b[2]); del b[1:3]
+            else: print(OPEN, file=sys.stderr); return 2
         from .live import Trouble, go
-        try: go(a[1], len(a) == 2); return 0
+        try: go(b[0], not quiet, port); return 0
         except Trouble as x: print(x, file=sys.stderr); return 1
         except KeyboardInterrupt: return 130
     if len(a) == 3 and a[0] == 'new':

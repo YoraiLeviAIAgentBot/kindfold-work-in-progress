@@ -29,7 +29,9 @@ python3 -m kindfold open ssh://me@my-server/path/to/folder
 python3 -m kindfold open owner/repository
 ```
 
-It opens the same map in your browser, on your own computer only. It uses the git and SSH access you already have. The map follows every change, and whatever isn't committed yet stands on it as proposed. The other computer needs only git and a shell.
+It opens the same map in your browser, on your own computer only. It uses the git and SSH access you already have. For a folder, here or over SSH, the map follows every change, and whatever isn't committed yet stands on it as proposed. A repository from GitHub is fetched once, when you open it. The other computer needs git and the usual commands of Linux or a Mac. Tried so far on Linux only, and over SSH only to the same computer.
+
+The website alone opens a private GitHub repository too, also on a phone: tap "Private" and type in a token of yours that may only read that repository's contents. The token goes only to GitHub and is gone when you reload. Tried so far against a made-up GitHub, not with a real token.
 
 ## Two faces
 

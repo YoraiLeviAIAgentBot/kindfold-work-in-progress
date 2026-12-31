@@ -349,7 +349,7 @@ TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.j
 
 
 class Server(socketserver.ThreadingTCPServer):
-    daemon_threads, allow_reuse_address = True, False
+    daemon_threads, allow_reuse_address = True, os.name != 'nt'    # else the same --port is refused for a minute after the end; on Windows it would let two programs share it
     def __init__(self, live, port=0):
         self.live, self.word, self.once = live, secrets.token_urlsafe(24), secrets.token_urlsafe(24); super().__init__(('127.0.0.1', port), Answer)
         self.host = f'127.0.0.1:{self.server_address[1]}'; self.address = f'http://{self.host}/#live={self.word}'
@@ -396,7 +396,9 @@ def go(where, browser=True, port=0):
     at = place(where); live = Live(at)
     try:
         w = live.fresh()
-        with Server(live, port) as s:
+        try: s = Server(live, port)
+        except OSError as x: raise Trouble(f'port {port} can\'t be used: {x.strerror}') from None
+        with s:
             print(f'{w["name"]}: {len(w["list"])} files, {len(w["changed"])} not committed\n{s.address}\nThis address is only for you, on this computer. Ctrl+C ends it.', flush=True)
             if browser:                                        # with a word that works once: other people on this computer can read how a program was called
                 import webbrowser

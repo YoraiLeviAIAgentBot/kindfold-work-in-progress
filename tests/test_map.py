@@ -44,6 +44,10 @@ class Map(unittest.TestCase):
                 with self.subTest(p, asks=n): self.assertEqual(here[n], there.get(n, {}))
 
     @unittest.skipUnless(NODE, 'no Node here')
+    def test_a_token_goes_to_github_alone(self):
+        o = subprocess.run([NODE, 'tests/github.mjs'], cwd=HERE, capture_output=True, text=True, timeout=60); self.assertEqual(o.returncode, 0, o.stderr)
+
+    @unittest.skipUnless(NODE, 'no Node here')
     def test_no_line_can_stop_the_page(self):
         o = subprocess.run([NODE, 'tests/slow.mjs'], cwd=HERE, capture_output=True, text=True, timeout=60); self.assertEqual(o.returncode, 0, o.stderr)
 

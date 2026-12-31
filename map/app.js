@@ -62,6 +62,8 @@ async function again(files, now) {
 const whole = at => Proposal.where('#at=' + encodeURIComponent(at));                          // null for the copy of a branch: there the commit is not known
 async function address(n) {
   if (typeof world.files.live === 'string') { history.replaceState(null, '', '#' + new URLSearchParams({ live: world.files.live, ...(n?.path ? { b: n.path } : {}) })); return; }
+  // opened with a token: what is proposed on it holds private words, so it never goes into the address by itself
+  if (world.files.closed) { history.replaceState(null, '', '#' + new URLSearchParams({ at: world.files.at, ...(n?.path ? { b: n.path } : {}) })); return; }
   // each repository, and each box in it, has an address of its own; a proposal stays in it until it is empty
   if (prop.list.length && whole(world.files.at)) { try { history.replaceState(null, '', await prop.link()); held = location.hash; } catch { say('This proposal is too big for the address: a reload would lose it. Save it as a file.', true); } return; }
   const at = world.files.at; if (at.startsWith('github:') && !whole(at)) { history.replaceState(null, '', '#' + at.slice(7)); return; }
@@ -69,7 +71,27 @@ async function address(n) {
   history.replaceState(null, '', '#' + new URLSearchParams({ at, ...(n?.path ? { b: n.path } : {}) }));
 }
 const repo = s => { try { from.address(s); return s.trim(); } catch { return null; } };
-$('open').addEventListener('submit', e => { e.preventDefault(); const r = repo($('repo').value); if (!r) { say('Write it as owner/repository, or paste its GitHub address.', true); return; } $('repo').blur(); open(say => from.fromGitHub(r, { say })); });
+$('open').addEventListener('submit', e => { e.preventDefault(); const r = repo($('repo').value); if (!r) { say('Write it as owner/repository, or paste its GitHub address.', true); return; } $('repo').blur(); open(github(r)); });
+// a private repository: GitHub gives it only to somebody with a token. The token lives in this variable alone: not stored, not in the address, gone with a reload or with the next repository
+let token = null;                                                  // {for: 'owner/repo', word}
+const which = r => { const a = from.address(r); return `${a.owner}/${a.repo}`.toLowerCase(); };
+const github = (r, more = {}, hash = '') => async say => {
+  if (token?.for !== which(r)) token = null; const word = token?.word;
+  try { const f = await from.fromGitHub(r, { ...more, say, ...(word ? { token: word } : {}) }); return word ? { ...f, closed: true } : f; }
+  catch (x) { if (word) token = null; if (x.private || x.used && !word) key(r, x.message, more, hash); throw x; }
+};
+function key(r, why, more = {}, hash = '') {
+  const w = el('input', { value: r, placeholder: 'owner/repository', ariaLabel: 'private GitHub repository', spellcheck: false, autocapitalize: 'off' }), i = el('input', { type: 'password', autocomplete: 'off', placeholder: 'github_pat_…', ariaLabel: 'GitHub token' });
+  const go = () => { const to = repo(w.value), word = i.value.trim(); if (!to) { say('Write it as owner/repository, or paste its GitHub address.', true); return; } if (!word) { i.focus(); return; } i.value = ''; token = { for: which(to), word }; const same = to === r; open(github(to, same ? more : {}, same ? hash : ''), same ? hash : ''); };
+  for (const f of [w, i]) f.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  panel(el('h2', { textContent: 'A private repository' }), why && el('p', { textContent: why + '.' }), w,
+    el('p', { textContent: 'It opens here with a GitHub token of yours. Make one that knows only this repository and may only read: under "Repository permissions", set "Contents" to "Read-only".' }),
+    el('p', {}, el('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener noreferrer', textContent: 'Make a token on GitHub' })),
+    i, el('div', { className: 'row' }, el('button', { textContent: 'Open with this token', on: go })),
+    el('p', { textContent: 'The token and the name go only to GitHub. The token stays in this page and is gone when you reload or open something else.' }),
+    el('p', { textContent: 'Without a token: "kindfold open owner/repository" on your computer uses the GitHub access you already have.' }));
+}
+$('private').addEventListener('click', () => key(repo($('repo').value) || '', ''));
 $('folder').addEventListener('click', async () => {
   if (!window.showDirectoryPicker) { $('pick').click(); return; }
   let d; try { d = await showDirectoryPicker({ mode: 'read' }); } catch (x) { if (x.name !== 'AbortError') $('pick').click(); return; } open(say => from.fromPicker(d, { say }));
@@ -83,10 +105,10 @@ async function own(say) {                                  // this repository li
 }
 function start() {
   const word = new URLSearchParams(location.hash.slice(1)).get('live'); $('open').hidden = !!word; if (word) { open(say => from.fromLive(word, { say }), location.hash); return; }
-  const at = Proposal.where(location.hash), m = /^github:(.+)@(.+)$/.exec(at || '');
-  if (m) open(async say => { const o = await own(say).catch(() => null); return o?.at === at ? o : from.fromGitHub(m[1], { branch: m[2], say }); }, location.hash);
+  const h = location.hash, at = Proposal.where(h), m = /^github:(.+)@(.+)$/.exec(at || '');
+  if (m) open(async say => { const o = await own(say).catch(() => null); return o?.at === at ? o : github(m[1], { branch: m[2] }, h)(say); }, h);
   else if (at) { waiting = location.hash; open(own).then(() => say(`This link belongs to a folder named "${at.slice(7)}". Open the same folder with "My folder", and the proposal shows on it.`)); }
-  else { const r = repo(location.hash.slice(1)); r ? open(say => from.fromGitHub(r, { say })) : open(own); }
+  else { const r = repo(location.hash.slice(1)); r ? open(github(r)) : open(own); }
 }
 addEventListener('hashchange', () => { const at = Proposal.where(location.hash); if (world && at === world.files.at && location.hash.includes('p=')) trying(async () => { if (prop.list.length && location.hash !== held && !confirm(`${prop.list.length} proposed changes are not handed on yet. Put the ones from this link in their place?`)) return; await prop.fromLink(location.hash); await changed(); proposal(); }); else start(); });
 
@@ -174,6 +196,7 @@ function proposal() {
   panel(el('h2', { textContent: `Proposed: ${L.length}` }), here > 0 && el('p', { textContent: `${here} in the folder, not committed yet${L.length > here ? `; ${L.length - here} here on the map` : ''}` }), ...L.map(p => el('div', { className: 'one', style: { '--l': C[p.do] } }, el('b', { textContent: W[p.do] + ' ' }), p.path + (p.to ? ` → ${p.to}` : ''), p.note && el('pre', { textContent: visible(p.note) }), !['move', 'note'].includes(p.do) && el('pre', { textContent: seen(p) }))),
     ...gone.map((p, i) => el('div', { className: 'one', style: { '--l': '#8a8f9c' } }, el('b', { textContent: 'no longer fits ' }), p.path, el('pre', { textContent: p.after !== undefined ? seen(p) : p.to ? '→ ' + p.to : visible(p.note || '') }), el('button', { className: 'soft', textContent: 'Take it out', on: () => done(() => { prop.lost.splice(i, 1); }) }))),
     here > 0 && el('h3', { textContent: 'What do you hand on?' }), here > 0 && el('div', { className: 'row' }, L.length > here && choice(false, 'Only what I proposed here'), choice(true, `With these ${names.length} files of the folder: ${names.slice(0, 12).join(', ')}${names.length > 12 ? ' …' : ''}`)),
+    world.files.closed && L.length > 0 && el('p', { textContent: 'This repository is private. A link shows the changed lines to whoever gets it. The proposal is only in this page: a reload loses it, so save it as a file.' }),
     el('div', { className: 'row', hidden: !hand }, el('button', { textContent: 'Copy a link to it', on: b => handing(b.currentTarget, async () => { if (!whole(world.files.at)) throw new Error('A link needs the commit, and GitHub tells it only when its limit is over. “Save as a file” works now.'); const l = await (await out()).link(page); try { await navigator.clipboard.writeText(l); return 'The link is copied. Whoever opens it sees the map with your proposal.'; } catch { const i = el('input', { value: l, readOnly: true, ariaLabel: 'the link', style: { width: '100%' } }); $('panel').querySelector('h2').after(el('p', { textContent: 'Copy this link:' }), i); i.focus(); i.select(); return ''; } }) }),
       el('button', { textContent: 'Save as a file', on: () => trying(async () => { const u = URL.createObjectURL(new Blob([await (await out()).patch()], { type: 'text/x-diff' })); el('a', { href: u, download: `${world.name.replace(/[^\w.-]+/g, '-')}.patch` }).click(); setTimeout(() => URL.revokeObjectURL(u), 9000); }) }),
       whole(world.files.at)?.startsWith('github:') && el('button', { className: 'soft', textContent: 'Bring it to GitHub', on: () => trying(async () => { const w = window.open('', '_blank'); let a; try { a = await (await out()).issue(page || location.href.split('#')[0]); } catch (x) { w?.close(); throw x; } if (w) { w.opener = null; w.location = a; } else location.href = a; }) }), el('button', { className: 'soft', textContent: 'Undo the last one', on: () => done(() => { prop.undo(); }), hidden: !L.length || !!L[L.length - 1].here })),
