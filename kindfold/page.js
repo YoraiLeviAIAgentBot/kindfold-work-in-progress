@@ -16,7 +16,8 @@ var w=mine?5:3,g=s||-1;h+='<g opacity="'+(mine?1:.5)+'"><path d="'+path+'" fill=
 if(way&&mine)h+='<circle cx="'+(x2-24*g)+'" cy="'+y2+'" r="10" fill="'+c+'"/><text x="'+(x2-24*g)+'" y="'+(y2+4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">'+e[5]+'</text>';
 if(d.line!='line')h+='<path d="M'+x2+' '+y2+'l'+(-13*g)+' -7v14z" fill="'+c+'"/>';h+='</g>'});S.innerHTML=h}
 function size(n){z=Math.max(.12,Math.min(12,n));P.style.zoom=z;lines()}
-function go(b,fine){b=fine||seen(b);if(!b)return;var w=b.getBoundingClientRect().width,n=Math.min(12,z*(V.clientWidth-30)/w);if(!fine)n=Math.min(n,2.2);size(n);var q=b.getBoundingClientRect(),v=V.getBoundingClientRect();V.scrollLeft+=q.left-v.left-12;V.scrollTop+=q.top-v.top-12}
+function go(b,fine){if(small()){if(fine){fine.closest('.fine').classList.toggle('open');lines()}else b=seen(b);(fine||b||P).scrollIntoView();return}b=fine||seen(b);if(!b)return;var w=b.getBoundingClientRect().width,n=Math.min(12,z*(V.clientWidth-30)/w);if(!fine)n=Math.min(n,2.2);size(n);var q=b.getBoundingClientRect(),v=V.getBoundingClientRect();V.scrollLeft+=q.left-v.left-12;V.scrollTop+=q.top-v.top-12}
+function small(){return innerWidth<=700}      // on a phone the whole page scrolls, not the frame
 function stand(b){all.forEach(function(x){x.classList.remove('here')});here=b?b.dataset.i:null;if(b)b.classList.add('here');lines()}
 function ask(i){var v=DATA.views[i];[].slice.call(document.querySelectorAll('[data-v]')).forEach(function(b){b.classList.toggle('on',b.dataset.v==i)});
 [].slice.call(P.querySelectorAll('.ans')).forEach(function(a){a.remove()});
@@ -26,7 +27,7 @@ Object.keys(v.says).forEach(function(n){var a=document.createElement('div'),s=v.
 v.lines.forEach(function(l){on[l]=true});mark();lines()}
 function mark(){[].slice.call(document.querySelectorAll('[data-l]')).forEach(function(b){b.classList.toggle('on',!!on[b.dataset.l])})}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
-if(d.v)ask(+d.v);else if(d.l){on[d.l]=!on[d.l];mark();lines()}else if(d.z=='0')size(V.clientWidth/1700);else if(d.z=='-1')size(1);else if(d.z)size(z*+d.z)});
+if(d.v){ask(+d.v);if(small())V.scrollIntoView()}else if(d.l){on[d.l]=!on[d.l];mark();lines()}else if(d.z=='0')size(V.clientWidth/1700);else if(d.z=='-1')size(1);else if(d.z)size(z*+d.z)});
 var x=0,y=0,drag=null;V.addEventListener('pointerdown',function(e){x=e.clientX;y=e.clientY;if(e.pointerType=='mouse')drag=[x,y,V.scrollLeft,V.scrollTop]});
 addEventListener('pointermove',function(e){if(drag){V.scrollLeft=drag[2]-e.clientX+drag[0];V.scrollTop=drag[3]-e.clientY+drag[1]}});addEventListener('pointerup',function(){drag=null});
 V.addEventListener('click',function(e){if(e.target.closest('.go')||Math.abs(e.clientX-x)+Math.abs(e.clientY-y)>8)return;var g=e.target.closest('[data-go]');if(g){var t=B[g.dataset.go];stand(t);go(t);return}
