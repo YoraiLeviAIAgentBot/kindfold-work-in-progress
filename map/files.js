@@ -1,7 +1,8 @@
-// Where the files come from: GitHub, or a folder of one's own computer. Only reading; nothing is sent but the questions to GitHub.
+// Where the files come from: GitHub, or a folder of one's own computer. A folder with a .git in it shows its last commit, and what isn't committed beside it (git.js). Only reading; nothing is sent but the questions to GitHub.
 //   Files = {name, at, start, list: [{path, size, mode?}], left: [path], wrong: [[path, what]], cut: was the list cut?, text(path) → Promise<string>}
 
-const CLOSED = new Set(['node_modules', '__pycache__', '.venv', 'venv', '.next', '.nuxt', '.cache', '.tox', '.mypy_cache', '.pytest_cache', '.gradle', '.terraform']);   // made by programs: one closed box each
+export const CLOSED = new Set(['node_modules', '__pycache__', '.venv', 'venv', '.next', '.nuxt', '.cache', '.tox', '.mypy_cache', '.pytest_cache', '.gradle', '.terraform']);   // made by programs: one closed box each
+import { fromGit } from './git.js';
 export { fromLive } from './live.js';
 const MOST = 60000, QUIET = () => { };
 
@@ -83,8 +84,19 @@ function own(name, found, left, wrong) {
 }
 const full = (found, wrong) => { if (found.length < MOST) return false; if (!wrong.length || wrong[wrong.length - 1][0] !== '') wrong.push(['', `only the first ${MOST} files are shown`]); return true; };
 
+/** with git's eyes if there is a .git in it, else as it lies */
+async function seen(dir, opts, plain) {
+  let why; try { const f = await fromGit(dir, opts); if (f) return f; } catch (x) { why = x.message; }
+  const f = await plain(); if (why) f.wrong.push(['.git', `can't be read here, so the folder is shown as it lies: ${why}`]); return f;
+}
+
 /** a folder chosen with showDirectoryPicker */
-export async function fromPicker(handle, { say = QUIET } = {}) {
+export function fromPicker(handle, { say = QUIET } = {}) {
+  const dir = h => ({ async entries() { const o = new Map(); for await (const [n, k] of h.entries()) o.set(n, k.kind === 'directory' ? { dir: dir(k) } : { file: () => k.getFile() }); return o; } });
+  const observe = async soon => { if (typeof FileSystemObserver === 'undefined') return null; const o = new FileSystemObserver(soon); await o.observe(handle, { recursive: true }); return () => o.disconnect(); };
+  return seen(dir(handle), { name: handle.name, say, observe }, () => picked(handle, say));
+}
+async function picked(handle, say) {
   const found = [], left = new Set(), wrong = [];
   const walk = async (h, at) => {
     const jobs = [];
@@ -100,7 +112,15 @@ export async function fromPicker(handle, { say = QUIET } = {}) {
 }
 
 /** a folder chosen with <input type=file webkitdirectory> */
-export function fromInput(files) {
+export async function fromInput(files, { say = QUIET } = {}) {
+  const top = { E: new Map() }, dir = d => ({ async entries() { return d.E; } }); let git = false, name = 'folder';                 // a picture of one moment: the browser hands over the files as they are now
+  for (const file of files) {
+    const L = (file.webkitRelativePath || file.name).split('/'); if (L.length > 1) name = L.shift(); if (L[0] === '.git') git = true; const f = L.pop(); let d = top;
+    for (const x of L) { let k = d.E.get(x); if (!k?.d) { const n = { E: new Map() }; k = { d: n, dir: dir(n) }; d.E.set(x, k); } d = k.d; } d.E.set(f, { file: async () => file });
+  }
+  return git ? seen(dir(top), { name, say }, () => handed(files)) : handed(files);
+}
+function handed(files) {
   const found = [], left = new Set(), wrong = []; let name = 'folder';
   for (const file of files) {
     const L = (file.webkitRelativePath || file.name).split('/'); if (L.length > 1) name = L.shift();
@@ -113,6 +133,12 @@ export function fromInput(files) {
 
 /** a folder dropped on the page; to be called at once in the drop event, before anything is awaited */
 export function fromDrop(data, { say = QUIET } = {}) {
+  if (data.items.length === 1 && data.items[0].getAsFileSystemHandle) {                                 // Chrome: then it is as good as a chosen folder
+    const h = data.items[0].getAsFileSystemHandle(), again = dropped(data, say); again.catch(() => { }); return h.then(h => h?.kind === 'directory' ? fromPicker(h, { say }) : again, () => again);
+  }
+  return dropped(data, say);
+}
+function dropped(data, say) {
   const tops = [...data.items].map(i => i.webkitGetAsEntry?.()).filter(Boolean), found = [], left = new Set(), wrong = [];
   const file = e => new Promise((y, n) => e.file(y, n)), some = r => new Promise((y, n) => r.readEntries(y, n));
   const walk = async (e, p) => {

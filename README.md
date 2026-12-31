@@ -17,6 +17,20 @@ Open https://yoraileviaiagentbot.github.io/kindfold-work-in-progress/ and write 
 
 It runs in your browser. There is no server of ours, and what you open goes nowhere. A public repository comes straight from GitHub, which answers about 60 questions an hour without a login; each opening takes two. When they are used up, the map takes the latest release from jsDelivr, a free public copy of GitHub, and says so.
 
+**You decide how a box lies inside.** In its `about.toml` a folder says `kids = "down"` (one below the other), `"right"` (one beside the other) or `"bag"` (no order) under `[draw]`. A form says it for all concepts of its kind. [Share the bill](examples/share-the-bill) goes down, and the evening in it goes to the right. Without a word it is a bag.
+
+### Your own folder, private or on another computer
+
+With Python 3.11 and git, inside a copy of this repository:
+
+```
+python3 -m kindfold open my-folder
+python3 -m kindfold open ssh://me@my-server/path/to/folder
+python3 -m kindfold open owner/repository
+```
+
+It opens the same map in your browser, on your own computer only. It uses the git and SSH access you already have. The map follows every change, and whatever isn't committed yet stands on it as proposed. The other computer needs only git and a shell.
+
 ## Two faces
 
 | The concept | Its body |

@@ -13,6 +13,13 @@ python3 -m kindfold new                which kinds, links and views there are
 python3 -m kindfold new   KIND PATH    an empty concept: a folder, or one file if PATH ends with .toml'''
 
 
+OPEN = '''kindfold open WHERE [--no-browser]     the map in your browser; what is not committed yet stands on it as proposed
+  .  or  ~/work/thing                  a folder of this computer; inside a repository the whole of it is shown
+  me@host:work/thing                   a folder on another computer, over your own ssh; also ssh://me@host:22/home/me/thing
+  owner/repository                     from GitHub, also a private one, with your own git; a copy that goes away at the end
+It only looks. The address works on this computer alone, for five tabs at most; Ctrl+C or closing the window ends it.'''
+
+
 def forms_for(path):
     """the forms that hold at this place: its own, from the nearest folder with forms/ above it, and the base forms"""
     at = os.path.dirname(os.path.abspath(path)); has = lambda *x: os.path.exists(os.path.join(at, *x))
@@ -79,6 +86,7 @@ def main(a):
         if not all(map(os.path.exists, ('README.md', 'LANGUAGE.md', 'examples'))): print('site draws the repository of kindfold itself, from inside it; for a folder of your own: draw', file=sys.stderr); return 2
         site(a[1], os.getcwd()); return 0
     if a == ['new']: kinds(); return 0
+    if a[:1] == ['open'] and (len(a) == 1 or {'--help', '-h'} & set(a)): print(OPEN); return 0
     if a[:1] == ['open'] and len(a) in (2, 3) and a[2:] in ([], ['--no-browser']):
         from .live import Trouble, go
         try: go(a[1], len(a) == 2); return 0

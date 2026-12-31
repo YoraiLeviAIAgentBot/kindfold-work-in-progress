@@ -61,7 +61,7 @@ async function again(files, now) {
 }
 const whole = at => Proposal.where('#at=' + encodeURIComponent(at));                          // null for the copy of a branch: there the commit is not known
 async function address(n) {
-  if (world.files.live) { history.replaceState(null, '', '#' + new URLSearchParams({ live: world.files.live, ...(n?.path ? { b: n.path } : {}) })); return; }
+  if (typeof world.files.live === 'string') { history.replaceState(null, '', '#' + new URLSearchParams({ live: world.files.live, ...(n?.path ? { b: n.path } : {}) })); return; }
   // each repository, and each box in it, has an address of its own; a proposal stays in it until it is empty
   if (prop.list.length && whole(world.files.at)) { try { history.replaceState(null, '', await prop.link()); held = location.hash; } catch { say('This proposal is too big for the address: a reload would lose it. Save it as a file.', true); } return; }
   const at = world.files.at; if (at.startsWith('github:') && !whole(at)) { history.replaceState(null, '', '#' + at.slice(7)); return; }
@@ -74,7 +74,7 @@ $('folder').addEventListener('click', async () => {
   if (!window.showDirectoryPicker) { $('pick').click(); return; }
   let d; try { d = await showDirectoryPicker({ mode: 'read' }); } catch (x) { if (x.name !== 'AbortError') $('pick').click(); return; } open(say => from.fromPicker(d, { say }));
 });
-$('pick').addEventListener('change', () => { if ($('pick').files.length) { const L = [...$('pick').files]; open(() => from.fromInput(L)); } $('pick').value = ''; });
+$('pick').addEventListener('change', () => { if ($('pick').files.length) { const L = [...$('pick').files]; open(say => from.fromInput(L, { say })); } $('pick').value = ''; });
 addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.items?.length) { const f = from.fromDrop(e.dataTransfer); open(() => f); } });
 async function own(say) {                                  // this repository lies beside the page, so the first map asks nobody
   const r = await fetch('own.json'); if (!r.ok) throw new Error('Open a repository above, or a folder of your own computer.');
@@ -169,7 +169,7 @@ $('proposal').addEventListener('click', () => proposal());
 function proposal() {
   $('panel').classList.remove('big'); const W = { edit: 'change', add: 'new', remove: 'take away', move: 'move', note: 'note' }, C = { edit: '#c77700', add: '#0b6b3a', remove: '#b3261e', move: '#6b2fa0', note: '#1f5fbf' }, L = prop.list;
   const gone = prop.lost || []; if (!L.length && !gone.length) { close(); return; }
-  const here = L.filter(p => p.here).length, page = world.files.live ? 'https://yoraileviaiagentbot.github.io/kindfold-work-in-progress/' : undefined, names = [...new Set(L.filter(p => p.here).map(p => p.to || p.path))];
+  const here = L.filter(p => p.here).length, page = typeof world.files.live === 'string' ? 'https://yoraileviaiagentbot.github.io/kindfold-work-in-progress/' : undefined, names = [...new Set(L.filter(p => p.here).map(p => p.to || p.path))];
   const out = () => here && !withFolder ? prop.alone() : prop, choice = (yes, t) => el('button', { className: 'to' + (withFolder === yes ? ' on' : ''), textContent: t, on: () => { withFolder = yes; proposal(); } }), hand = L.length > 0 && (!here || withFolder || L.length > here);
   panel(el('h2', { textContent: `Proposed: ${L.length}` }), here > 0 && el('p', { textContent: `${here} in the folder, not committed yet${L.length > here ? `; ${L.length - here} here on the map` : ''}` }), ...L.map(p => el('div', { className: 'one', style: { '--l': C[p.do] } }, el('b', { textContent: W[p.do] + ' ' }), p.path + (p.to ? ` → ${p.to}` : ''), p.note && el('pre', { textContent: visible(p.note) }), !['move', 'note'].includes(p.do) && el('pre', { textContent: seen(p) }))),
     ...gone.map((p, i) => el('div', { className: 'one', style: { '--l': '#8a8f9c' } }, el('b', { textContent: 'no longer fits ' }), p.path, el('pre', { textContent: p.after !== undefined ? seen(p) : p.to ? '→ ' + p.to : visible(p.note || '') }), el('button', { className: 'soft', textContent: 'Take it out', on: () => done(() => { prop.lost.splice(i, 1); }) }))),
@@ -180,6 +180,6 @@ function proposal() {
     el('p', {}, el('small', { textContent: 'The link and the file carry the lines you changed. The file is for “git apply”. GitHub opens a form with your proposal in it; you send it yourself.' })));
   pane = 'proposal';
 }
-async function handing(b, go) { try { say(await go()); setTimeout(() => say(''), 5000); } catch (x) { say(x.message, true); } }
+async function handing(b, go) { try { say(await go()); withFolder = false; setTimeout(() => say(''), 5000); } catch (x) { say(x.message, true); } }
 
 start();

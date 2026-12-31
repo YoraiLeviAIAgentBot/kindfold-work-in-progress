@@ -10,3 +10,4 @@ order = 8
 
 [draw]
 wide = true
+kids = "down"

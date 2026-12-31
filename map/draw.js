@@ -15,7 +15,7 @@ export class NestingMap {
   }
 
   // ---- where things lie: each box has its place (X, Y, w, h) and the scale of what is in it (z) on the poster, once and for all
-  show(world) { this.world = world; this.here = null; this.pairs = null; this.names = null; this.pins = new Map(); this.told = null; this.ghosts = []; this.hue(world.root, null, 0); this.lay(); this.whole(false); }
+  show(world) { this.world = world; this.sizes = null; this.here = null; this.pairs = null; this.names = null; this.pins = new Map(); this.told = null; this.ghosts = []; this.hue(world.root, null, 0); this.lay(); this.whole(false); }
   // the same folder read anew: one stays where one was, on the same box at the same size, as long as that box is still there
   swap(world) {
     if (!this.world || this.untouched) { const h = this.here; this.show(world); this.here = h && world.nodes.find(n => n.path === h.path) || null; return; }
@@ -38,9 +38,11 @@ export class NestingMap {
   lay() { const r = this.world.root; this.big(r, this.W && this.H ? this.W / this.H : 1.4); this.put(r, 0, 0, 1); }
   text(n) {                                               // how many rows its text takes; a file is measured by its size, so that nothing moves when it is read
     if (n.file && n.dir === undefined && !n.concept || n.ghost && !n.texts?.length) return n.closed || n.file && !readable(n.file) ? 0 : Math.ceil((n.size || 0) / 30);
-    return this.lines_of(n).length;
+    if (n.rowsOf !== undefined) return n.rowsOf; let R = this.lines_of(n).length;           // counted once: what is read later is made to fit into the room kept for it
+    if (n.concept && !n.got) { this.sizes ??= new Map(this.world.files.list.map(f => [f.path, f.size])); for (const f of new Set([n.file, ...(n.md || [])])) if (f && !/\.toml$/.test(f) && !n.kids.some(k => k.file === f) && !(n.texts || []).some(([t]) => f.endsWith(t))) R += Math.ceil((this.sizes.get(f) || 0) / 45); }
+    return n.ghost ? R : n.rowsOf = R;
   }
-  col(n) { const L = n.file && n.dir === undefined && !n.concept && !(n.up && n.up.dir === undefined) ? null : this.lines_of(n); return (L?.length ? Math.min(WIDE, Math.max(26, L.wide)) : WIDE) * T * .602 + 18; }      // how wide a column of its text is: as its longest row
+  col(n) { const L = n.file && n.file === n.path && !n.concept ? null : this.lines_of(n); return (L?.length ? Math.min(WIDE, Math.max(26, L.wide)) : WIDE) * T * .602 + 18; }      // how wide a column of its text is: as its longest row
   // the size of a box: its strip, its text in columns, and the boxes inside it as they lie
   big(n, like = 1.3) {
     let R = this.text(n), z = 1; const col = this.col(n); const code = n.dir === undefined && !n.concept && n.kids.length; if (R > 1600) { z = Math.sqrt(1600 / R); }        // a very long text stands there whole, in smaller signs
@@ -62,8 +64,10 @@ export class NestingMap {
     }
     let w = Math.max(iw, n.kids.length ? 200 : 170), h = Math.max(ih, 6); const m = Math.max(9, Math.sqrt(w * h) * .012), says = n.says ? String(n.says).slice(0, 400) : '';
     // the name: as large as the box can bear, and never wider than it
-    const px = Math.max(15, Math.min(Math.sqrt(w * h) * (n.kids.length ? .068 : .05), (w - 2 * m) * .94 / Math.max(1, this.long(n.name, 1, true)))), q = Math.max(T, px * .36), rows = says ? Math.min(3, Math.ceil(this.long(says, q) / (w - 2 * m) * 1.08)) : 0;
+    const px = Math.max(15, Math.min(Math.sqrt(w * h) * (n.kids.length ? .068 : .05), (w - 2 * m) * .94 / Math.max(1, this.long(n.name, 1, true)))), q = Math.max(T, px * .36), rows = n.rows ??= says ? Math.min(3, Math.ceil(this.long(says, q) / (w - 2 * m) * 1.08)) : n.concept || n.got || n.ghost ? 0 : 1;      // a file or folder that isn't read yet keeps a row free for its sentence
     n.head = { px, q, rows, h: px * 1.25 + rows * q * 1.3 + px * .22, m }; n.w = w + 2 * m; n.h = h + n.head.h + 2 * m;
+    // a file keeps the size it had first: whatever is found in it later is made to fit, so no other box moves
+    if (n.file && n.file === n.path && !n.concept) { if (!n.first) n.first = [n.w, n.h]; else if (n.kids.length) this.fit(n, ...n.first); else [n.w, n.h] = n.first; }
   }
   // one under the other, or one beside the other
   row(n, L) {
@@ -129,7 +133,7 @@ export class NestingMap {
   lines(names) { this.names = names && new Set(names); this.pairs = null; this.draw(); }
   // the answers to a question: Map node → {yes, text}. What lies around an answer stays bright, too, or one wouldn't see where it is
   answers(on) { this.told = on; this.path = on && new Set(); for (let n of on ? on.keys() : []) for (; n; n = n.up) this.path.add(n); this.draw(); }
-  changed(n) { this.pairs = null; if (n) { n.cut = null; this.inks(n); if (n.kids.length && n.dir === undefined && !n.concept && n.w) { const { w, h } = n; this.big(n); this.fit(n, w, h); this.put(n, n.X, n.Y, n.z); } } this.draw(); }
+  changed(n) { this.pairs = null; if (n) { n.cut = null; this.inks(n); if (n.kids.length && n.dir === undefined && !n.concept && n.w) { const { w, h } = n; this.big(n); if (!n.first) this.fit(n, w, h); this.put(n, n.X, n.Y, n.z); } } this.draw(); }
   // a file that was read keeps its place and size; what was found in it is made to fit there
   fit(n, w, h) { const { m, h: top } = n.head, W = w - 2 * m, H = h - top - 2 * m, kw = Math.max(...n.kids.map(k => k.rx + k.w)), kh = Math.max(...n.kids.map(k => k.ry + k.h)); n.inner = Math.min(W / kw, H / kh); n.w = w; n.h = h; }
   // proposed changes: what is new or moved gets a box of its own where it would lie; nothing else moves away from its place except its neighbours

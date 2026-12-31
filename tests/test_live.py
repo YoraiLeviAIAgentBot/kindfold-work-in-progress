@@ -126,6 +126,30 @@ class Ssh(Live):
         self.assertEqual(self.how(v.world), {'a': 'changed'}); self.assertEqual(v.text('a', 'committed', c, ''), (200, b'a'))
 
 
+@unittest.skipUnless(GIT and NODE and os.name != 'nt', 'no git or no Node here')
+class InThePage(Repo):
+    """map/git.js reads .git without git; here git itself says whether it is right"""
+    def same(self):
+        o = subprocess.run([NODE, 'tests/git.mjs', self.f], cwd=HERE, capture_output=True, text=True, timeout=60); self.assertEqual(o.returncode, 0, o.stderr); there = json.loads(o.stdout); v = live.Live(live.place(self.f)); self.addCleanup(v.texts.close); w = v.fresh()
+        self.assertEqual({tuple(c) for c in there['changed']}, {(c['from'], 'move', c['path']) if c['how'] == 'moved' else (c['path'], {'changed': 'edit', 'new': 'add', 'gone': 'remove'}[c['how']], None) for c in w['changed']})
+        self.assertEqual((there['commit'], there['list']), (w['commit'], sorted(x['path'] for x in w['list'])))
+        for side, L in (('committed', there['texts']), ('now', there['now'])):
+            for p, t in L.items(): self.assertEqual((200, t.encode()), v.text(p, side, w['commit'], str(w['rev'])), p)
+        return there
+
+    def test_it_sees_what_git_sees(self):
+        long = ''.join(f'line {n} of a long text\n' for n in range(3000)); self.assertEqual(self.same()['commit'], '')                      # no commit yet
+        for p in ('same', 'edit', 'gone', 'old/moved', 'a b/ü.md', 'in/kept.log', 'deep/er/x'): self.put(p, p + '\n')
+        self.put('.gitattributes', '*.txt text\n'); self.put('a.txt', 'one\ntwo\n'); self.put('long', long); self.commit(); self.put('long', long + 'end\n'); self.commit(); self.assertEqual(self.same()['changed'], [])
+        self.put('.gitignore', '.env\n*.log\n/build/\n!keep.log\ndoc/**/*.tmp\n[xy]?\n'); self.put('deep/.gitignore', '!z.log\n/er/only\n'); self.put('in/.gitignore', '*\n')
+        for p in ('.env', 'deep/.env', 'a.log', 'keep.log', 'deep/z.log', 'deep/er/only', 'deep/er/er/only', 'build/a', 'deep/build/a', 'doc/a.tmp', 'doc/b/c/a.tmp', 'x1', 'x12', 'in/new'): self.put(p, p)
+        self.put('edit', 'other'); os.remove(self.f + '/gone'); os.rename(self.f + '/old/moved', self.f + '/deep/moved'); self.put('a.txt', 'one\r\n2\r\n'); self.put('in/kept.log', 'more')
+        for how in ((), ('gc', '-q'), ('update-index', '--index-version', '4'), ('pack-refs', '--all'), ('checkout', '-q', '--detach')):
+            with self.subTest(how):
+                if how: self.git(*how)
+                now = self.same()['now']; self.assertIn('keep.log', now); self.assertIn('deep/er/er/only', now); self.assertFalse({'.env', 'deep/.env', 'a.log', 'build/a', 'in/new', 'deep/er/only'} & set(now))
+
+
 @unittest.skipUnless(GIT and os.name != 'nt', 'no git here')
 class Program(Repo):
     def test_a_repository_on_github_and_nothing_stays_behind(self):
