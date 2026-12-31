@@ -72,7 +72,7 @@ class World:
         own = set()
         for f in names:
             q, r = os.path.join(p, f), (rel + '/' if rel else '') + f
-            if os.path.isdir(q) and os.path.isfile(os.path.join(q, 'about.toml')): c.kids.append(self._read(q, r, c))
+            if os.path.isdir(q) and plain_file(os.path.join(q, 'about.toml')): c.kids.append(self._read(q, r, c))
             elif f.endswith('.toml') and f != 'about.toml':
                 k = toml(q, self.wrong)
                 if k and 'is' in k:
@@ -186,7 +186,13 @@ def words(p):
     with open(p, encoding='utf8') as f: return f.read()
 
 
+def plain_file(p):
+    """may this be opened? Not a link, which could lead anywhere, and not a pipe or device, which might never end"""
+    return os.path.isfile(p) and not os.path.islink(p)
+
+
 def toml(p, wrong):
+    if not plain_file(p): return None
     try:
         with open(p, 'rb') as f: return tomllib.load(f)
     except tomllib.TOMLDecodeError as e: wrong.append((p, f'cannot be read: {e}'))

@@ -38,4 +38,8 @@ builds = [
   {to = "discord/text-channel-and-direct-messages", says = "as a second kind of room"},
   {to = "discord/voice-channel", says = "as a second kind of room"},
   {to = "programs-beside-it", says = "phone, Meet guest"},
+  {to = "speech-to-text-products/zipformer", says = "proposed as the second: Hebrew, CC-BY-4.0, and it writes along, which Whisper can’t; its English is weak"},
+  {to = "text-to-speech-products/piper", says = "proposed as the second: Hebrew, but only once its licences are read; its Hebrew voice comes from recordings that aren’t for business. Otherwise ZONOS3-Mini: Hebrew by name, Apache-2.0"},
+  {to = "speech-detectors/euphon", says = "proposed as the second: measured in Hebrew, Apache-2.0; also says “finished”, “breaks in” and “mhm”"},
+  {to = "echo-removers/webrtc", says = "proposed as the second: can be told the delay while it runs; only once the licence of its Python package is read"},
 ]

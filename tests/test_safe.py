@@ -36,6 +36,18 @@ class Safe(unittest.TestCase):
         o = subprocess.run([sys.executable, '-B', '-m', 'kindfold', 'draw', self.f, self.t + '/out'], env={**os.environ, 'PYTHONPATH': HERE}, cwd=HERE, capture_output=True, text=True, timeout=10)
         self.assertEqual(o.returncode, 0); self.assertIn('note.md: is neither a file nor a folder', o.stderr)
 
+    def test_check_opens_no_pipe_and_no_link(self):
+        self.put('secret.toml', 'is = "thing"\n'); os.makedirs(self.f + '/sub'); os.makedirs(self.f + '/more')
+        os.mkfifo(self.f + '/pipe.toml'); os.symlink(self.t + '/secret.toml', self.f + '/link.toml'); os.mkfifo(self.f + '/sub/about.toml'); os.symlink(self.t + '/secret.toml', self.f + '/more/x.toml')
+        o = subprocess.run([sys.executable, '-B', '-m', 'kindfold', 'check', self.f], cwd=HERE, capture_output=True, text=True, timeout=10)
+        self.assertEqual(o.returncode, 1)
+        for f in ('pipe.toml', 'link.toml', 'sub/about.toml', 'more/x.toml'): self.assertEqual(o.stdout.count(f + ': '), 1, f)
+
+    def test_nothing_is_written_through_a_link(self):
+        self.put('mine.txt', 'MINE'); os.makedirs(self.f + '/out'); os.symlink(self.t + '/mine.txt', self.f + '/out/index.html')
+        with self.assertRaises(SystemExit): draw(self.f, self.f + '/out')
+        self.assertEqual(words(self.t + '/mine.txt'), 'MINE')
+
     def test_python_m_inside_the_folder_runs_nothing_of_it(self):
         self.put('folder/json.py', 'print("IT RAN")'); self.put('folder/tomllib.py', 'print("IT RAN")')
         o = subprocess.run([sys.executable, '-B', '-m', 'kindfold', 'check', '.'], cwd=self.f, env={**os.environ, 'PYTHONPATH': HERE}, capture_output=True, text=True)

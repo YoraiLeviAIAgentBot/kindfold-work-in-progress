@@ -151,9 +151,15 @@ def short(v, n=140):
     return s if len(s) <= n else s[:n].rsplit(' ', 1)[0] + ' …'
 
 
+def put(p, s):
+    """writes a page; never through a symbolic link, which could lie there to have another file overwritten"""
+    if os.path.islink(p): raise SystemExit(f'{p} is a symbolic link; nothing was written')
+    with open(p, 'w', encoding='utf8') as f: f.write(s)
+
+
 def draw(folder, out, at=None, run=False):
     """run = True runs the programs that lie in folder, and shows what came out"""
     from .read import load
     w = load(folder); os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, 'index.html'), 'w', encoding='utf8') as f: f.write(page(w, os.environ.get('FOLDERS_AT', '').rstrip('/') if at is None else at, list(tries(w)) if run else ()))
+    put(os.path.join(out, 'index.html'), page(w, os.environ.get('FOLDERS_AT', '').rstrip('/') if at is None else at, list(tries(w)) if run else ()))
     return w

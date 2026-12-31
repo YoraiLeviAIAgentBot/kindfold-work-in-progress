@@ -15,6 +15,7 @@ builds = [
   {to = "connect-to-chats-and-calls", says = "Telegram chat: first against its fake, then the real one"},
   {to = "adapter-between-agent-and-room", says = "its step 6: settings, log, “show what the agent is doing”"},
   {to = "packages", says = "the first package somebody can use; the way back for Starter; a trial agent; what became of a single line, “status ada 43”"},
+  {to = "packages/release", says = "how a version comes out: the trial agent, and the way back for Starter. The way back for harness and adapter comes in the second stage"},
   {to = "settings-the-agent-can-change", says = "step 6 of the adapter: now the whole part"},
   {to = "log-without-anyones-words", says = "step 6 of the adapter"},
   {to = "show-what-the-agent-is-doing", says = "step 6 of the adapter"},

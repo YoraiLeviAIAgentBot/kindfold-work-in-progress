@@ -1,6 +1,6 @@
 """Says every broken promise: what a form asks for and a concept does not keep, with the file and the field."""
 import difflib, os, re
-from .read import listed, toml
+from .read import listed, toml, plain_file
 
 SHOWS = ('text', 'list', 'count', 'pairs', 'files', 'table', 'bars', 'code', 'hidden')
 AS, LINES, KIDS, FACES = ('box', 'row', 'steps', 'chip', 'hidden'), ('arrow', 'line', 'dashed', 'way', 'none'), ('grid', 'flow', 'list'), ('idea', 'design', 'code')
@@ -132,6 +132,9 @@ def lost(w):
         for f in sorted(files):
             r = os.path.join(rel, f)
             if not f.endswith('.toml') or r in here or (f == 'about.toml' and rel in here): continue
+            if not plain_file(os.path.join(p, f)):
+                if rel not in here: yield r, '', 'is a symbolic link, a pipe or a device, and is never opened'      # in a drawn folder it is named already
+                continue
             d = toml(os.path.join(p, f), [])
             if d is None: continue                          # cannot be read: said already
             if 'is' not in d and 'promise' in d: yield r, 'is', 'has a promise but no kind, so it is not in the picture', REMARK

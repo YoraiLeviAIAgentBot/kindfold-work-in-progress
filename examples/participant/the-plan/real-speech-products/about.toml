@@ -20,4 +20,9 @@ builds = [
   {to = "connect-to-speech-products", says = "the first of each kind; our own check in Hebrew, English, and both"},
   {to = "adapter-between-agent-and-room", says = "its step 8, “remove the agents own echo”; each part killed once"},
   {to = "from-the-room-to-the-agent/remove-the-agents-own-echo", says = "step 8 of the adapter"},
+  {to = "speech-to-text-products/whisper", says = "proposed as the first: made for Hebrew, Apache-2.0. Experiment 18 tries KolStream before it, which has both languages in one model; if that holds, it takes this place"},
+  {to = "connect-to-speech-products/waiting-line-for-big-speech-models", says = "together with Whisper: the second step of “connect to speech products” is one speech-to-text product, with the gate. Should KolStream take Whisper’s place: whether it runs behind the gate, too, needs to be tested"},
+  {to = "text-to-speech-products/bluetts", says = "proposed as the first: Hebrew, English and both in one sentence, MIT"},
+  {to = "speech-detectors/silero", says = "proposed as the first: Hebrew, also by phone, MIT; asks only whether a voice speaks"},
+  {to = "echo-removers/localvqe", says = "proposed as the first: Apache-2.0, so nothing is left to read before it goes into a layer. Language plays no part here"},
 ]

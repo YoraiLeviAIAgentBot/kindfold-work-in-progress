@@ -57,7 +57,7 @@ then a second one of each: only that shows whether the contract is any good
     finder    Silero: collect 512 at 16,000; state kept for each voice (open, drop); reset when the voice jumps more than 1 s
     writer    whisper.cpp server, behind service.py. plug.py, WhisperWriter: hands on to GateClient; empty or only marks like [music] → empty: yes. behind_gate.py, WhisperBehindGate: collects the pieces of a line until over; POST /inference, wav, language, prompt = names and the last lines
               one at a time inside: a second line waits; longer than write.limit → "words missing", then late
-    voice     Piper + Phonikud: one model for each language, made stretch by stretch, joined in the order given; text → pieces of 20 ms at 48,000; no word times → "about word k": k = share of the letters
+    voice     BlueTTS: Hebrew, English and both in one sentence, foreign words marked; it wants its whole text at once, so made stretch by stretch, joined in the order given; text → pieces of 20 ms at 48,000; no word times → "about word k": k = share of the letters
     listener  none at the start is allowed: every sound that counts as a voice stops me; I hold for 0.7 s at most. First real one: chosen by the test "mhm or no, wait"
 ```
 

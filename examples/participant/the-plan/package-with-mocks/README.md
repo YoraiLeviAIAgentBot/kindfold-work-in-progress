@@ -54,9 +54,9 @@ A virtual machine with a fresh Debian 13, on our own computer. Why not the compu
 |---|---|
 | 3 real Claude Code | cost of the login · which names it needs, and whether its own sandbox starts inside ours · what its maker’s terms allow |
 | 4 real Telegram chat | the number for the account · who brings a version out · the address, as soon as a second computer or another person fetches it · how a foreign version is noticed · the way back for Starter |
-| 6 real speech products | memory and disk with voices · the licences of WebRTC’s echo remover and of Piper · do the products run on Python 3.13? |
+| 6 real speech products | memory and disk with voices · do the products run on Python 3.13? |
 | 7 real Telegram call | does the sound come from addresses nobody knows beforehand? |
-| 8 second of each kind | phone company and its cost · everything about Asterisk and Attendee |
+| 8 second of each kind | the licences of WebRTC’s echo remover and of Piper, if they come second, as proposed · phone company and its cost · everything about Asterisk and Attendee |
 
 ## what stays useful
 
