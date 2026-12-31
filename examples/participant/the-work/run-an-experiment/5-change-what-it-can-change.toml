@@ -1,0 +1,8 @@
+is = "step"
+name = "change what it can change"
+order = 5
+reads = [
+  {to = "telegram", says = "only about.toml"},
+]
+check = "yes: the card says so. No: what stands in “if not” is done"
+hands_on = "a card that is true"

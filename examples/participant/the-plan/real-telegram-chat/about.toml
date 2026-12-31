@@ -1,0 +1,24 @@
+is = "stage"
+name = "real Telegram chat"
+order = 4
+promise = "A real Telegram chat. The first version somebody can use."
+you_have = "an agent in a written chat that can be interrupted while it works"
+finished = "a day in a test group: nothing lost, nothing twice; the status page tells the truth"
+yes = "a test account and a test group of our own; nobody else is written to"
+not_in_it = "no sound"
+tries = [
+  "experiment-16",
+  "experiment-25",
+  "experiment-29",
+]
+builds = [
+  {to = "connect-to-chats-and-calls", says = "Telegram chat: first against its fake, then the real one"},
+  {to = "adapter-between-agent-and-room", says = "its step 6: settings, log, “show what the agent is doing”"},
+  {to = "packages", says = "the first package somebody can use; the way back for Starter; a trial agent; what became of a single line, “status ada 43”"},
+  {to = "settings-the-agent-can-change", says = "step 6 of the adapter: now the whole part"},
+  {to = "log-without-anyones-words", says = "step 6 of the adapter"},
+  {to = "show-what-the-agent-is-doing", says = "step 6 of the adapter"},
+  {to = "telegram/chat-between-two", says = "first against its fake, then the real one"},
+  {to = "telegram/group-chat", says = "first against its fake, then the real one"},
+  {to = "connect-to-chats-and-calls/telegram", says = "the written half"},
+]

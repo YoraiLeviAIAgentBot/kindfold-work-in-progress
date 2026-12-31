@@ -1,0 +1,9 @@
+is = "step"
+name = "write it down as a talk, with invented words: the log has none. A real product did it: first teach its mock to do the same, or the talk can never be red"
+order = 3
+reads = [
+  "test-connection-lost-for-12-seconds",
+  "test-conversations",
+]
+check = "the talk is red"
+hands_on = "a red talk"

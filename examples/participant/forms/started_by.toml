@@ -1,0 +1,7 @@
+is   = "link"
+says = "what starts it"
+back = "starts"
+
+[draw]
+line   = "dashed"
+colour = "#a21caf"

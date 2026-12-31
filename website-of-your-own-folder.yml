@@ -1,0 +1,38 @@
+# Copy this to .github/workflows/pages.yml in the repository that holds your folder.
+# Change the two names at the top. Then, on GitHub: Settings, Pages, Source: "GitHub Actions".
+name: draw my folder
+env:
+  FOLDER: my-folder                                              # the folder with your first about.toml
+  KINDFOLD: git+https://github.com/WHO-HAS-IT/kindfold           # where kindfold lies
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install "$KINDFOLD"
+      - run: kindfold check "$FOLDER"                            # a broken promise stops it here: the old page stays
+      - run: FOLDERS_AT="${{ github.server_url }}/${{ github.repository }}/tree/${{ github.sha }}/$FOLDER" kindfold draw "$FOLDER" _site
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,19 @@
+is = "contract"
+name = "orders to the voice"
+made_with = ["JSON Schema"]
+status = "planned"
+promise = "every start ends exactly once, with the last word"
+order = 4
+holds_for = [
+  "hold-the-answer-until-it-is-sent",
+  "speak-the-answer-aloud",
+]
+
+[files]
+"voice-orders.schema.json" = "every start ends exactly once, with the last word"
+
+[tests]
+integration = [
+  "voice_killed, odd_end: speak the answer aloud",
+  "voice_killed_before_ready: hold the answer until it is sent",
+]

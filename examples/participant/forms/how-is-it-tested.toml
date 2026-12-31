@@ -1,0 +1,7 @@
+is     = "view"
+order  = 15
+asks   = "How do we find out that it works?"
+of     = ["part", "project", "contract"]
+look   = ["tests"]
+above  = true
+silent = "no test yet"

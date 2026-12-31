@@ -1,0 +1,37 @@
+is     = "kind"
+like   = "thing"
+says   = "a form: one way in which two concepts hang together"
+face   = "idea"
+must   = ["says"]
+drop   = ["promise"]
+starts = '''
+back = ""                    # how the other end reads it: "is used by"
+# to = ["part"]              # which kinds may stand at the other end; left out: any
+
+[draw]
+line   = "arrow"             # arrow, line, dashed, way, none
+colour = "#16161a"
+'''
+
+[fields.says]
+says = "what it means that one points at the other"
+show = "text"
+label = ""
+
+[fields.back]
+says = "how the other end reads it"
+show = "text"
+label = "read from the other end"
+
+[fields.to]
+says = "which kinds may stand at the other end"
+show = "list"
+label = "may point at"
+
+[fields.tries]
+says = "the field at the other end whose examples have to come out of each program here"
+show = "code"
+label = "tried against"
+
+[draw]
+colour = "#c2410c"

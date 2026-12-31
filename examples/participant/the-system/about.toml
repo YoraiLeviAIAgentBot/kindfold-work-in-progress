@@ -1,0 +1,7 @@
+is = "system"
+name = "the system"
+promise = "What we build: everything inside this border is ours."
+order = 2
+
+[draw]
+wide = true

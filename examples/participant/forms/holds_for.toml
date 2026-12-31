@@ -1,0 +1,7 @@
+is   = "link"
+says = "for whom this contract holds"
+back = "has this contract"
+
+[draw]
+line   = "line"
+colour = "#8a5a10"

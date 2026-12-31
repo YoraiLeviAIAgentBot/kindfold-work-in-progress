@@ -1,0 +1,20 @@
+is = "contract"
+name = "what a part says it can do"
+makes_real = ["not-knowing-is-an-answer"]
+made_with = ["JSON Schema"]
+status = "planned"
+promise = "a part says what it needs, and whether sound leaves this computer"
+order = 7
+holds_for = [
+  "connect-to-agent-harnesses",
+  "connect-to-chats-and-calls",
+  "connect-to-speech-products",
+  "packages",
+]
+
+[files]
+"card.schema.json" = "a part says what it needs and whether sound leaves"
+
+[tests]
+contract = ["every check: a card may not say what the check disproves"]
+integration = ["must_have_missing, wrong_version: connect and swap parts"]

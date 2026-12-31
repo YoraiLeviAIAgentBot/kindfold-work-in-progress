@@ -1,0 +1,9 @@
+is = "experiment"
+name = "experiment 3"
+order = 800
+promise = "“Mhm”, or “no, wait”?"
+takes = "people"
+can_change = "contracts between the parts: between-adapter-and-speech-products/ echo, finder, writer, voice, listener, tests-of-the-contracts/scripts/mhm_or_wait.yaml · adapter between agent and room: hearing.py, little_listeners.py, ways/…, settings.default.toml · connect to speech products: interruption-detectors/ (empty at first)"
+how = "50 “mhm” and 50 “no, wait” in each group: Hebrew, English, made voices like other agents’; one voice and several on one mixed line; all once more through telephone sound. To compare: Euphon, Talkover, Pipecat’s, and turn-1-mini where each voice has its own line. A first look on our own computer: Hebrew out of CoSIH, English out of AMI, but only what the interruption detector did not learn from"
+good_enough = "at most 5 of 50 “no, wait” missed, in each group alone"
+if_not = "no interruption detector: every sound that counts as a voice stops me, after 0.7 s at most. I stop too often, but talk over nobody"

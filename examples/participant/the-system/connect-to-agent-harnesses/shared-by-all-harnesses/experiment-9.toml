@@ -1,0 +1,8 @@
+is = "experiment"
+name = "experiment 9"
+order = 804
+promise = "Is a “steered” word read before the next step? Codex, Grok, Antigravity, OpenCode. And Claude Code’s own inbox: its manual says “between tool calls”"
+takes = "login"
+can_change = "contracts between the parts: between-adapter-and-harness · adapter between agent and room: tapping_me.py · connect to agent harnesses: shared-by-all-harnesses/acp.ts, HARNESS/card.toml, claude-code/src/session.ts, codex/src/driver.ts, grok/src/driver.ts, antigravity/src/driver.ts, any-harness-that-speaks-acp/card.toml"
+good_enough = "20 of 20 each"
+if_not = "only the hook counts there"

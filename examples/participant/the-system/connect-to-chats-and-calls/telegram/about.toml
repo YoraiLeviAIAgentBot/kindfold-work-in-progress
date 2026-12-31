@@ -1,0 +1,43 @@
+is = "part"
+name = "Telegram"
+made_with = ["Python"]
+runs_in = ["room-program"]
+status = "planned"
+promise = "calls and chats with an ordinary account"
+order = 3
+tests = [
+  "post",
+  "changed",
+  "removed",
+  "hole",
+  "own_post_first",
+  "mark_after_mail",
+  "never_twice",
+  "must_wait",
+  "one_owner",
+  "signs_in_once",
+  "voice_gets_account",
+  "muted_is_alive",
+  "no_answer_is_gone",
+  "outage",
+  "unmuted",
+  "signed_out_no_retry",
+]
+
+[files]
+"telegram/account.py" = "Account: signs in once; one owner for each session"
+"telegram/chat.py" = "ChatRoom: changed posts are news; nothing written twice"
+"telegram/read_mark.py" = "ReadMark: marked as read only after “keep every message until read” has it"
+"telegram/call.py" = "CallRoom: goes in; never rings anybody again by itself"
+"telegram/voices.py" = "Voices: whose sound it is; an account, never a person"
+"telegram/sound_in.py" = "the first syllable and every piece arrive"
+"telegram/sound_out.py" = "silent soon after stop"
+"telegram/line_alive.py" = "LineAlive: a dead line is never told as quiet"
+"tests/unit/test_sound_in.py, test_sound_out.py" = "each of the two against pretended pieces"
+
+[if]
+"a post was skipped" = "it is fetched; both come once, in order"
+"Telegram says “wait 30 s”" = "the sentence comes back with the 30 s; nothing is sent before"
+"no answer after sending" = "the same number again: one post, never two"
+"killed before the read mark is written" = "the post comes twice and is kept once"
+"the account is signed out or blocked" = "all rooms of this account are over (“signed out”); no knocking again; the others go on"

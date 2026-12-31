@@ -1,0 +1,14 @@
+is = "part"
+name = "mock interruption detector"
+runs_in = ["programs/detect-an-interruption"]
+made_with = ["Python"]
+status = "planned"
+promise = "Gives the answer that stands in the script."
+order = 0
+
+[files]
+"plug.py" = "reads the name of a piece; nobody has to understand sound"
+"card.toml" = "the same form as a real one"
+
+[tests]
+contract = ["right_how_often", "unknown_language", "through_a_phone", "judge_in_time"]

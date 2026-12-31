@@ -1,0 +1,9 @@
+is = "test"
+name = "test mhm pauses and wait stops the voice"
+made_with = ["YAML"]
+status = "planned"
+promise = "“mhm” pauses my voice, “wait” stops it"
+order = 2
+
+[files]
+"scripts/mhm_or_wait.yaml" = "the script; each case is a test of its own"

@@ -1,0 +1,29 @@
+is     = "kind"
+like   = "thing"
+says   = "a language or technology a body can be written in, and how such a body is tried"
+face   = "code"
+must   = ["files", "run", "call"]
+drop   = ["promise"]
+
+[fields.says]
+says  = "what it is"
+show  = "text"
+label = ""
+
+[fields.files]
+says  = "the endings of its files"
+show  = "code"
+label = "files"
+
+[fields.run]
+says  = "the programs that can run it, the first one found is taken"
+show  = "table"
+label = "run by"
+
+[fields.call]
+says  = "a few lines in this very language: load the file, call the function once for each list on the input, print all answers as one JSON list"
+show  = "code"
+label = "how it is called"
+
+[draw]
+colour = "#0b6b3a"

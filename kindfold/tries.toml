@@ -1,0 +1,8 @@
+is = "part"
+name = "Try"
+promise = "runs every body against the examples of its idea, and says right, wrong or not tried"
+takes = "takes: str"
+calls = "names"
+makes_real = ["one-idea-many-bodies", "a-body-names-what-goes-in"]
+talks_to = [{ to = "read", says = "one world" }]
+order = 17

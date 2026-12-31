@@ -1,0 +1,8 @@
+is = "step"
+name = "ask the product itself"
+order = 3
+reads = [
+  {to = "run-an-experiment", says = "only about.toml"},
+]
+check = "no “not known” is left that the card needs"
+hands_on = "the answers, in the product’s folder"

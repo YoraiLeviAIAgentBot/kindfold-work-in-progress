@@ -1,0 +1,8 @@
+is = "experiment"
+name = "experiment 25"
+order = 804
+promise = "Is the same post refused twice after 1 s, 1 min, 10 min? Two posts in one second?"
+takes = "line"
+can_change = "contracts: contracts-between-the-parts/between-adapter-and-room, checks/unfriendly.py · the adapter: my_sentence.py · connect to chats and calls: telegram/chat.py, node/discord/src/text_room.ts, python/room_adapters/mock/plug.py"
+good_enough = "yes"
+if_not = "we look first, then post"

@@ -1,0 +1,49 @@
+is = "part"
+name = "commands a person types"
+runs_in = [
+  "participant-command",
+  "programs/start-stop-and-update",
+]
+made_with = ["Python"]
+status = "planned"
+promise = "Every word of “participant” stands in one table, and each one says whether it was done."
+order = 0.5
+open = [
+  "proposed: the socket a word reaches Starter through",
+  "proposed: one number for everything that comes out together",
+  "proposed: “check ada”, “new”, “switch”, “save”, “put-back”, “remove”, and what “service” can do beside start",
+]
+stored = [
+  {what = "nothing: what a word orders is written down by the part that does it", where = "-", how_long = "-", peoples_words = false, in_the_copy = "no"},
+]
+
+[why]
+"the Starter carries it out, not the window" = "A window that is closed must not leave an agent half stopped."
+"three answers, not two" = "“Can’t tell” is not “failed”: whoever types it again could do it twice."
+"every word works while the agent is off, if it can" = "Else somebody would have to start an agent in order to remove it."
+
+[if]
+"the agent runs, and an account of its rooms is to be signed in anew" = "refused: stop it first. Two programs never hold one session"
+"Starter isn’t running" = "the word takes the lock and does it itself, or says “start first”; it never starts the agent on the side"
+"Starter is older than the word" = "refused, and it says what to type first"
+"the connection breaks in the middle" = "“can’t tell”; status says how it stands"
+
+[files]
+participant = "reads the word, calls the file it belongs to, ends with 0, 1 or 2"
+"order_socket.py" = "proposed: both ends of the socket between the word and Starter"
+
+[tests]
+unit = ["every_word_is_here", "older_starter"]
+integration = [
+  "new_in_empty_folder",
+  "every_word_while_off",
+  "start_in_between",
+  "login_wakes",
+  "login_room_runs",
+  "no_keyboard",
+  "window_closed",
+  "second_order",
+  "connection_breaks",
+  "other_user",
+  "members_not_logged",
+]

@@ -1,0 +1,8 @@
+is = "experiment"
+name = "experiment 31"
+order = 800
+promise = "Antigravity: does it take our answers word for word? May its hook file belong to root?"
+takes = "login"
+can_change = "connect to agent harnesses: shared-by-all-harnesses/asked-before-each-step/as_antigravity.go, antigravity/hooks.json"
+good_enough = "10 of 10; yes"
+if_not = "one file changes; whoever runs it is told"

@@ -1,0 +1,5 @@
+is = "job"
+name = "install and run it"
+promise = "It runs on an empty computer, and somebody can start, stop, update and go back."
+order = 6
+for_whom = "whoever runs it; they never build anything by hand"

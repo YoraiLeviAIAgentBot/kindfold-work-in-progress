@@ -1,0 +1,6 @@
+is = "outside"
+name = "speech models from others"
+promise = "Big ones run beside us and serve several agents; paid ones only if sound may leave."
+order = 3
+passes = "clean sound, words, my voice"
+talks_to = ["connect-to-speech-products"]

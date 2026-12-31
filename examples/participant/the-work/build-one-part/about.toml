@@ -1,0 +1,6 @@
+is = "job"
+name = "build one part"
+promise = "One part gets its code, and keeps its promise."
+order = 1
+for_whom = "a builder"
+example_of = "any part of the adapter; shown with the biggest one, “deliver words to the agent”: what fits there fits everywhere"

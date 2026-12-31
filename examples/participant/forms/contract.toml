@@ -1,0 +1,17 @@
+is   = "kind"
+like = "thing"
+says = "the words over one border; whoever builds one side needs only this"
+face = "design"
+
+[fields.who_asks]
+says  = "which side asks, and which answers"
+show  = "text"
+label = "who asks"
+
+[fields.never_crosses]
+says  = "what must stay on its own side"
+show  = "text"
+label = "never goes over it"
+
+[draw]
+colour = "#8a5a10"

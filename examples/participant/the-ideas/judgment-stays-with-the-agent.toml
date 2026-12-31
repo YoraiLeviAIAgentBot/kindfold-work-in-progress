@@ -1,0 +1,9 @@
+is = "idea"
+name = "Judgment stays with the agent"
+promise = "The adapter makes up only for what the agent can’t do at that moment: hear, notice, be reached. What it means, and what to do, the agent decides."
+order = 3
+examples = [
+  {given = "a question for everybody, and nobody answers", get = "the agent is told that it is quiet; whether it answers is its own choice"},
+  {given = "somebody says “stop” while the agent works", get = "its voice is quiet and it gets the word; whether the work ends, it decides"},
+  {given = "its sentence waits, and something new is said", get = "the sentence comes back once; the agent drops it, changes it, or says it"},
+]

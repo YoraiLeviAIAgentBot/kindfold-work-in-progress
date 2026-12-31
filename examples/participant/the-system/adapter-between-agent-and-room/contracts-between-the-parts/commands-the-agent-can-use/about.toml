@@ -1,0 +1,14 @@
+is = "contract"
+name = "commands the agent can use"
+made_with = ["JSON Schema"]
+status = "planned"
+promise = "say, listen, join: what the agent itself can do"
+order = 3
+holds_for = ["connect-to-agent-harnesses"]
+
+[files]
+"my-commands.schema.json" = "I speak, listen, leave by my own act"
+
+[tests]
+contract = ["own_command, in check_harness_plug.py: each command once"]
+integration = ["own_say_passes: deliver words to the agent"]

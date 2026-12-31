@@ -1,0 +1,4 @@
+is = "task"
+name = "Change a folder by touching the picture"
+promise = "move a box, and the folder moves"
+who = "nobody yet"

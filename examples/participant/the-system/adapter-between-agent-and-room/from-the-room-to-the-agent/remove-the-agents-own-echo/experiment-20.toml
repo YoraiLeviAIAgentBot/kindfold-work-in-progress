@@ -1,0 +1,9 @@
+is = "experiment"
+name = "experiment 20"
+order = 800
+promise = "Is Dana’s “yes” out of your loudspeaker recognised by its sound?"
+takes = "people"
+can_change = "contracts: contracts-between-the-parts/between-adapter-and-speech-products/ echo, finder, writer, voice, listener · the adapter: echo_remover.py"
+how = "50 echoes, 50 real ones"
+good_enough = "45 of 50 marked; 1 of 50 real ones marked wrongly"
+if_not = "only by the words, from four words on"

@@ -1,0 +1,32 @@
+is = "stage"
+name = "package with mocks"
+order = 2
+promise = "The same talk, but installed: on an empty computer, behind the walls, started and stopped with the real commands."
+you_have = "a package somebody can install, start, update and take back, though only pretended people talk in it"
+finished = "“install and run it” is done on an empty computer, every step of it; the accounts are pretended, and beside it run only the page and the mock room; the talk plays in real time; the way back works; nobody gets out of a container"
+yes = "a virtual machine with a fresh Debian 13 on our own computer, administrator in there only; to load Linux and Python images into it; no login, no money"
+not_in_it = "nothing real at either end: so no maker’s harness is fetched, nobody signs in, and our hook isn’t asked yet"
+tries = [
+  "experiment-28",
+  "experiment-34",
+]
+open = [
+  "to close before it: two installed agents need one pretended room between them",
+  "to close before it: how the judge learns what happened inside the containers",
+  "to close before it: “get” from a folder, not only from an address",
+  "to close before it: which password store on a computer without a desktop",
+  "answered by it: can the wall by address be put up without root?",
+]
+builds = [
+  {to = "sandboxes", says = "the walls, first with an empty Linux"},
+  {to = "packages", says = "before the first start; the commands; start, stop, exchange and the way back; saving and putting back; the status page"},
+  {to = "connect-to-chats-and-calls", says = "the mock chat, also as a room of its own that several agents join"},
+  {to = "connect-to-agent-harnesses", says = "the mock agent as a package, in two versions"},
+  {to = "adapter-between-agent-and-room", says = "its step 5, “restart parts that died”"},
+  {to = "needed-in-both-directions/restart-parts-that-died", says = "step 5 of the adapter"},
+  {to = "packages/before-the-first-start", says = "whole"},
+  {to = "packages/commands-a-person-types", says = "whole"},
+  {to = "packages/start-stop-and-update", says = "start, stop, exchange and the way back"},
+  {to = "packages/upkeep", says = "saving and putting back"},
+  {to = "packages/status-page", says = "whole"},
+]

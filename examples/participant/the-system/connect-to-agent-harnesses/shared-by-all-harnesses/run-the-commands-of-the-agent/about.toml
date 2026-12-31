@@ -1,0 +1,19 @@
+is = "part"
+name = "run the commands of the agent"
+runs_in = ["run-the-commands-of-the-agent"]
+made_with = ["TypeScript"]
+status = "planned"
+promise = "Say, listen, lines, take back, choose, join, leave and the others: without them I’m awake and mute."
+order = 2
+stored = [
+  {what = "nothing: each command is passed on at once; what is said is kept by the adapter", where = "-", how_long = "-", peoples_words = false, in_the_copy = "no"},
+]
+
+[if]
+"I write something without say()" = "it reaches no room; there is only a mark in the log"
+
+[files]
+"server.ts" = "makes the commands known to the harness and passes each call on; tells “got” once it has written an answer with lines in it"
+
+[tests]
+contract = ["own_command", "got_told_once"]

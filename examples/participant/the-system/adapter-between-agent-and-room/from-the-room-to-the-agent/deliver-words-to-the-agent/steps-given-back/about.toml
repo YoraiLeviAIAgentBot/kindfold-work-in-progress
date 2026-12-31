@@ -1,0 +1,27 @@
+is = "class"
+name = "steps given back"
+order = 2
+promise = "a step that was given back and done all the same is told to me as a fact, once"
+code = "steps_given_back.py"
+class = "StepsGivenBack"
+remembers = [
+  "which steps were given back, the last 100",
+  "whose end was told before we knew that they were given back",
+  "whether giving back really holds a step in this harness",
+]
+tests = [
+  "refused_but_done",
+  "failed_after_back",
+  "refused_and_quiet",
+  "refused_done_late",
+  "one_of_two_done",
+  "ordered_again_runs",
+  "done_before_got",
+]
+stored = [
+  {what = "which steps were given back, the last 100", where = "only in memory", how_long = "until the agent’s program ends", peoples_words = false, in_the_copy = "no"},
+]
+
+[files]
+"steps_given_back.py" = "StepsGivenBack: compares what was given back with what was done"
+"tests/unit/test_steps_given_back.py" = "this class alone"

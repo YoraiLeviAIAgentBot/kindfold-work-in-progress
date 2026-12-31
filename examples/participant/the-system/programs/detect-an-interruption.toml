@@ -1,0 +1,20 @@
+is = "program"
+name = "detect an interruption"
+order = 16
+promise = "Judges whether somebody who speaks into the agent’s sentence wants something, or only says “mhm”."
+started_by = ["restart-parts-that-died"]
+how_many = "one for each interruption detector in each room with sound; may be none"
+runs_where = "container ada-adapter"
+talks_to = [
+  {to = "remove-the-agents-own-echo", says = "clean sound", over = "unix socket echo-R.sock", keeps = ["sound-from-part-to-part", "piece-of-sound"]},
+  {to = "notice-who-is-speaking", says = "a line began or ended", over = "unix socket hearing-R.sock", keeps = "who-is-speaking-now"},
+  {to = "adapter", says = "a mark on the line: hesitant, louder than usual; back: settings", over = "unix socket control.sock", keeps = ["between-adapter-and-speech-products", "between-adapter-and-its-sound-parts"]},
+  {to = "restart-parts-that-died", says = "I’m alive", over = "unix socket watch.sock", keeps = "between-adapter-and-its-sound-parts"},
+]
+
+[if_it_dies]
+noticed_by = "notice-who-is-speaking; restart-parts-that-died"
+after = "0.6 seconds without an answer; 3 seconds without a sign of life"
+started_again_by = "restart-parts-that-died, on the adapter’s word; given up after 3 times in 10 minutes"
+lost = "only the judgment: it counts as “can’t tell”"
+agent_is_told = "only when it is given up, once: your voice stops at every “mhm” now (proposed)"

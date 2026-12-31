@@ -1,0 +1,18 @@
+is     = "kind"
+like   = "thing"
+says   = "something weighed: what was chosen, why, and what was turned down"
+face   = "idea"
+
+[fields.because]
+says = "the reason"
+show = "text"
+label = "because"
+
+[fields.turned_down]
+says = "the other ways, each with why not"
+show = "pairs"
+label = "turned down"
+
+[draw]
+as     = "row"
+colour = "#8a5a10"

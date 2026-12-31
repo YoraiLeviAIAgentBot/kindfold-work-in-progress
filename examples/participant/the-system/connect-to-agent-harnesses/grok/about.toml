@@ -1,0 +1,43 @@
+is = "part"
+name = "Grok Build"
+runs_in = ["driver-of-the-harness"]
+made_with = ["TypeScript"]
+status = "planned"
+promise = "A refused step comes back with your words."
+order = 5
+cant = "nothing tells when all steps of one go are over"
+open = [
+  "Do hooks run when it is driven by messages?",
+  "What does “cancel” do to the running step?",
+  "Its interject: which fields, and when is it read?",
+]
+started = "grok agent stdio, with the shared acp.ts"
+stored = [
+  {what = "my conversation, my login, my notes", where = "home/", how_long = "every conversation; its page names no time after which it deletes one (read 31 December 2026)", peoples_words = true, in_the_copy = "yes, and the copy is as good as a key"},
+]
+
+[if]
+"nothing tells that all steps of a go are over" = "over when no step runs and one second has passed (a guess); a sentence may come back once too often, never go out blind"
+"a finished background step wakes it by itself" = "that counts as a thought nobody woke; no words are lost"
+"our hook crashes" = "the step runs"
+
+[files]
+"src/driver.ts" = "as Claude Code; “began” also when nobody woke me"
+"requirements.toml" = "only our hooks, at every step"
+Containerfile = "the recipe for the image: our base, this harness from its maker, our plug on top; carried out where it runs; never a login in it"
+"version.lock" = "the one version that is installed and was checked"
+"names.toml" = "which addresses its model and its login need: a request; the wall decides"
+"card.toml" = "what it can at each of the five moments; only what a check has seen"
+
+[tests]
+unit = []
+contract = [
+  "own_command",
+  "got_told_once",
+  "too_late_not_lost",
+  "read_when_card_says",
+  "back_not_done",
+  "end_leaves_step",
+  "listen_stays",
+]
+integration = ["version_check", "hook_heard", "no_updates"]

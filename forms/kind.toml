@@ -1,0 +1,63 @@
+is     = "kind"
+like   = "thing"
+says   = "a form: what one kind of concept is, what it must say, how it is drawn"
+face   = "idea"
+must   = ["says"]
+drop   = ["promise"]
+starts = '''
+like = "thing"               # takes over everything of that form
+must = []                    # fields without which it isn't one
+
+# [fields.state]             # a field that this kind knows
+# says   = "how far it is"
+# show   = "text"            # text, list, count, pairs, files, table, bars, code, hidden
+# label  = "state"
+# one_of = ["open", "done"]  # left out: anything
+
+[draw]
+as     = "box"               # box, row, steps, chip, hidden
+colour = "#1f5fbf"
+'''
+
+[fields.says]
+says = "what this kind is, in one sentence"
+show = "text"
+label = ""
+
+[fields.face]
+says = "how close to a machine it is"
+show = "text"
+label = "depth"
+one_of = ["idea", "design", "code"]
+
+[fields.must]
+says = "fields without which it isn't one"
+show = "list"
+label = "must say"
+
+[fields.drop]
+says = "what it needn't say, though the form it is like must"
+show = "list"
+label = "needn't say"
+
+[fields.holds]
+says = "which kinds may lie inside"
+show = "list"
+label = "holds only"
+
+[fields.fields]
+says = "the fields this kind knows, and how each is shown"
+show = "pairs"
+label = "knows"
+
+[fields.found]
+says = "how to find it in a text"
+show = "pairs"
+label = "found"
+
+[fields.starts]
+says = "what new writes into an empty one, below what it must say"
+show = "hidden"
+
+[draw]
+colour = "#8a5a10"

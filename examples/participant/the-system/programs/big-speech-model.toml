@@ -1,0 +1,15 @@
+is = "program"
+name = "big speech model"
+order = 5
+promise = "The maker’s own program: turns speech into text, or text into speech."
+started_by = ["the-person-who-installs-it"]
+how_many = "one for each big model; none if no big model is used"
+runs_where = "beside the containers, in an image of its own"
+made_by_others = true
+
+[if_it_dies]
+noticed_by = "waiting-line-for-big-speech-models"
+after = "the connection closes; or a line takes 15 seconds, a stretch of voice 3 (a guess)"
+started_again_by = "whoever runs it, or the computer"
+lost = "the call that was running is given once more; if that fails too, its words are missing"
+agent_is_told = "once: this way doesn’t work"

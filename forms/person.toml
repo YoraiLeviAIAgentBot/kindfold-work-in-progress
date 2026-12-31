@@ -1,0 +1,7 @@
+is     = "kind"
+like   = "thing"
+says   = "somebody or something outside that we don't build"
+face   = "idea"
+
+[draw]
+colour = "#55555f"

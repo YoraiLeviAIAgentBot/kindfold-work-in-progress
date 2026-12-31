@@ -1,0 +1,23 @@
+is = "stage"
+name = "real speech products"
+order = 6
+promise = "Real ears and a real voice, one kind after the other; an interruption detector last."
+you_have = "measured numbers for hearing and speaking, in Hebrew and English, in the place of our guesses"
+finished = "the same talk with real sound products: how many words arrive, and after how many seconds"
+yes = "to load speech models; paid ones only with a yes of their own"
+not_in_it = "no real call"
+tries = [
+  "experiment-3",
+  "experiment-7",
+  "experiment-17",
+  "experiment-18",
+  "experiment-19",
+  "experiment-20",
+  "experiment-35",
+  "experiment-36",
+]
+builds = [
+  {to = "connect-to-speech-products", says = "the first of each kind; our own check in Hebrew, English, and both"},
+  {to = "adapter-between-agent-and-room", says = "its step 8, “remove the agents own echo”; each part killed once"},
+  {to = "from-the-room-to-the-agent/remove-the-agents-own-echo", says = "step 8 of the adapter"},
+]

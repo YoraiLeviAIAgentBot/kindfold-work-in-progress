@@ -1,0 +1,35 @@
+is = "part"
+name = "status page"
+runs_in = ["status-page", "participant-command"]
+made_with = ["Python"]
+status = "planned"
+promise = "Whoever runs it sees within seconds what doesn’t work, and never what was said."
+order = 2
+open = [
+  "proposed: every sentence on the page",
+  "proposed: it asks Starter, too, not only the inside",
+  "proposed: a secret in its address; other users of the computer see nothing",
+]
+stored = [
+  {what = "nothing on the disk: the last rows, and the secret of its address", where = "memory; a small file with the secret in /run/user, only for this user", how_long = "the rows one second; the secret until it was used, or 5 minutes", peoples_words = false, in_the_copy = "no"},
+]
+
+[if]
+"an agent doesn’t answer within 1 second" = "“can’t be asked”, never the old row as if it were new"
+"nobody answers for an agent" = "the page asks the computer whether it should run; stopped by a person is not a fault"
+
+[files]
+"status_page.py" = "asks each agent once a second; shows it only on this computer"
+
+[tests]
+integration = [
+  "page_names_what_is_gone",
+  "page_never_stale",
+  "page_says_why_off",
+  "page_off_says_why",
+  "secret_only_once",
+  "secret_not_in_list",
+  "page_without_secret",
+  "page_swap_from_outside",
+  "page_no_words",
+]

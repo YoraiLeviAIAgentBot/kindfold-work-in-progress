@@ -1,0 +1,12 @@
+is = "part"
+name = "group chat"
+made_with = ["Python"]
+runs_in = ["room-program"]
+status = "planned"
+promise = "a post can answer another one, so nobody has to guess whom it is for"
+order = 2
+
+[if]
+"it posts too often" = "the sentence comes back with the time to wait; nothing goes out twice"
+"it was offline" = "it fetches what it missed"
+"it is put out of the group" = "it stays out"

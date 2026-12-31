@@ -1,0 +1,8 @@
+is = "experiment"
+name = "experiment 13"
+order = 808
+promise = "Does the hook see that a helper asks?"
+takes = "login"
+can_change = "contracts between the parts: between-adapter-and-harness · connect to agent harnesses: shared-by-all-harnesses/asked-before-each-step/fields_in.go, HARNESS/card.toml"
+good_enough = "10 of 10, my own steps never taken for a helper’s"
+if_not = "the card says so; I’m told that words may land with a helper"

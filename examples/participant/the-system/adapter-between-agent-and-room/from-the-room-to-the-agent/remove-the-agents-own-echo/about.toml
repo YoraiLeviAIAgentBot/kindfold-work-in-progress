@@ -1,0 +1,49 @@
+is = "part"
+name = "remove the agent’s own echo"
+made_with = ["Python"]
+runs_in = ["remove-the-agents-own-echo"]
+status = "planned"
+promise = "gives on every piece of sound, and says what became of my voice in it: taken out, perhaps some left, not checked, none of mine"
+order = 1
+code = "echo_remover.py"
+talks_to = [
+  "connect-to-chats-and-calls",
+  "notice-who-is-speaking",
+  "speech-to-text",
+  "detect-an-interruption",
+  "wait-for-a-gap-to-speak",
+  "echo-removers",
+]
+keeps = [
+  "form-of-every-message",
+  "between-adapter-and-speech-products",
+  "between-adapter-and-its-sound-parts",
+  "between-adapter-and-room",
+  "what-was-said",
+  "who-is-speaking-now",
+  "sound-from-part-to-part",
+  "piece-of-sound",
+]
+tests = [
+  "three_voices",
+  "fetched_later",
+  "killed",
+  "one_phone_line",
+  "two_ways",
+  "headphones",
+  "speaker_on_later",
+  "other_room_held",
+  "other_room_other_numbers",
+  "yes_from_the_speaker",
+]
+closes = ["A1"]
+stored = [
+  {what = "how late my own voice comes back, for each voice", where = "only in memory", how_long = "until the voice has left", peoples_words = false, in_the_copy = "no"},
+]
+
+[files]
+"echo_remover.py" = "EchoRemover, Delay: my own voice never comes back to me as somebody’s words"
+"tests/unit/test_echo_remover.py" = "this part alone"
+
+[if]
+"it is dead" = "the raw sound goes on, marked “not checked”; lines during the agent’s own voice are marked “perhaps echo”"

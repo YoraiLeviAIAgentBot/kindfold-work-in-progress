@@ -1,0 +1,22 @@
+is     = "kind"
+like   = "thing"
+says   = "functions that share one memory"
+face   = "code"
+
+[fields.remembers]
+says = "what it holds between two calls"
+show = "list"
+label = "remembers"
+
+[fields.takes]
+says  = "for kindfold try: what goes into the program, by name"
+show  = "code"
+label = "takes"
+
+[fields.calls]
+says  = "for kindfold try: the function to call; left out, it has the name of its file"
+show  = "code"
+label = "called by"
+
+[draw]
+colour = "#0b6b3a"

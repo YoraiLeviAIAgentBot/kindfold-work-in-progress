@@ -1,0 +1,20 @@
+is = "contract"
+name = "who is speaking now"
+made_with = ["JSON Schema"]
+status = "planned"
+promise = "\"don't know\" is a word of its own, never \"quiet\""
+order = 3
+holds_for = [
+  "notice-who-is-speaking",
+  "speak-the-answer-aloud",
+  "wait-for-a-gap-to-speak",
+  "speech-to-text",
+  "remove-the-agents-own-echo",
+  "detect-an-interruption",
+]
+
+[files]
+"hearing.schema.json" = "\"don't know\" is a word of its own, never \"quiet\""
+
+[tests]
+integration = ["hearing_dies, hearing_hangs, hearing_returns: speak the answer aloud"]

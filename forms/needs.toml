@@ -1,0 +1,7 @@
+is   = "link"
+says = "can't begin before"
+back = "comes before"
+
+[draw]
+line   = "arrow"
+colour = "#c2410c"

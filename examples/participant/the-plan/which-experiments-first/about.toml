@@ -1,0 +1,37 @@
+is = "plan"
+name = "which experiments first"
+promise = "First the whole system, not its pieces; a small experiment only where the whole talk shows a gap."
+order = 10
+open = [
+  "One yes for experiments on our own computer: containers and downloads, no login, no money",
+  "A second yes for number 1 with the real Claude: it uses part of the subscription",
+]
+tries = [
+  "experiment-28",
+  "experiment-34",
+  "experiment-33",
+  "experiment-6",
+  "experiment-2",
+  "experiment-1",
+  "experiment-8",
+  "experiment-11",
+  "experiment-12",
+  "experiment-13",
+  "experiment-10",
+  "experiment-27",
+  "experiment-29",
+  "experiment-16",
+  "experiment-25",
+  "experiment-7",
+  "experiment-19",
+  "experiment-35",
+  "experiment-36",
+  "experiment-3",
+  "experiment-18",
+  "experiment-17",
+  "experiment-20",
+  "experiment-15",
+  "experiment-4",
+  "experiment-5",
+  "experiment-24",
+]

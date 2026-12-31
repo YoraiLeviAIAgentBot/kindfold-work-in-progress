@@ -1,0 +1,60 @@
+is = "project"
+name = "sandboxes"
+runs_in = [
+  "programs/start-stop-and-update",
+  "participant-command",
+  "go-between-to-the-net",
+]
+made_with = ["Python", "Linux containers"]
+status = "planned"
+promise = "What runs in there gets out only through the openings on its list. All closed at the start."
+order = 2
+repo = "participant-sandboxes"
+no_contract = "the adapter doesn’t know whether a wall is around it"
+build = [
+  "limits and start, with an empty Linux in place of a harness",
+  "the walls: files, addresses by name and by number",
+  "no wall, no start",
+  "the one opening to the adapter",
+  "the sign-in door (needs the login)",
+]
+finished = "All green in one go on a fresh computer, by the README alone, by somebody who didn’t build it."
+open = [
+  "Do addresses by number work without root on the computer?",
+  "Does the sound of a group call come from addresses nobody knows beforehand?",
+]
+
+closes = ["C1", "C3", "C10", "C14"]
+
+[values]
+memory = "4 GB (a guess)"
+processors = "2 (a guess)"
+"programs at once" = "512 (a guess)"
+"the sign-in door is open" = "10 minutes at most"
+
+[why]
+"no harness in here any more" = "Image, version and addresses of a harness lie in its own folder. Here stands only the wall, the same for all."
+"a harness’s list of addresses is a request" = "It is read outside, when the image is built. The container never gets the file, and a changed list needs a yes."
+"names, not addresses" = "A name changes its address, so “only its model” can’t be said in addresses alone."
+
+[if]
+"a wall can’t be put up" = "nothing starts, and it says which"
+"the go-between for names dies" = "the net is shut; it is started again"
+
+[files]
+"limits.toml" = "the upper limit for files, addresses, memory and rights; empty means nobody"
+"run.py" = "start, stop, state; no wall, no start, and it says which wall"
+"net_names.py" = "lets through only the names on the list and can’t read what goes through"
+"net_addresses.py" = "for rooms and sound: only the addresses on the room’s card"
+"open_once.py" = "the maker’s sign-in, once, by whoever runs it; then it is shut, also after a crash"
+
+[tests]
+unit = ["test_net_names", "test_net_addresses"]
+integration = [
+  "breakout",
+  "no_wall_no_start",
+  "login_door_killed",
+  "room_foreign_address",
+  "only_the_door",
+  "smoke: with an empty Linux in place of a harness",
+]

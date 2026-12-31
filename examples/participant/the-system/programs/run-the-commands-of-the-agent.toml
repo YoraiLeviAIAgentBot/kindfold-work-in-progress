@@ -1,0 +1,17 @@
+is = "program"
+name = "run the commands of the agent"
+order = 10
+promise = "Say, listen, join, leave and the others: without them the agent is awake and mute."
+started_by = ["agent-harness"]
+how_many = "one for each agent"
+runs_where = "container ada-harness"
+talks_to = [
+  {to = "adapter", says = "each command of the agent, and its answer", over = "unix socket door.sock", keeps = ["commands-the-agent-can-use", "between-adapter-and-harness"]},
+]
+
+[if_it_dies]
+noticed_by = "adapter, because the connection closes"
+after = "at once"
+started_again_by = "Claude Code: agent-harness itself, at the next command (its manual, read 31 December 2026, for a session driven by the SDK); the other five: hole"
+lost = "a waiting listen() ends; without it the agent is awake and mute"
+agent_is_told = "the running command comes back with an error (our conclusion); an agent that only waited in listen() is woken like any other"

@@ -1,0 +1,12 @@
+is     = "kind"
+like   = "thing"
+says   = "somebody does something, for a reason"
+face   = "idea"
+
+[fields.who]
+says = "who does it"
+show = "text"
+label = "who"
+
+[draw]
+colour = "#c2410c"

@@ -1,0 +1,7 @@
+is = "picture"
+name = "participant"
+promise = "An agent takes part in a room like everybody else: it hears while it works, speaks, interrupts and is interrupted."
+status = "a design on paper: nothing of it is built, nothing was run"
+
+[draw]
+columns = 2

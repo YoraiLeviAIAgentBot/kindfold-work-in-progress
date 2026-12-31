@@ -1,0 +1,9 @@
+is = "step"
+name = "read the border it has to keep"
+order = 1
+reads = [
+  "between-adapter-and-room",
+  "what-a-part-says-it-can-do",
+]
+check = "can say what the product must be able to do"
+hands_on = "a list of questions to the product"

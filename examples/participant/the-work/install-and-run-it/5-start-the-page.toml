@@ -1,0 +1,8 @@
+is = "step"
+name = "start the page; only if needed: big speech model, phone, Meet guest"
+order = 5
+reads = [
+  "programs-beside-it",
+]
+check = "“participant service start page” first; the page shows each one alive, before any agent starts"
+hands_on = "services several agents share"

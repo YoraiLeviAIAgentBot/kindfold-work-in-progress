@@ -1,0 +1,9 @@
+is    = "technology"
+says  = "Python"
+files = [".py"]
+run   = [["python3", "-B", "-c"], ["python", "-B", "-c"]]
+call  = '''
+import json, runpy, sys
+f = runpy.run_path(sys.argv[1])[sys.argv[2]]
+print(json.dumps([f(*x) for x in json.load(sys.stdin)]))
+'''

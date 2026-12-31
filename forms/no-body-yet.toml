@@ -1,0 +1,7 @@
+is      = "view"
+order   = 6
+asks    = "Which idea has no body yet?"
+of      = ["idea"]
+back    = "makes_real"
+missing = true
+silent  = "nothing makes it real yet"

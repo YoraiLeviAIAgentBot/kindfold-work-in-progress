@@ -1,0 +1,20 @@
+is = "contract"
+name = "contracts between the parts"
+status = "planned"
+promise = "The words over every border. Given out alone: whoever builds a room needs only this folder."
+order = 9
+finished = "Somebody builds a small plug from these files alone, has to ask nothing, and the check says green."
+
+closes = ["D1", "D4", "D8"]
+
+[tests]
+unit = ["test_message", "test_piece", "test_script", "test_expect"]
+contract = ["test_checks: every plug in plugs/wrong turns its own line red"]
+
+[files]
+"examples/" = "Python, Go, TypeScript read the same"
+"recorded/" = "an old talk stays readable"
+"VERSIONS.md" = "a list for people"
+
+[draw]
+wide = true

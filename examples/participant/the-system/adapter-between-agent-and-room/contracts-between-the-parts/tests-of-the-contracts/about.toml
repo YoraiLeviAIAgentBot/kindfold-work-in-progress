@@ -1,0 +1,26 @@
+is = "test"
+name = "tests of the contracts"
+made_with = ["Python", "JSON Schema"]
+status = "planned"
+promise = "the shared checks, the talks and the judge"
+order = 11
+
+[files]
+"contract_check.py" = "ContractCheck: one red line for one mistake, never two"
+"check_harness_plug.py, check_room_plug.py, check_echo …" = "ContractCheck: a card may not say what a check disproves"
+"plugs/right, wrong" = "the checks themselves are checked"
+"script.py" = "Script: a wrong word in a script is refused, never passed over"
+"expect.py" = "Expect: what never came is wrong, never \"not measured\""
+"door.py" = "MockAdapter: asks a plug what the real adapter would ask"
+"unfriendly.py" = "Unfriendly: answers late, twice, never, \"wait 30 s\""
+"clock.py" = "an hour passes in a second"
+"script.schema.json" = "an unknown word is refused, with its line"
+"scripts/cards/" = "the cards the scripts name"
+"scripts/keep_march.yaml" = "deaf from ordering a step to my next thought: words come before my next step"
+"scripts/mhm_or_wait.yaml" = "deaf while I speak: “mhm” pauses, “wait” stops"
+"scripts/written_talk.yaml" = "stage 1, in writing: every post reaches every agent, in time and once"
+"scripts/long_talk.yaml" = "three people, two agents: every word reaches every agent it was for, or the gap is told"
+"scripts/in_one_go.yaml" = "my sentence is older than the last words: it never goes out blind"
+"scripts/net_gone_12s.yaml" = "no feeling for silence and time: a dead line is never told as quiet"
+"scripts/two_begin.yaml" = "deaf while I speak: I begin and don't hear the other one"
+"scripts/crash_and_out.yaml" = "not there by myself, and I don’t notice I was gone: what I missed reaches me, also when the room is over"

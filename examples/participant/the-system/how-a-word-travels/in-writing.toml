@@ -1,0 +1,20 @@
+is = "path"
+name = "in writing: Telegram chat, group chat, Discord channel"
+order = 0
+promise = "connect to chats and calls → connect to the room → keep every message until read → deliver words to the agent → connect to agent harnesses → the agent itself → connect to agent harnesses → deliver words to the agent → hold the answer until it is sent → connect to the room → connect to chats and calls"
+stops = [
+  "connect-to-chats-and-calls",
+  "connect-to-the-room",
+  "keep-every-message-until-read",
+  "deliver-words-to-the-agent",
+  "connect-to-agent-harnesses",
+  "the-agent-itself",
+  "connect-to-agent-harnesses",
+  "deliver-words-to-the-agent",
+  "hold-the-answer-until-it-is-sent",
+  "connect-to-the-room",
+  "connect-to-chats-and-calls",
+]
+
+[draw]
+colour = "#a21caf"

@@ -1,0 +1,8 @@
+is = "idea"
+name = "The program knows no kind by name"
+promise = "a kind nobody thought of needs one new file, and no change in any program"
+order = 3
+examples = [
+  { given = "forms/recipe.toml is new", get = "recipes are checked and drawn" },
+  { given = "forms/python.toml is taken away", get = "programs in Python are shown, and no longer tried" },
+]

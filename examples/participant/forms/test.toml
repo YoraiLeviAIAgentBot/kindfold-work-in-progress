@@ -1,0 +1,7 @@
+is   = "kind"
+like = "thing"
+says = "something that finds out whether a promise is kept"
+face = "design"
+
+[draw]
+colour = "#0e7490"

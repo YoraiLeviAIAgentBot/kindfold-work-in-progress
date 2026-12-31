@@ -1,0 +1,15 @@
+is = "contract"
+name = "between adapter and speech products"
+made_with = ["Python"]
+status = "planned"
+promise = "echo, voice finder, writer, listener, voice"
+order = 5
+holds_for = ["connect-to-speech-products"]
+who_asks = "the adapter’s part asks its plug, as a Python class in the same program"
+never_crosses = "the product’s own format; a verdict on who should speak"
+
+[files]
+"echo, finder, writer, voice, listener" = "a product fills a small question, knows no people"
+
+[tests]
+contract = ["check_echo", "check_finder", "check_writer", "check_voice", "check_listener"]

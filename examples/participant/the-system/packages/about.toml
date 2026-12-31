@@ -1,0 +1,63 @@
+is = "project"
+name = "packages"
+made_with = ["Python"]
+status = "planned"
+promise = "From an empty computer to the first talk; and only parts that fit go out together."
+order = 9
+repo = "participant-packages"
+keeps = [
+  "between-adapter-and-whoever-starts-it",
+]
+needs = [
+  "adapter-between-agent-and-room",
+  "connect-to-agent-harnesses",
+  "connect-to-chats-and-calls",
+  "connect-to-speech-products",
+  "sandboxes",
+]
+build = [
+  "build.py with mock layers",
+  "the start list",
+  "starting two containers full of mocks",
+  "users and rights",
+  "“test correction arrives before the next step” from end to end, all parts mocks",
+  "one mock out, the real one in: adapter, then a written room",
+  "the real harness with its plug (needs the login)",
+  "the page",
+  "sound products and a room with sound",
+  "exchange of a version (needs the login)",
+]
+finished = "Somebody who didn’t build it gets from an empty computer to the first talk by the README alone."
+
+[why]
+"seven folders" = "Each changes for its own reason: what the computer needs, which words a person can type, how an agent is started and exchanged, what the page shows, what runs beside it, how it is kept alive for years, how a version comes out."
+"no folder for each harness" = "What belongs to one harness lies in its own folder. Which versions were checked together is written by build.py, not by hand."
+"from the first day with mocks" = "The thinnest path from end to end stands first; then one mock after another is replaced."
+
+[if]
+"a part doesn’t fit the others" = "no version comes out; what runs goes on"
+"the internet is gone" = "agents that run go on, as far as their rooms and models can; nothing new can be fetched"
+"the computer goes off and on" = "every agent that wasn’t stopped comes back by itself; if the password store is locked, it waits and the page says so"
+"something in here dies" = "the talk goes on: Starter, page and commands carry no words"
+
+[files]
+"build.py" = "puts the finished layers together; reads all cards; one that doesn’t fit: no package"
+"Containerfile.package" = "the last layer, the same for every harness: adapter, rooms, small sound products"
+
+[tests]
+unit = ["contract_no_package", "other_base", "use_empty_no_package", "version_not_checked"]
+integration = [
+  "who_am_i",
+  "services_read_only",
+  "runner_only",
+  "other_rooms_key",
+  "other_rooms_sound",
+  "two_agents",
+  "two_agents_apart",
+]
+end_to_end = [
+  "ring_to_hang_up: from ringing to hanging up in all three rooms, nothing said twice, nothing lost",
+  "same_talks, all mocks in containers",
+  "same_talks with the real Claude Code, the room still a mock",
+  "same_talks with a real room, with a yes",
+]

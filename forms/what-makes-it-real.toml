@@ -1,0 +1,5 @@
+is    = "view"
+order = 5
+asks  = "What makes this idea real?"
+of    = ["idea"]
+back  = "makes_real"

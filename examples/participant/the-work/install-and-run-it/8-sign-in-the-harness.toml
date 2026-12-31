@@ -1,0 +1,9 @@
+is = "step"
+name = "sign in the harness, start the agent, and talk with it in each room"
+order = 8
+reads = [
+  {to = "packages/start-stop-and-update", says = "only README.md"},
+  "packages/status-page",
+]
+check = "each row of “It works” is seen by a person; a green page alone isn’t enough"
+hands_on = "a running agent"

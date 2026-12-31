@@ -1,0 +1,66 @@
+# Kindfold
+
+**Work in progress.** Everything here can still change.
+
+Kindfold turns a folder into a picture you can walk through. Each folder and each file stands for one concept: a big picture, an action, a thought, a task, a part of a program, a function. You write down what it is and what it hangs together with. The program draws it, and the picture can answer questions.
+
+## Two faces
+
+| The concept | Its body |
+|---|---|
+| "Split the bill evenly, and lose no cent" | `thoughts/split-evenly.toml` |
+| a kind of thing: a rule | `forms/rule.toml`: what a rule must say, and how it is drawn |
+| the same rule in Python, and in JavaScript | `shares.py`, `shares.js`, both saying `makes_real = "split-evenly"` |
+
+An idea stands once. It can have many bodies, in any language or technology, and each of them says which idea it serves. If the idea gives examples as values, `kindfold try` runs every body against them. A language is a form, too: `forms/python.toml` says how a program in Python is called.
+
+## The forms lie apart
+
+All kinds lie side by side in one flat folder, `forms/`. A form says what this kind of thing is, what it must say, and how it is drawn. **The program knows no kind by name.** Do you need a kind that nobody thought of? Add a file to `forms/`, and it is drawn. The forms are concepts, too, so the same program draws them.
+
+## Try it
+
+It needs Python 3.11 or newer, and nothing else.
+
+```
+git clone https://github.com/YoraiLeviAIAgentBot/kindfold-work-in-progress kindfold && cd kindfold
+python3 -m kindfold draw examples/share-the-bill out      # then open out/index.html
+python3 -m kindfold check examples/share-the-bill         # which promises are broken?
+python3 -m kindfold try examples/share-the-bill           # do the programs do what their idea says?
+python3 -m kindfold new                                    # which kinds, links and questions there are
+python3 -m kindfold new idea my-folder/my-first-thought   # an empty concept with all it must say
+```
+
+A folder of your own begins with one file:
+
+```
+my-folder/about.toml
+
+is      = "picture"
+name    = "our summer"
+promise = "everybody comes, and nobody plans alone"
+```
+
+To use it anywhere, not only inside this repository: `pip install .` here, and then `kindfold draw my-folder out`. Take this way for folders of other people, too: `python3 -m` looks for programs in the folder you stand in first, the installed command doesn't.
+
+**Your own folder as a website.** Copy [website-of-your-own-folder.yml](website-of-your-own-folder.yml) into your repository as `.github/workflows/pages.yml` and change the two names at its top. GitHub then checks and draws your folder at every push. We have tried its commands, but not yet on GitHub.
+
+The whole language is described in [LANGUAGE.md](LANGUAGE.md).
+
+## What is new, and what isn't
+
+Own kinds, links and questions exist elsewhere: LikeC4 has them for software diagrams, JetBrains MPS for whole languages. If boxes and arrows for software are all you need, take LikeC4. What we didn't find on the pages we read, and what this is about: the folder itself is the nesting; a kind says what must be said; and one idea, with its examples, stands above its bodies in several languages.
+
+## Three examples
+
+- [Share the bill](examples/share-the-bill): 24 concepts, from an evening among friends down to one function in two languages. Begin here.
+- [Kindfold itself](kindfold): its thoughts, tasks and programs, described beside its own code, so `read.toml` lies beside `read.py`. What is left to do stands there, too.
+- [Participant](examples/participant): the design of a program that lets an AI agent take part in a chat or a call like everybody else. It is a design only; nothing of it is built or tried. It shows how far a folder carries: ideas, evenings told as stories, parts, contracts, experiments, a plan.
+
+## What it can't do
+
+- It doesn't check whether a design is good. It only sees what is missing, misspelt, or points at nothing.
+- `try` calls one function with plain values: numbers, texts, lists. A program that waits, listens or talks to others needs tests of its own.
+- `try` runs the code that lies in the folder. Use it only on folders you trust. `check` and `draw` never run anything, unless you write `--try` behind `draw`: then the results stand in the picture. The page tells the browser to run only its own script, so a picture or template from the folder can't bring one along. Symbolic links aren't followed.
+- The picture is made from the files. You can't change the files by touching the picture.
+- A very big folder makes a very big picture. The largest we drew has about four hundred concepts.

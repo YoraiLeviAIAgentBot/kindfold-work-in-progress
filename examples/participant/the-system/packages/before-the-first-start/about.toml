@@ -1,0 +1,37 @@
+is = "part"
+name = "before the first start"
+runs_in = ["participant-command"]
+made_with = ["Python"]
+status = "planned"
+promise = "Says what the computer, the accounts and the keys must be, and one command says what is still missing."
+order = 0
+open = [
+  "hole: how much memory and disk an agent with voices needs",
+  "proposed: two kinds of password store; a server opens its own by itself",
+  "hole: the address participant is fetched from",
+  "proposed: the literal lines, never typed",
+  "hole: which phone company, and what it needs from outside",
+  "hole: what the logins and the numbers cost",
+  "proposed: 4 processors and 16 GB for one agent with voices",
+  "proposed: Podman 5.3 or newer",
+  "proposed: the command “participant check”",
+]
+stored = [
+  {what = "nothing: “participant check” only reads", where = "-", how_long = "-", peoples_words = false, in_the_copy = "no"},
+]
+
+[why]
+"one table for all keys" = "Whoever installs it sees at once what they must sign or pay for, before anything runs."
+"it changes nothing" = "What needs administrator rights is typed by a person."
+
+[if]
+"something is missing" = "it says which row, and nothing is started"
+"it can’t tell" = "it says so, and never “fits”"
+"the power went out" = "the agent waits until somebody signs in, and the page says so; a server may open its keys itself (proposed)"
+
+[files]
+"check.py" = "proposed: reads the computer, changes nothing, one line for each row; with the name of an agent it tries its walls"
+
+[tests]
+unit = ["check_changes_nothing", "one_missing_is_named", "cant_tell_is_said"]
+integration = ["order_without_circle", "other_checksum", "walls_are_tried", "after_power_cut"]

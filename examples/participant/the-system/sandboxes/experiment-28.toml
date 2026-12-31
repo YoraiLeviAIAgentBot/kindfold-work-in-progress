@@ -1,0 +1,8 @@
+is = "experiment"
+name = "experiment 28"
+order = 801
+promise = "Does the door’s socket work in a folder the harness only reads? Do the rights hold? The same user numbers and the same steady clock in three containers?"
+takes = "own computer"
+can_change = "contracts between the parts: between-adapter-and-its-sound-parts, sound-parts · sandboxes: common/run.py, common/test/breakout.sh · adapter between agent and room: clock.py · connect to agent harnesses: shared-by-all-harnesses/adapter_line.ts · connect to chats and calls: shared-by-all-chats-and-calls/room_program.py (and node) · packages: tests/end_to_end/run_real.py, HARNESS/Containerfile"
+good_enough = "works; the same; “become another user” refused"
+if_not = "the folder is writable, but the adapter’s; one container for each user"

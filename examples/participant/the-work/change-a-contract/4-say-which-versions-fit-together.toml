@@ -1,0 +1,8 @@
+is = "step"
+name = "say which versions fit together"
+order = 4
+reads = [
+  "packages",
+]
+check = "build.py makes a package; with a wrong version it refuses"
+hands_on = "one line in VERSIONS.md"

@@ -1,0 +1,8 @@
+is = "step"
+name = "check both sides"
+order = 3
+reads = [
+  "tests-of-the-contracts",
+]
+check = "the mock and every real one pass the same check"
+hands_on = "green checks from everybody on the list"

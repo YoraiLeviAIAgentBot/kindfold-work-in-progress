@@ -1,0 +1,8 @@
+is = "experiment"
+name = "experiment 21"
+order = 800
+promise = "My sound and each person’s at once? Does speaking undo the host’s mute?"
+takes = "line"
+can_change = "contracts: contracts-between-the-parts/between-adapter-and-room · connect to chats and calls: python/room_adapters/base/plug.py, ROOM/cards/, meet/sound.py, meet/news.py"
+good_enough = "both at once; the mute stays"
+if_not = "one mixed sound; nothing is sent after “muted”"

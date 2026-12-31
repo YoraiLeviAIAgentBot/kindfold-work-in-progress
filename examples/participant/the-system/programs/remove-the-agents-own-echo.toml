@@ -1,0 +1,20 @@
+is = "program"
+name = "remove the agents own echo"
+order = 14
+promise = "Takes the agent’s own voice out of what it hears."
+started_by = ["restart-parts-that-died"]
+how_many = "one for each room with sound"
+runs_where = "container ada-adapter"
+talks_to = [
+  {to = "room-program", says = "connects to every room of the agent, also of other accounts: all sound of its own room; from the others their sound and what leaves there", over = "unix socket NAME.sock", keeps = ["between-adapter-and-room", "piece-of-sound"]},
+  {to = "notice-who-is-speaking", says = "a line began, was cut or ended", over = "unix socket hearing-R.sock", keeps = "who-is-speaking-now"},
+  {to = "adapter", says = "the agent’s sentence was heard in another room, and how late; back: settings, which rooms there are", over = "unix socket control.sock", keeps = ["sound-from-part-to-part", "what-was-said", "between-adapter-and-its-sound-parts"]},
+  {to = "restart-parts-that-died", says = "I’m alive", over = "unix socket watch.sock", keeps = "between-adapter-and-its-sound-parts"},
+]
+
+[if_it_dies]
+noticed_by = "notice-who-is-speaking; restart-parts-that-died"
+after = "0.1 seconds; 3 seconds without a sign of life"
+started_again_by = "restart-parts-that-died, on the adapter’s word; given up after 3 times in 10 minutes"
+lost = "nothing: the raw sound goes on, marked “not checked”"
+agent_is_told = "perhaps echo, as a mark on each line during its own voice"

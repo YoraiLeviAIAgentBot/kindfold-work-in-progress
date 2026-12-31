@@ -1,0 +1,13 @@
+is     = "kind"
+like   = "thing"
+says   = "one step of a job, with a check at its end"
+face   = "design"
+must   = ["check"]
+
+[fields.check]
+says = "how one sees that it is done"
+show = "text"
+label = "done when"
+
+[draw]
+colour = "#7b2d8e"

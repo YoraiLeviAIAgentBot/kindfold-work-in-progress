@@ -1,0 +1,21 @@
+is = "contract"
+name = "piece of sound"
+status = "planned"
+promise = "each piece has a number; one that never came is called missing, never quiet"
+order = 4
+holds_for = [
+  "connect-to-chats-and-calls",
+  "connect-to-speech-products",
+  "remove-the-agents-own-echo",
+  "notice-who-is-speaking",
+  "detect-an-interruption",
+  "speech-to-text",
+  "speak-the-answer-aloud",
+]
+
+[files]
+"sound/piece.md" = "Piece: each piece has a number; missing is marked"
+
+[tests]
+unit = ["test_piece: piece_16000.bin, piece_48000.bin, nothing.bin"]
+integration = ["lost_is_missing, muted_is_a_jump: shared by all chats and calls"]

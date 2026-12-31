@@ -1,0 +1,17 @@
+is = "program"
+name = "waiting line for big speech models"
+order = 3
+promise = "Several agents share one big speech model, in turn."
+started_by = ["participant-command"]
+how_many = "one for each big model; none if no big model is used"
+runs_where = "on the computer, as a service"
+talks_to = [
+  {to = "big-speech-model", says = "sound in and words out, or words in and sound out", over = "the way its maker offers", no_contract = "the maker’s own way of talking; behind_gate.py turns it into ours"},
+]
+
+[if_it_dies]
+noticed_by = "speech-to-text and speak-the-answer-aloud"
+after = "3 seconds of silence, or the connection closes"
+started_again_by = "whoever runs it, or the computer"
+lost = "no word: the line is sent again from its first piece, a sentence goes on at the next word"
+agent_is_told = "once: this way doesn’t work"

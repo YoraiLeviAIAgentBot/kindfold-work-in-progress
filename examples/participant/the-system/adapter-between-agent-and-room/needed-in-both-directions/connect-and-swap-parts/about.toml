@@ -1,0 +1,67 @@
+is = "part"
+name = "connect and swap parts"
+makes_real = ["a-part-may-die-and-the-talk-goes-on"]
+made_with = ["Python"]
+runs_in = ["adapter"]
+status = "planned"
+promise = "whatever fits is connected, whatever doesn’t is refused with the reason, and a swap loses no line and no sentence"
+order = 4
+code = "plugin_manager.py"
+talks_to = [
+  "connect-to-agent-harnesses",
+  "connect-to-chats-and-calls",
+  "connect-to-speech-products",
+  "restart-parts-that-died",
+]
+keeps = [
+  "form-of-every-message",
+  "what-a-part-says-it-can-do",
+  "between-adapter-and-harness",
+  "between-adapter-and-room",
+  "between-adapter-and-its-sound-parts",
+]
+tests = [
+  "must_have_missing",
+  "wrong_version",
+  "swap_in_talk",
+  "new_one_breaks",
+  "three_deaths",
+  "direct_ways",
+  "adapter_dies_in_swap",
+  "swap_writer",
+  "new_one_fails",
+  "swap_is_no_death",
+  "swap_each_part",
+  "two_echo_removers",
+  "one_part_starts",
+  "all_calls_in_contracts",
+  "unknown_extra",
+]
+closes = ["C4", "C8", "C9", "D3", "D10"]
+stored = [
+  {what = "the cards, and which part is connected", where = "only in memory", how_long = "until the program ends; at the start it asks every part anew", peoples_words = false, in_the_copy = "no"},
+]
+
+[files]
+"plugin_manager.py" = "PluginManager, Card: a swap loses no line; what doesn’t fit is refused"
+"tests/unit/test_plugin_manager.py" = "this part alone"
+
+[folders]
+"cards/" = "what each of our own parts needs and gives: hearing.toml, voice.toml and so on"
+
+[if]
+"it hangs" = "“restart parts that died” starts the adapter program anew; the voice still stops; told once: “you can’t hear since …”"
+"a new part isn’t ready in 10 s" = "the old one stays"
+
+[later]
+"with stage 5, voices with mocks" = ["three_deaths", "direct_ways", "one_part_starts"]
+"with stage 6, real speech products" = ["two_echo_removers"]
+"with stage 8, second product of each kind" = [
+  "swap_in_talk",
+  "new_one_breaks",
+  "adapter_dies_in_swap",
+  "swap_writer",
+  "new_one_fails",
+  "swap_is_no_death",
+  "swap_each_part",
+]

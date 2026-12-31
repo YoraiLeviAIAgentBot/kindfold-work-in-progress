@@ -1,0 +1,40 @@
+is = "part"
+name = "detect an interruption"
+makes_real = ["speaking-is-not-yet-stop"]
+made_with = ["Python"]
+runs_in = [
+  "programs/notice-who-is-speaking",
+  "detect-an-interruption",
+  "adapter",
+]
+status = "planned"
+promise = "each listener gets the same sound, and gives its answer in time or none"
+order = 3
+code = "little_listeners.py"
+talks_to = [
+  "notice-who-is-speaking",
+  "keep-every-message-until-read",
+  "interruption-detectors",
+]
+keeps = [
+  "form-of-every-message",
+  "between-adapter-and-speech-products",
+  "between-adapter-and-its-sound-parts",
+  "what-was-said",
+  "who-is-speaking-now",
+  "sound-from-part-to-part",
+  "piece-of-sound",
+]
+tests = ["nobody_there", "one_hangs"]
+closes = ["A4"]
+stored = [
+  {what = "the sound of a voice that may be cutting in", where = "only in memory", how_long = "until it is judged or dropped", peoples_words = true, in_the_copy = "no"},
+]
+
+[files]
+"little_listeners.py" = "LittleListeners, Mark: I get words, but not how they were said"
+"tests/unit/test_little_listeners.py" = "this part alone"
+
+[if]
+"no detector there, or no answer in time" = "counts as “wants something”: the voice stops"
+"a mark is lost" = "no words are lost"

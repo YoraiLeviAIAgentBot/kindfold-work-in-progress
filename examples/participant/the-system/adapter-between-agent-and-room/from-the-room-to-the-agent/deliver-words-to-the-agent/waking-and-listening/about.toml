@@ -1,0 +1,43 @@
+is = "class"
+name = "waking and listening"
+makes_real = ["nothing-is-lost-without-a-sign"]
+order = 3
+promise = "free, or waiting for words by my own act: I get them as soon as they are complete, and once"
+code = "waking.py"
+class = "Waking"
+remembers = [
+  "what broke off my last thought",
+  "until when an error keeps me from being woken",
+  "why I can’t think at all, if so",
+  "whether my memory is being tidied",
+  "whether my own listen() waits",
+]
+tests = [
+  "ring_before_tidying",
+  "tidying_not_broken",
+  "hook_closes",
+  "harness_gone_thinking",
+  "down_no_ring",
+  "woken_cant_tell",
+  "login_gone",
+  "cant_tell_error",
+  "quiet_once",
+  "begins_while_waiting",
+  "listen_broken",
+  "ends_with_error",
+  "error_wait",
+  "broken_once",
+  "back_while_free",
+  "woken_once",
+  "listen_word",
+  "three_posts",
+  "ended_then_not_free",
+]
+talks_to = [
+  "before-a-step",
+  "steps-given-back",
+]
+
+[files]
+"waking.py" = "Waking: the only place that wakes me; listen()"
+"tests/unit/test_waking.py" = "this class alone"

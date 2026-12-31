@@ -1,0 +1,8 @@
+is     = "view"
+order  = 10
+asks   = "Who and what is around it?"
+of     = ["outside"]
+look   = ["passes"]
+shows  = ["system", "outside", "project"]
+lines  = ["talks_to"]
+silent = "what goes over the border isn’t written down"

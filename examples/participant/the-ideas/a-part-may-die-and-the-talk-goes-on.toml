@@ -1,0 +1,9 @@
+is = "idea"
+name = "A part may die, and the talk goes on"
+promise = "Each part can be stopped, replaced or lost for a moment; the others go on, and what fell into the gap is made up for or named."
+order = 8
+examples = [
+  {given = "the program that writes down speech dies in the middle of a sentence", get = "another one gets the sentence from its beginning"},
+  {given = "the agent itself crashes", get = "what was said meanwhile waits for it, with “you were gone from … to …”"},
+  {given = "a new voice is put in while the old one speaks", get = "the change comes between two sentences"},
+]

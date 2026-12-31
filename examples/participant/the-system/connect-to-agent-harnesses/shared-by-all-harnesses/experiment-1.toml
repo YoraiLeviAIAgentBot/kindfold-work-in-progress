@@ -1,0 +1,9 @@
+is = "experiment"
+name = "experiment 1"
+order = 800
+promise = "Is a refused step really not done?"
+takes = "login"
+can_change = "contracts between the parts: between-adapter-and-harness, tests-of-the-contracts/expect.py, tests-of-the-contracts/scripts/keep_march.yaml · adapter between agent and room: door_into_me.py · connect to agent harnesses: shared-by-all-harnesses/asked-before-each-step/main.go, shared-by-all-harnesses/asked-before-each-step/answer_out.go, HARNESS/card.toml"
+how = "four kinds of step: a command, writing a new file, changing a file, a tool by MCP. Each kind 50 times “back” and 10 times let through; 10 of the 50 are two steps in one go. Started by our own driver, not by hand. We look at the file itself, and whether our hook was asked: “never asked” and “asked, but done anyway” are counted apart. Why by kind: three reports say it was done anyway. One is repaired (43407). In one the answer had the wrong form and was ignored without a word (91574; one part unexplained, on a Mac). One was never answered (90564), and there a program drives Claude Code, as we do"
+good_enough = "for each kind alone: 0 of 50 done, 50 of 50 words there, 10 of 10 let through are done. That is with the pretend model; then with the real Claude 5 of each kind, 20 steps"
+if_not = "that kind of step goes on the card under not_for: its words come with its result. All four kinds: that harness can’t promise “your words before its next step”, and for Claude Code the box “before my step” changes"

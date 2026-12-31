@@ -1,0 +1,6 @@
+is = "part"
+name = "Draw"
+promise = "turns a world into one page; it knows shapes, never a kind"
+makes_real = ["the-folder-is-the-nesting", "the-program-knows-no-kind", "looking-is-safe"]
+talks_to = [{ to = "read", says = "one world" }, { to = "text", says = "long texts" }, { to = "page", says = "its looks and its buttons" }]
+order = 13

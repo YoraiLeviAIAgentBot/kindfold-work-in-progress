@@ -1,0 +1,6 @@
+is = "outside"
+name = "the language model"
+promise = "Thinks for the harness; at its maker’s, or on our own computer."
+order = 1
+passes = "questions, answers"
+talks_to = ["connect-to-agent-harnesses"]

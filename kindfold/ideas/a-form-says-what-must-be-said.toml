@@ -1,0 +1,8 @@
+is = "idea"
+name = "A form says what must be said"
+promise = "what is missing can be seen, because somebody said beforehand that it belongs there"
+order = 2
+examples = [
+  { given = "a rule without examples", get = "a broken promise, with file and field" },
+  { given = "a link to something that isn't there", get = "a broken promise, and the name is crossed out in the picture" },
+]

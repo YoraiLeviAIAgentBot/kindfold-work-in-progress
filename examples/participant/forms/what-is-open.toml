@@ -1,0 +1,7 @@
+is     = "view"
+order  = 17
+asks   = "What is still open?"
+look   = ["open", "cant"]
+words  = ["hole:", "not decided"]
+of     = ["part", "project", "stage", "story", "plan", "class", "group"]
+silent = ""

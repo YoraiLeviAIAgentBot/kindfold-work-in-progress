@@ -1,0 +1,9 @@
+is = "step"
+name = "sign in the accounts of the rooms, and see their chats"
+order = 6
+reads = [
+  "before-the-first-start",
+  "telegram",
+]
+check = "“participant login ada ada-telegram” shows the chats of the account with their numbers, and who is in a group; it needs no start list yet"
+hands_on = "the address of each room"

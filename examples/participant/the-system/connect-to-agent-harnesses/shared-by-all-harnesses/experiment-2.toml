@@ -1,0 +1,9 @@
+is = "experiment"
+name = "experiment 2"
+order = 801
+promise = "Do hooks run when a program drives the harness, and nobody sits at the window?"
+takes = "login"
+can_change = "contracts between the parts: between-adapter-and-harness · connect to agent harnesses: shared-by-all-harnesses/acp.ts, claude-code/src/driver.ts, codex/src/driver.ts, codex/requirements.toml, grok/requirements.toml"
+how = "Claude Code by its interface, Codex app-server, Grok “agent stdio”: one step, does our hook get asked?"
+good_enough = "10 of 10"
+if_not = "it is driven by keys, like Gemini CLI; the plug reads the screen"

@@ -1,0 +1,10 @@
+is   = "kind"
+like = "thing"
+says = "folders that belong together; it does nothing by itself"
+face = "design"
+drop = ["promise"]
+
+[draw]
+colour = "#6b7280"
+wide = true
+columns = 4

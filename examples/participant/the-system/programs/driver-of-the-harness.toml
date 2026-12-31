@@ -1,0 +1,18 @@
+is = "program"
+name = "driver of the harness"
+order = 7
+promise = "Wakes the agent, hands it words, ends its thought; decides nothing."
+started_by = ["start-stop-and-update"]
+how_many = "one for each agent"
+runs_where = "container ada-harness"
+talks_to = [
+  {to = "adapter", says = "a thought began or ended; back: open, wake, give, end, close", over = "unix socket door.sock", keeps = "between-adapter-and-harness"},
+  {to = "agent-harness", says = "wakes it, gives it words, ends a thought", over = "the harness’s own messages, or typed keys", no_contract = "the maker’s own way of talking"},
+]
+
+[if_it_dies]
+noticed_by = "adapter, because the connection closes"
+after = "“unknown” within 5 seconds"
+started_again_by = "start-stop-and-update, 3 times in 5 minutes"
+lost = "the running thought; no line: they come again"
+agent_is_told = "when it is back: since when it was away, and the lines"

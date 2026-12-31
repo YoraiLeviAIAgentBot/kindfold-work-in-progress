@@ -1,0 +1,7 @@
+is = "step"
+name = "know what will run"
+order = 1
+reads = [
+  "programs",
+]
+check = "can say what may crash alone"

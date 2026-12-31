@@ -1,0 +1,17 @@
+is     = "kind"
+says   = "anything worth a name; every other kind is like it"
+must   = ["promise"]
+
+[fields.promise]
+says = "in one sentence, what it is good for"
+show = "text"
+label = ""
+
+[fields.status]
+says  = "how far it is: thought of, built, tried"
+show  = "text"
+label = "how far it is"
+
+[draw]
+as     = "box"
+colour = "#55555f"

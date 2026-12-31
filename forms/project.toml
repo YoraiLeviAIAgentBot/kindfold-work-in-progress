@@ -1,0 +1,7 @@
+is     = "kind"
+like   = "thing"
+says   = "something with its own version, built and given out by itself"
+face   = "design"
+
+[draw]
+colour = "#1f5fbf"

@@ -1,0 +1,26 @@
+is = "part"
+name = "zipformer2, by ivrit"
+runs_in = ["programs/speech-to-text"]
+made_with = ["Python"]
+status = "planned"
+promise = "Hebrew, writes along in steps of 1.28 seconds."
+order = 2
+licence = "CC-BY-4.0"
+cant = "English is weak: letter by letter"
+state = "from its maker’s page; not tried, not chosen"
+
+[files]
+"plug.py" = "the class: what the contract asks, in this product’s words"
+"card.toml" = "what it can, its licence, whether sound leaves the computer"
+"model.lock" = "from where, size, checksum; fetched when built, never at the start"
+
+[tests]
+contract = [
+  "card_tells_truth",
+  "noise_no_words",
+  "writer_streams_apart",
+  "drop_nothing_late",
+  "all_words_each_time",
+  "words_are_whole",
+  "model_is_there",
+]

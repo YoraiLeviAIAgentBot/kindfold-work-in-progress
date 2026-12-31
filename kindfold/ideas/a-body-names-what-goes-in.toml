@@ -1,0 +1,10 @@
+is = "idea"
+name = "A body names what goes in"
+promise = "whoever reads “takes” knows which values of an example go in; the one left over has to come out"
+order = 6
+examples = [
+  { takes = "total: int, people: int", names = ["total", "people"] },
+  { takes = "text", names = ["text"] },
+  { takes = "n: int = 3", names = ["n"] },
+  { takes = "", names = [] },
+]

@@ -1,0 +1,9 @@
+is = "idea"
+name = "Words come before the next step"
+promise = "Between deciding to do something and doing it, the agent learns what was said meanwhile."
+order = 2
+examples = [
+  {given = "the agent orders “delete the photos”, and somebody has just said “no, wait, keep March”", get = "the deleting comes back, not done, together with the words"},
+  {given = "the agent orders the same step again, and nothing new was said", get = "it is done; the same words never hold it twice"},
+  {given = "nobody can answer whether something was said", get = "the agent is told once that it is deaf just now; then the step runs"},
+]

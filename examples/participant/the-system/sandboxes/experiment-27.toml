@@ -1,0 +1,8 @@
+is = "experiment"
+name = "experiment 27"
+order = 800
+promise = "Does its own sandbox start inside ours; does it work behind a go-between that knows only names; is our settings file the highest?"
+takes = "login"
+can_change = "sandboxes: common/limits.toml, common/net_names.py, common/test/breakout.sh, common/test/no_updates.sh, claude-code/Containerfile, claude-code/names.toml · connect to agent harnesses: shared-by-all-harnesses/questions.ts, claude-code/settings/hooks.json · packages: HARNESS/Containerfile"
+good_enough = "yes"
+if_not = "our walls alone"

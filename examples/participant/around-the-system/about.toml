@@ -1,0 +1,8 @@
+is = "group"
+name = "around the system"
+promise = "What we don’t build, but talk to."
+order = 2
+
+[draw]
+columns = 5
+wide = true

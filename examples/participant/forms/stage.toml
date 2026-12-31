@@ -1,0 +1,23 @@
+is   = "kind"
+like = "plan"
+says = "one step of the plan; at its end somebody has something they can use"
+face = "design"
+must = ["you_have", "finished"]
+
+[fields.you_have]
+says  = "what somebody can use at its end"
+show  = "text"
+label = "at its end you have"
+
+[fields.yes]
+says  = "what the owner has to agree to first"
+show  = "text"
+label = "needs a yes for"
+
+[fields.not_in_it]
+says  = "what comes later on purpose"
+show  = "text"
+label = "not in it"
+
+[draw]
+colour = "#b3261e"

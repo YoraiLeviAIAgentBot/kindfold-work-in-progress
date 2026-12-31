@@ -1,0 +1,15 @@
+is = "contract"
+name = "between adapter and whoever starts it"
+made_with = ["JSON Schema"]
+status = "planned"
+promise = "state, start list, stopping"
+order = 6
+holds_for = ["packages"]
+who_asks = "whoever runs me asks; “restart parts that died” answers"
+never_crosses = "my words: whoever runs me sees the state, never what was said"
+
+[files]
+"runner.schema.json" = "whoever runs me sees state, never words"
+
+[tests]
+integration = ["status_when_dead: restart parts that died", "runner_only: packages"]

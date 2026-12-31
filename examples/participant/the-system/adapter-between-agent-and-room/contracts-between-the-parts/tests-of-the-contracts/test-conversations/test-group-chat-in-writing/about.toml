@@ -1,0 +1,18 @@
+is = "test"
+name = "test group chat in writing"
+made_with = ["YAML"]
+status = "planned"
+promise = "stage 1: every post reaches every agent, in time and once; needs no sound part"
+order = 6
+tests = [
+  "post_dropped_is_red",
+  "post_twice_is_red",
+  "post_too_late_is_red",
+  "wrong_name_is_red",
+  "untold_away_is_red",
+]
+
+[files]
+"scripts/written_talk.yaml" = "the script; each case is a test of its own"
+"scripts/cards/chat_group.toml" = "the room: a written group chat"
+"scripts/cards/deaf_thinker.toml" = "both agents, the same card as in the test group call with voices"

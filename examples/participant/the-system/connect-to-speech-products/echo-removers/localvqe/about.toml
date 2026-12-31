@@ -1,0 +1,18 @@
+is = "part"
+name = "LocalVQE"
+runs_in = ["programs/remove-the-agents-own-echo"]
+made_with = ["Python"]
+status = "planned"
+promise = "Takes out only the echo, leaves voices and room."
+order = 1
+licence = "Apache-2.0"
+cant = "how late the echo may be: not found"
+state = "from its maker’s page; not tried, not chosen"
+
+[files]
+"plug.py" = "the class: what the contract asks, in this product’s words"
+"card.toml" = "what it can, its licence, whether sound leaves the computer"
+"model.lock" = "from where, size, checksum; fetched when built, never at the start"
+
+[tests]
+contract = ["nothing_of_mine", "speaks_alone", "echo_taken_out", "same_length", "model_is_there"]

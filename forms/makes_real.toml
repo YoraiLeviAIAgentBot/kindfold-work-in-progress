@@ -1,0 +1,8 @@
+is   = "link"
+says = "makes real"
+back = "is made real by"
+tries = "examples"          # kindfold try: what the idea says here has to come out of each body
+
+[draw]
+line   = "dashed"
+colour = "#8a5a10"

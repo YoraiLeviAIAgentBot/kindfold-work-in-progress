@@ -1,0 +1,9 @@
+is = "step"
+name = "try it, away from any talk"
+order = 3
+reads = [
+  {to = "packages/start-stop-and-update", says = "only inside.md"},
+  {to = "packages", says = "only about.toml"},
+]
+check = "all tests of the package are green, the last one is back_again. Needs a login for tests and a yes"
+hands_on = "day and version of the check, in package.toml"

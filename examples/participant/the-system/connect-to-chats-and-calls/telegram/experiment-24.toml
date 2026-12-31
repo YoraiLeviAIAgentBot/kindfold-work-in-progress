@@ -1,0 +1,8 @@
+is = "experiment"
+name = "experiment 24"
+order = 800
+promise = "One account in two calls? A call between two by the same library?"
+takes = "line"
+can_change = "contracts: contracts-between-the-parts/between-adapter-and-room · connect to chats and calls: telegram/account.py, telegram/call.py · packages: start-list.example.toml"
+good_enough = "yes"
+if_not = "one call at a time; another library"

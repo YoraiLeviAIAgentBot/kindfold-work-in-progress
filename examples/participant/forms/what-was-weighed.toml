@@ -1,0 +1,6 @@
+is     = "view"
+order  = 16.5
+asks   = "What was weighed, and what was turned down?"
+of     = ["consideration"]
+look   = ["turned_down"]
+silent = ""

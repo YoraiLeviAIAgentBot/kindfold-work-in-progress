@@ -1,0 +1,8 @@
+is   = "link"
+says = "the contract at its border"
+back = "is kept by"
+to   = ["contract", "part"]
+
+[draw]
+line   = "line"
+colour = "#8a5a10"

@@ -1,0 +1,9 @@
+is = "test"
+name = "test two start speaking at once"
+made_with = ["YAML"]
+status = "planned"
+promise = "I begin and don’t hear the other one: both stop, the dice decide"
+order = 4
+
+[files]
+"scripts/two_begin.yaml" = "the script; each case is a test of its own"

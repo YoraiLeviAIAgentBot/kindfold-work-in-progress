@@ -1,0 +1,7 @@
+is   = "link"
+says = "uses, while it works"
+back = "is used by"
+
+[draw]
+line   = "arrow"
+colour = "#16161a"

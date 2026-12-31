@@ -1,0 +1,14 @@
+is = "part"
+name = "mock echo remover"
+runs_in = ["programs/remove-the-agents-own-echo"]
+made_with = ["Python"]
+status = "planned"
+promise = "Takes a named piece out of a script, or leaves it in when told to."
+order = 0
+
+[files]
+"plug.py" = "reads the name of a piece; nobody has to understand sound"
+"card.toml" = "the same form as a real one"
+
+[tests]
+contract = ["nothing_of_mine", "speaks_alone", "echo_taken_out", "same_length"]

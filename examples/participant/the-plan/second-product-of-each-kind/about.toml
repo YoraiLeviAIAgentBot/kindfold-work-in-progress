@@ -1,0 +1,41 @@
+is = "stage"
+name = "second product of each kind"
+order = 8
+promise = "Codex, the phone, another speech-to-text product: does the contract hold?"
+you_have = "proof that a product can be swapped without touching the adapter"
+finished = "a second product of each kind passes the same check; no file of the adapter was changed"
+yes = "one for each product: account, costs, terms"
+tries = [
+  "experiment-9",
+  "experiment-14",
+  "experiment-21",
+  "experiment-22",
+  "experiment-23",
+  "experiment-26",
+  "experiment-30",
+  "experiment-31",
+  "experiment-32",
+  "experiment-37",
+  "experiment-38",
+  "experiment-39",
+  "experiment-40",
+  "experiment-41",
+]
+builds = [
+  {to = "which-experiments-first", says = "number 33 for the other harnesses; its half about Claude Code comes in the third stage"},
+  {to = "contracts-between-the-parts", says = "a second version of one"},
+  {to = "adapter-between-agent-and-room", says = "a swap in the middle of a talk"},
+  {to = "connect-to-agent-harnesses", says = "driver for Codex; its image"},
+  {to = "connect-to-speech-products", says = "the second of each kind"},
+  {to = "connect-to-chats-and-calls", says = "phone, Discord, Meet, WhatsApp"},
+  {to = "packages", says = "a package for Codex; the programs beside it: phone, Meet guest"},
+  {to = "connect-and-swap-parts", says = "a swap in the middle of a talk"},
+  {to = "codex", says = "its driver, its image, its package"},
+  {to = "phone-calls", says = "as a second kind of room"},
+  {to = "discord", says = "as a second kind of room"},
+  {to = "google-meet", says = "as a second kind of room"},
+  {to = "whatsapp", says = "as a second kind of room"},
+  {to = "discord/text-channel-and-direct-messages", says = "as a second kind of room"},
+  {to = "discord/voice-channel", says = "as a second kind of room"},
+  {to = "programs-beside-it", says = "phone, Meet guest"},
+]

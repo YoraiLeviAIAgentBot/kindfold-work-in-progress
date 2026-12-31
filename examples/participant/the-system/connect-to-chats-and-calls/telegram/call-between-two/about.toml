@@ -1,0 +1,11 @@
+is = "part"
+name = "call between two"
+made_with = ["Python"]
+runs_in = ["room-program"]
+status = "planned"
+promise = "no sign of any kind: you never see that it thinks"
+order = 3
+
+[if]
+"the line breaks off" = "“broken off”, not “hung up”: ring again within 5 minutes and it is the same talk"
+"the agent crashes" = "you see no sign here; one agreed sentence says that it can’t answer right now"

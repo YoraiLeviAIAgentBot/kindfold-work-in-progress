@@ -1,0 +1,6 @@
+is = "job"
+name = "run an experiment"
+promise = "A question to foreign software gets a yes, a no or a “not known”, and anybody can ask it again."
+order = 3
+for_whom = "whoever needs the answer"
+example_of = "any experiment; shown with number 24, one Telegram account in two calls"

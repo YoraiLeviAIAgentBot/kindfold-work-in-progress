@@ -1,0 +1,9 @@
+is = "idea"
+name = "“I don’t know” is an answer"
+promise = "Not knowing is never passed on as no, as yes, or as quiet."
+order = 5
+examples = [
+  {given = "no sign of life from the line for some seconds", get = "“can’t tell whether somebody speaks”, not “it is quiet”"},
+  {given = "two voices share one microphone", get = "the second voice gets no name, not the name of the first"},
+  {given = "a room that can’t show who is typing is asked for it", get = "“can’t”, not “nobody is typing”"},
+]

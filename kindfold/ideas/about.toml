@@ -1,0 +1,8 @@
+is = "picture"
+name = "What would stay true in any other program"
+promise = "write Kindfold anew in another language, and these still hold"
+order = 1
+
+[draw]
+columns = 3
+wide = true

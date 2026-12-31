@@ -1,0 +1,7 @@
+is   = "link"
+says = "takes over what the other one says, and may change it"
+back = "is taken over by"
+
+[draw]
+line   = "dashed"
+colour = "#55555f"

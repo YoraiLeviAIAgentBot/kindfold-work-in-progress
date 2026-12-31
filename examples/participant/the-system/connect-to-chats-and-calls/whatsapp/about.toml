@@ -1,0 +1,23 @@
+is = "part"
+name = "WhatsApp"
+made_with = ["TypeScript"]
+runs_in = ["room-program"]
+status = "planned"
+promise = "a group of friends: which post is answered, who removed it, and a thumbs-up is never a “yes”"
+order = 7
+stored = [
+  {what = "words that came, before the server hears “got it”", where = "rooms/, on disk", how_long = "until the adapter says “stored”", peoples_words = true, in_the_copy = "no"},
+]
+
+[files]
+"node/whatsapp/account.ts" = "Account: a blocked number ends all its rooms; no knocking again"
+"node/whatsapp/chat.ts" = "ChatRoom: which post is answered, who removed it, a sign is never a “yes”, a post I can’t read yet is told"
+"node/whatsapp/opened_posts.ts" = "OpenedPosts: no post is lost once its words are in our file"
+"node/whatsapp/voice_note.ts" = "VoiceNote: speech is written down for me, as in a call; a voice note never counts as “somebody is speaking”"
+
+[if]
+"the number is blocked" = "all rooms of this number are over; no knocking again; the others go on"
+"a post can’t be opened yet" = "told at once; the words follow"
+"the phone wasn’t used for 14 days" = "the link ends; whoever runs it is told before, on day 10 (a guess)"
+"it is killed after a post was opened" = "its words lie in our own file and are told first; killed before they are written, the post is lost"
+"it is taken out of the group" = "it never goes back in by itself"

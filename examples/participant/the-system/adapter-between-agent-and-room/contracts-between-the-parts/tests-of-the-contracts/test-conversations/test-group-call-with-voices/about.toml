@@ -1,0 +1,18 @@
+is = "test"
+name = "test group call with voices"
+made_with = ["YAML"]
+status = "planned"
+promise = "stage 5, with voices: every word reaches every agent it was for, in time, or the agent is told that something is missing"
+order = 7
+tests = [
+  "word_dropped_is_red",
+  "second_voice_missing_is_red",
+  "untold_gap_is_red",
+  "twice_is_red",
+  "too_late_is_red",
+]
+
+[files]
+"scripts/long_talk.yaml" = "the script; each case is a test of its own"
+"scripts/cards/call_with_chat.toml" = "the room: a call with a chat beside it"
+"scripts/cards/deaf_thinker.toml" = "both agents: a thought can't be broken off, a running step can be moved to the background"

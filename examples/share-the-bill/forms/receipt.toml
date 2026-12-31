@@ -1,0 +1,16 @@
+is   = "kind"
+like = "thing"
+says = "a piece of paper from a till"
+face = "idea"
+must = ["lines", "total"]
+
+[fields.lines]
+says = "what was bought, and for how much"
+show = "pairs"
+
+[fields.total]
+says = "what it comes to"
+show = "text"
+
+[draw]
+colour = "#55555f"

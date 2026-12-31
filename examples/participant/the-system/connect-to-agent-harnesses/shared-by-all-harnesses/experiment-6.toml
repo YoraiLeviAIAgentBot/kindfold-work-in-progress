@@ -1,0 +1,9 @@
+is = "experiment"
+name = "experiment 6"
+order = 802
+promise = "Does a running step go on in the background, and can I read at once?"
+takes = "login"
+can_change = "adapter between agent and room: tapping_me.py · connect to agent harnesses: HARNESS/card.toml, claude-code/src/driver.ts, mock-agent/agent.py"
+how = "a counter runs in the step, a word comes. Claude Code: moved by backgroundTasks with the number of the step; 10 commands, 5 helpers, 5 times two commands at once and only one is moved; 5 steps of an MCP tool, where we expect “can’t”"
+good_enough = "the counter never stops; 5 s"
+if_not = "words wait for the end of the step, or the small shell you pinned comes back on the table. Claude Code: if yes, it needs neither keys nor that shell for this"

@@ -1,0 +1,20 @@
+is = "contract"
+name = "form of every message"
+made_with = ["JSON Schema"]
+status = "planned"
+promise = "the envelope of every message: a wrong version is refused, and the same question twice does nothing twice"
+order = 1
+holds_for = [
+  "connect-to-agent-harnesses",
+  "connect-to-chats-and-calls",
+  "packages",
+]
+
+[files]
+"message.schema.json" = "Message: a wrong version is refused; the same question twice does nothing twice"
+
+[tests]
+unit = ["test_message, in Python, Go and TypeScript"]
+contract = [
+  "unknown_field, other_version, same_id_twice, within_limit, unknown_word: in every check",
+]

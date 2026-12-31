@@ -1,0 +1,7 @@
+is = "story"
+name = "is C4 enough: one case through all levels"
+promise = "Ada is speaking, Alex says “Wait”: what each level answers, and what none of them does."
+order = 0
+
+[draw]
+wide = true

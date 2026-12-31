@@ -1,0 +1,8 @@
+is = "experiment"
+name = "experiment 29"
+order = 800
+promise = "Can an older harness open a talk that a newer one wrote?"
+takes = "login"
+can_change = "packages: start-stop-and-update/exchange.py"
+good_enough = "yes"
+if_not = "only the copy of home/ leads back"

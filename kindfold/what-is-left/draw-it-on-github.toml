@@ -1,0 +1,4 @@
+is = "task"
+name = "Let GitHub draw it"
+promise = "every push tests, checks, tries and draws everything anew"
+who = "whoever puts it on GitHub first"

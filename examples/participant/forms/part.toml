@@ -1,0 +1,24 @@
+is   = "kind"
+like = "thing"
+says = "a piece inside one program, with one promise"
+face = "design"
+must = ["status"]
+
+[fields.closes]
+says  = "the holes it closes"
+show  = "list"
+label = "closes"
+
+[fields.card]
+says  = "what it says about itself to the others"
+show  = "text"
+label = "its card"
+
+[fields.started]
+says  = "how it is started"
+show  = "text"
+label = "started"
+
+[draw]
+colour = "#1f5fbf"
+columns = 2

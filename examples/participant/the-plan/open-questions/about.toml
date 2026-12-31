@@ -1,0 +1,12 @@
+is = "plan"
+name = "open questions"
+promise = "What was raised, and where it stands."
+order = 11
+open = [
+  "Which licence? For the owner to choose: as long as there is none, nobody else may use, change or hand on what stands here",
+  "What a model can’t give back: nobody can make me think and read at once",
+  "The order of what matters isn’t decided yet; our proposal stands in adapter",
+  "OpenCode: which steps does it check no permission for?",
+  "Does one login in two places disturb itself? Only Codex says so",
+  "Everything we only read: tried so far only Claude Code, 38 small experiments; all seconds are guesses",
+]

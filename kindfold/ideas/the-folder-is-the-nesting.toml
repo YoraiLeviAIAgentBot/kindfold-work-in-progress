@@ -1,0 +1,8 @@
+is = "idea"
+name = "The folder is the nesting"
+promise = "what lies inside a folder belongs to it; nobody writes that down a second time"
+order = 1
+examples = [
+  { given = "a folder is moved into another one", get = "its box stands inside the other box" },
+  { given = "a file grows too big", get = "it becomes a folder of the same name, and every link to it still holds" },
+]

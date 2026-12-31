@@ -1,0 +1,13 @@
+is = "part"
+name = "text channel and direct messages"
+made_with = ["TypeScript"]
+runs_in = ["room-program"]
+status = "planned"
+promise = "a post can be longer than allowed; and it may see that you write, but not what"
+order = 1
+
+[if]
+"the right to read is missing" = "told as “may not read here”, never as “nobody writes”"
+"it posts too often" = "the sentence comes back with the time to wait"
+"it was offline" = "missed posts come by themselves, or it fetches them"
+"no answer after sending" = "the same number again; after 2 minutes it looks first"

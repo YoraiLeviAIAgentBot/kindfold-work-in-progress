@@ -1,0 +1,50 @@
+is = "part"
+name = "interrupt the agent when urgent"
+makes_real = ["speaking-is-not-yet-stop"]
+made_with = ["Python"]
+runs_in = ["adapter"]
+status = "planned"
+promise = "reaches me while I’m deaf, without breaking off every thought"
+order = 6
+code = "tapping_me.py"
+talks_to = [
+  "keep-every-message-until-read",
+  "deliver-words-to-the-agent",
+]
+keeps = [
+  "between-adapter-and-harness",
+  "what-was-said",
+]
+tests = [
+  "gap_near",
+  "no_gap",
+  "just_ended",
+  "cannot_be_ended",
+  "once_each",
+  "moved_no_done",
+  "old_ring",
+  "give_where_no_hook",
+  "step_after_tap",
+  "rings_undisturbed",
+  "rings_other_person",
+  "rings_apart",
+  "quiet_room",
+  "urgent_in_step",
+]
+closes = ["A6"]
+stored = [
+  {what = "which thought runs, how often one was broken off", where = "only in memory", how_long = "until the program ends", peoples_words = false, in_the_copy = "no"},
+]
+
+[files]
+"tapping_me.py" = "TappingMe, Thought: I’m deaf while I think, so urgent words reach me the way I chose"
+"tests/unit/test_tapping_me.py" = "this part alone"
+
+[folders]
+"ways/whose_words/" = "whose words may end my thought: one file for each way"
+"ways/line_too_old/" = "when a line is too old: one file for each way"
+"ways/broken_off_again/" = "broken off again and again: one file for each way"
+
+[if]
+"this harness can’t end a thought" = "asked once; the words come before the next step, or when the thought is over"
+"the thought doesn’t stop within 3 s" = "tried once more, then “restart parts that died” is told"

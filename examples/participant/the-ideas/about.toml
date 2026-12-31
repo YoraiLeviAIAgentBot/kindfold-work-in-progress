@@ -1,0 +1,8 @@
+is = "picture"
+name = "the ideas"
+promise = "What would stay true if every program here were written anew, in another language, for another agent and another room."
+order = 0
+
+[draw]
+columns = 3
+wide = true

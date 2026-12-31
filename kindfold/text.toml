@@ -1,0 +1,4 @@
+is = "part"
+name = "Long texts"
+promise = "turns Markdown into a piece of page"
+order = 15

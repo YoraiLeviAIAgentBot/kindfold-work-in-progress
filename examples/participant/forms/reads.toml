@@ -1,0 +1,7 @@
+is   = "link"
+says = "what one opens for this step"
+back = "is opened in"
+
+[draw]
+line   = "none"
+colour = "#7b2d8e"

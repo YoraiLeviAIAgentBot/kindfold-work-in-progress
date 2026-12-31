@@ -1,0 +1,13 @@
+is     = "kind"
+like   = "thing"
+says   = "something nobody knows yet"
+face   = "idea"
+
+[fields.answered_by]
+says = "what would tell us"
+show = "text"
+label = "what would tell us"
+
+[draw]
+as     = "row"
+colour = "#b3261e"

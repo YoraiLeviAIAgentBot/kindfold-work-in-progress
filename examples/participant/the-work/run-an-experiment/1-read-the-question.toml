@@ -1,0 +1,9 @@
+is = "step"
+name = "read the question"
+order = 1
+reads = [
+  {to = "telegram", says = "only about.toml"},
+  "which-experiments-first",
+]
+check = "“good enough” and “if not” stand there before anything runs"
+hands_on = "the number of the experiment"

@@ -1,0 +1,7 @@
+is      = "consideration"
+name    = "Count in whole cents"
+promise = "money is a number of cents, never a number with a point"
+because = "0.1 + 0.2 isn't exactly 0.3 in most languages"
+decides = "work-out-the-shares"
+[turned_down]
+"numbers with a point" = "the shares stop adding up, one cent at a time"

@@ -1,0 +1,14 @@
+is = "program"
+name = "restart parts that died"
+order = 11
+promise = "Notices when a program has died or is stuck, and starts it again."
+started_by = ["start-stop-and-update"]
+how_many = "one for each agent"
+runs_where = "container ada-adapter, as its first program"
+
+[if_it_dies]
+noticed_by = "start-stop-and-update"
+after = "at once, because its container ends with it; it hangs: the page says “can’t be asked” after 1 second"
+started_again_by = "it ended: start-stop-and-update, the whole container. It only hangs: nobody by itself, because the talk goes on without it; a person types stop and start (proposed)"
+lost = "all programs of the container end with it; written lines stay on the disk"
+agent_is_told = "when it is back: what it missed, from when to when"

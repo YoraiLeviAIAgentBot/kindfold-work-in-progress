@@ -1,0 +1,10 @@
+is = "step"
+name = "write the code of that class; then the next class, the front last"
+order = 4
+reads = [
+  {to = "deliver-words-to-the-agent", says = "only inside.md"},
+  {to = "before-a-step", says = "only inside.md"},
+  "before-a-step",
+]
+check = "all tests of the part are green, but for those under “later” in its about.toml"
+hands_on = "the code, in the files that about.toml names"

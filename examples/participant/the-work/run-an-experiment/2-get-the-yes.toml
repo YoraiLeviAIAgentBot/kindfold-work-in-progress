@@ -1,0 +1,8 @@
+is = "step"
+name = "get the yes"
+order = 2
+reads = [
+  {to = "telegram", says = "only about.toml"},
+]
+check = "if it needs an account, a line or money: whoever owns it has said yes"
+hands_on = "who said yes, and to what"

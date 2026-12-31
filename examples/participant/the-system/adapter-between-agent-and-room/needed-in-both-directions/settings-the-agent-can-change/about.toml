@@ -1,0 +1,36 @@
+is = "part"
+name = "settings the agent can change"
+makes_real = ["judgment-stays-with-the-agent"]
+made_with = ["Python", "YAML"]
+runs_in = ["adapter"]
+status = "planned"
+promise = "what I corrected still holds after a shutdown, and what follows from other values is calculated"
+keeps = [
+  "form-of-the-settings",
+  "commands-the-agent-can-use",
+]
+order = 2
+code = "my_settings.py"
+tests = [
+  "out_of_range",
+  "narrowest_counts",
+  "product_cant",
+  "cut_off_file",
+  "corrected_by_hand",
+  "disk_refuses",
+  "now_goes",
+  "formula_holds",
+]
+closes = ["C2", "C7", "C12", "D9"]
+stored = [
+  {what = "what I corrected and said to keep", where = "adapter/my-settings.yaml", how_long = "until I change it", peoples_words = false, in_the_copy = "yes"},
+]
+
+[files]
+"my_settings.py" = "MySettings, Setting: what I corrected still holds after a shutdown"
+"settings.default.toml" = "mere start values, no rule; most experiments end here, in another start value"
+"tests/unit/test_my_settings.py" = "this part alone"
+
+[if]
+"the file can’t be read" = "the one before; that neither: what came with the adapter; the agent is told"
+"a change can’t be saved" = "it counts for now, and the agent is told “not saved”"

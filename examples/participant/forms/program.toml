@@ -1,0 +1,28 @@
+is   = "kind"
+like = "thing"
+says = "something that runs, and may crash alone"
+face = "design"
+must = ["how_many", "runs_where", "if_it_dies"]
+
+[fields.how_many]
+says  = "how many of it run at once"
+show  = "text"
+label = "how many"
+
+[fields.runs_where]
+says  = "on which computer, in which container, as whom"
+show  = "text"
+label = "where"
+
+[fields.made_by_others]
+says  = "we start it or connect to it, but don’t write it"
+show  = "text"
+label = "made by others"
+
+[fields.if_it_dies]
+says  = "who notices, after how long, who starts it again, what is lost, what the agent is told"
+show  = "pairs"
+label = "if it dies"
+
+[draw]
+colour = "#a21caf"

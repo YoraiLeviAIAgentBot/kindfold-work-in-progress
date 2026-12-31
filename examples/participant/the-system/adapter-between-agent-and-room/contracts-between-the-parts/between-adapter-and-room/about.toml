@@ -1,0 +1,15 @@
+is = "contract"
+name = "between adapter and room"
+made_with = ["JSON Schema"]
+status = "planned"
+promise = "enter, leave, play, post, line, signs"
+order = 4
+holds_for = ["connect-to-chats-and-calls"]
+who_asks = "the adapter asks; the room program tells"
+never_crosses = "the objects of the room’s library; a hole shown as quiet"
+
+[files]
+"room-plug.schema.json" = "a hole is told, never shown as quiet"
+
+[tests]
+contract = ["check_room_plug.py, against each room and the mock room"]

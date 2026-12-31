@@ -1,0 +1,20 @@
+is = "contract"
+name = "sound from part to part"
+made_with = ["JSON Schema"]
+status = "planned"
+promise = "the ear knows when I sound, without the adapter"
+order = 5
+holds_for = [
+  "speak-the-answer-aloud",
+  "notice-who-is-speaking",
+  "remove-the-agents-own-echo",
+  "speech-to-text",
+  "detect-an-interruption",
+  "wait-for-a-gap-to-speak",
+]
+
+[files]
+"sound-parts.schema.json" = "the ear knows when I sound, without the adapter"
+
+[tests]
+integration = ["direct_ways: connect and swap parts", "i_sound_missing: notice who is speaking"]

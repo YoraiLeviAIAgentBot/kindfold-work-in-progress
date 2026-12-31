@@ -1,0 +1,9 @@
+is = "test"
+name = "test command and answer sent together"
+made_with = ["YAML"]
+status = "planned"
+promise = "a command and a sentence ordered together: if somebody spoke meanwhile, both come back, and nothing goes out blind"
+order = 8
+
+[files]
+"scripts/in_one_go.yaml" = "the script; each case is a test of its own"

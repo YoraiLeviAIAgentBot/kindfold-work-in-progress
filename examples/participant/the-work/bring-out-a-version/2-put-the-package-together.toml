@@ -1,0 +1,8 @@
+is = "step"
+name = "put the package together, with pretend parts first"
+order = 2
+reads = [
+  "packages",
+]
+check = "build.py makes one; if a part doesn’t fit, there is no package, and it says which"
+hands_on = "package.toml"

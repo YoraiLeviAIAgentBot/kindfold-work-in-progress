@@ -1,0 +1,9 @@
+is = "step"
+name = "see whom it hits"
+order = 1
+reads = [
+  "contracts-between-the-parts",
+  "between-adapter-and-room",
+]
+check = "a list of everybody who keeps it"
+hands_on = "that list"

@@ -1,0 +1,27 @@
+is = "path"
+name = "a call, each voice apart: Meet, Discord, Telegram group call"
+order = 1
+promise = "connect to chats and calls → remove the agents own echo → notice who is speaking → detect an interruption → notice who is speaking → speech to text → keep every message until read → interrupt the agent when urgent → deliver words to the agent → connect to agent harnesses → the agent itself → connect to agent harnesses → deliver words to the agent → hold the answer until it is sent → wait for a gap to speak → hold the answer until it is sent → speak the answer aloud → connect to chats and calls"
+stops = [
+  "connect-to-chats-and-calls",
+  "from-the-room-to-the-agent/remove-the-agents-own-echo",
+  "from-the-room-to-the-agent/notice-who-is-speaking",
+  "from-the-room-to-the-agent/detect-an-interruption",
+  "from-the-room-to-the-agent/notice-who-is-speaking",
+  "from-the-room-to-the-agent/speech-to-text",
+  "keep-every-message-until-read",
+  "interrupt-the-agent-when-urgent",
+  "deliver-words-to-the-agent",
+  "connect-to-agent-harnesses",
+  "the-agent-itself",
+  "connect-to-agent-harnesses",
+  "deliver-words-to-the-agent",
+  "hold-the-answer-until-it-is-sent",
+  "wait-for-a-gap-to-speak",
+  "hold-the-answer-until-it-is-sent",
+  "from-the-agent-to-the-room/speak-the-answer-aloud",
+  "connect-to-chats-and-calls",
+]
+
+[draw]
+colour = "#0e7490"

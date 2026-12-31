@@ -1,0 +1,82 @@
+is     = "kind"
+like   = "thing"
+says   = "a form: one question, asked of every concept at once"
+face   = "idea"
+must   = ["asks"]
+drop   = ["promise"]
+starts = '''
+look  = []                   # fields that answer it
+# words = ["proposed"]       # or: words that answer it, in any field or text
+# back  = "makes_real"       # or: a link by which others point here
+# of    = ["part"]           # whom it asks; left out: all
+# shows = ["part"]           # which kinds are drawn beside those it asks
+# above = true               # an answer of the folder above counts
+# missing = true             # turned round: only those without an answer
+# silent  = ""               # what stands there in red without an answer; "": nothing
+# brief = false              # boxes show everything, not only name, promise and answer
+# lines = ["talks_to"]       # links that are switched on with it
+order = 50
+'''
+
+[fields.asks]
+says = "the question"
+show = "text"
+label = "asks"
+
+[fields.of]
+says = "which kinds it asks"
+show = "list"
+label = "asks only"
+
+[fields.look]
+says = "the fields that answer it"
+show = "list"
+label = "answered by the fields"
+
+[fields.words]
+says = "the words that answer it, in any field or text"
+show = "list"
+label = "answered by the words"
+
+[fields.back]
+says = "the link that answers it, seen from its other end"
+show = "text"
+label = "answered by whoever points here with"
+
+[fields.above]
+says = "an answer of the folder above counts"
+show = "text"
+label = "asks upwards"
+
+[fields.missing]
+says = "turned round: only those without an answer are marked"
+show = "text"
+label = "shows only the holes"
+
+[fields.silent]
+says = "what stands there without an answer"
+show = "text"
+label = "without an answer"
+
+[fields.shows]
+says = "which kinds are drawn beside those it asks"
+show = "list"
+label = "draws, too"
+
+[fields.faces]
+says = "which depths are drawn"
+show = "list"
+label = "draws only the depths"
+
+[fields.brief]
+says = "whether a box shows only its name, promise and answer until it is tapped"
+show = "text"
+label = "short boxes"
+
+[fields.lines]
+says = "links that are switched on with it"
+show = "list"
+label = "switches on"
+
+[draw]
+colour = "#1f5fbf"

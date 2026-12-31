@@ -1,0 +1,9 @@
+is = "step"
+name = "update it, and go back once"
+order = 10
+reads = [
+  "commands-a-person-types",
+  {to = "packages/start-stop-and-update", says = "only inside.md"},
+]
+check = "back_again: the old version runs within 3 minutes, with its conversation, and no line is lost"
+hands_on = "package.lock names both versions"

@@ -1,0 +1,4 @@
+is    = "view"
+order = 1
+asks  = "Only the ideas"
+faces = ["idea"]

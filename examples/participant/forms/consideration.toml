@@ -1,0 +1,25 @@
+is     = "kind"
+like   = "thing"
+says   = "something weighed: what was chosen, why, and what was turned down"
+face   = "idea"
+drop   = ["promise"]
+
+[fields.because]
+says  = "the reason"
+show  = "text"
+label = "because"
+
+[fields.turned_down]
+says  = "the other way, which was not taken"
+show  = "text"
+label = "turned down"
+
+[draw]
+as     = "row"
+colour = "#8a5a10"
+
+# found in the table "why so, and what we turned down"; the last row also swallows what stands below the table
+[found]
+in      = ["why.md"]
+of      = ["thing"]
+pattern = '^\| \*\*(?P<name>.+?)\*\* \| because: (?P<because>.+?) \| turned down: (?P<turned_down>.+?) \|$(?:\n(?!\| \*\*)[\s\S]*)?'

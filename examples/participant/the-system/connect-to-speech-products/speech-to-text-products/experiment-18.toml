@@ -1,0 +1,8 @@
+is = "experiment"
+name = "experiment 18"
+order = 800
+promise = "Which speech-to-text product writes both languages in one sentence, and how fast? KolStream first: it is open and has both in one model. To compare, only with a yes from the owner: Deepgram Flux v1.5, paid, your sound leaves our computer; Hebrew is new in it, and its page says it follows a change of language in mid-sentence"
+takes = "people"
+can_change = "contracts between the parts: between-adapter-and-speech-products/ echo, finder, writer, voice, listener · adapter between agent and room: writing_down.py, ways/…, settings.default.toml · connect to speech products: speech-to-text-products/PRODUCT/plug.py, speech-to-text-products/whisper/behind_gate.py, PRODUCT/card.toml, checks/hebrew_english/ · connect to chats and calls: node/whatsapp/voice_note.ts"
+good_enough = "words within 2 s, 9 of 10"
+if_not = "another start way; paid ones only with a yes from the owner"

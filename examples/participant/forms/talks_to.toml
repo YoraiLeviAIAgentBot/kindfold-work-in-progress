@@ -1,0 +1,15 @@
+is   = "link"
+says = "uses, while it works"
+back = "is used by"
+
+[fields.over]
+says  = "what carries it: a socket, a pipe, the net"
+label = "over"
+
+[fields.no_contract]
+says  = "the reason, where nobody wrote down what goes over it"
+label = "no contract, because"
+
+[draw]
+line   = "arrow"
+colour = "#16161a"

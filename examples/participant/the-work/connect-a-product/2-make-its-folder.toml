@@ -1,0 +1,8 @@
+is = "step"
+name = "make its folder, shaped like the one of a product that is there, and look up what the new one can do"
+order = 2
+reads = [
+  "telegram",
+]
+check = "each answer is “can”, “can’t” or “not known”, with a link and a day"
+hands_on = "the open questions, as experiments"

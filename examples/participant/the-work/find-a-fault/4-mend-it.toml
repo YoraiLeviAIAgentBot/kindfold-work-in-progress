@@ -1,0 +1,9 @@
+is = "step"
+name = "mend it"
+order = 4
+reads = [
+  "from-the-room-to-the-agent/speech-to-text",
+  {to = "from-the-room-to-the-agent/speech-to-text", says = "only inside.md"},
+]
+check = "the talk is green, and so are all the others"
+hands_on = "a green talk, which stays in the folder of talks"

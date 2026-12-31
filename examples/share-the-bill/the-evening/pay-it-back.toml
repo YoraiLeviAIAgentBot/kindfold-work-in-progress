@@ -1,0 +1,5 @@
+is       = "action"
+name     = "Pay it back"
+promise  = "the money goes straight to the one who paid; no program touches it"
+who      = "everybody else"
+order    = 4

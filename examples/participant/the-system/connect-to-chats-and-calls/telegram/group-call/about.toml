@@ -1,0 +1,13 @@
+is = "part"
+name = "group call"
+made_with = ["Python"]
+runs_in = ["room-program"]
+status = "planned"
+promise = "a sound for each account, and a raised hand: “I want to say something”"
+order = 4
+
+[if]
+"all are muted" = "no pieces, but the line answers: quiet, never “dead”"
+"the line doesn’t answer" = "“I don’t know”, then “gone”; noticed after 4 s at the earliest"
+"the host mutes it" = "the sentence comes back with the reason; it raises its hand"
+"it was thrown out without a word" = "it asks regularly whether it is still in"

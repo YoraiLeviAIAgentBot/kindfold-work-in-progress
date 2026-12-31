@@ -1,0 +1,21 @@
+[build-system]
+requires      = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name            = "kindfold"
+version         = "0.1.0"
+description     = "A folder of concepts, checked against its forms and drawn as one page"
+readme          = "README.md"
+requires-python = ">=3.11"
+
+[project.scripts]
+kindfold = "kindfold.__main__:run"
+
+[tool.setuptools]
+packages    = ["kindfold", "kindfold.forms"]
+package-dir = {"kindfold.forms" = "forms"}          # the base forms lie beside the program, and are packed inside it
+
+[tool.setuptools.package-data]
+kindfold         = ["*.css", "*.js"]
+"kindfold.forms" = ["*.toml", "*.html"]

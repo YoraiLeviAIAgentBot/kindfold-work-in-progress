@@ -1,0 +1,9 @@
+is    = "technology"
+says  = "JavaScript"
+files = [".js"]
+run   = [["node", "-e"], ["bun", "-e"]]
+call  = '''
+const fs = require("fs"), [file, name] = process.argv.slice(-2);
+const f = new Function(fs.readFileSync(file, "utf8") + "\nreturn " + name)();
+console.log(JSON.stringify(JSON.parse(fs.readFileSync(0, "utf8")).map(x => f(...x))));
+'''

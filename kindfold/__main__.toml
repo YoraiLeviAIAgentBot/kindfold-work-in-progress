@@ -1,0 +1,5 @@
+is = "part"
+name = "The commands"
+promise = "check, try, draw, new: one word for each thing one can want"
+talks_to = [{ to = "check", says = "one folder" }, { to = "tries", says = "one folder" }, { to = "draw", says = "one folder" }, { to = "site", says = "the whole repository" }]
+order = 10

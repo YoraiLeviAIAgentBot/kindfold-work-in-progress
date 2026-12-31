@@ -1,0 +1,18 @@
+is = "program"
+name = "asked before each step"
+order = 9
+promise = "Asks the adapter before each step: run, or back with the new words? No answer in time: the step runs."
+started_by = ["agent-harness"]
+how_many = "one for each question, it ends at once; none with OpenCode, where a plugin in its server asks"
+runs_where = "container ada-harness"
+talks_to = [
+  {to = "adapter", says = "want, done; back: run, or the new words", over = "unix socket door.sock", keeps = "between-adapter-and-harness"},
+  {to = "driver-of-the-harness", says = "only for Gemini CLI and Antigravity: a thought began or ended, the number of a step", over = "unix socket plug.sock", no_contract = "HOLE: its words stand only in the text of “Gemini CLI”"},
+]
+
+[if_it_dies]
+noticed_by = "agent-harness"
+after = "the harness’s own limit for a hook"
+started_again_by = "agent-harness, anew at the next step anyway"
+lost = "nothing is stopped: the step runs, the words come later"
+agent_is_told = "once: words reach you only after a step. The adapter sees “done” for a step nobody asked about (proposed)"

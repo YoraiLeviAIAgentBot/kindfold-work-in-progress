@@ -1,0 +1,34 @@
+is = "class"
+name = "silence in a room"
+order = 4
+promise = "a silence much longer than usual there wakes me, once for each last line"
+code = "silence.py"
+class = "Silence"
+remembers = [
+  "how long an answer usually takes in each room",
+  "how often I was woken into this silence",
+]
+tests = [
+  "silence_while_thinking",
+  "silence_phone",
+  "silence_on_hold",
+  "silence_after_cough",
+  "silence_late_words",
+  "silence_once",
+  "silence_room_gone",
+]
+
+[files]
+"silence.py" = "Silence: orders the ring when a room falls quiet, calls it off when somebody speaks"
+"tests/unit/test_silence.py" = "this class alone"
+
+[later]
+"with stage 5, voices with mocks" = [
+  "silence_while_thinking",
+  "silence_phone",
+  "silence_on_hold",
+  "silence_after_cough",
+  "silence_late_words",
+  "silence_once",
+  "silence_room_gone",
+]

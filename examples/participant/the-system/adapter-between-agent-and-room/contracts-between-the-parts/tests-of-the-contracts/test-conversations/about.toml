@@ -1,0 +1,19 @@
+is = "test"
+name = "test conversations"
+made_with = ["Python", "YAML"]
+status = "planned"
+promise = "the same script twice is the same talk, letter for letter; every red line is found by at least one script"
+order = 1
+tests = [
+  "unknown_word_refused",
+  "case_changes_one_thing",
+  "case_replaces_expect",
+  "lost_once",
+  "two_alike_refused",
+  "never_came_is_wrong",
+  "too_late_is_wrong",
+  "count_is_exact",
+  "unseen_is_listed",
+  "same_answers_twice",
+  "form_is_read",
+]

@@ -1,0 +1,14 @@
+is = "contract"
+name = "code that reads the messages"
+made_with = ["Python", "Go", "TypeScript"]
+status = "planned"
+promise = "Python, Go and TypeScript read the same, and refuse the same"
+order = 10
+
+[files]
+"python, go, typescript: message" = "Message: a wrong version is refused, in every language alike"
+"python, typescript: piece" = "Piece: each piece keeps its number; an unknown kind of mark is handed on"
+"python: the five empty classes" = "EchoPlug, FinderPlug, WriterPlug, VoicePlug, ListenerPlug: what a sound plug has to fill"
+
+[tests]
+unit = ["test_message, test_piece: every language reads the same examples"]

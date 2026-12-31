@@ -1,0 +1,13 @@
+is     = "kind"
+like   = "thing"
+says   = "a thought that would stay true if every program were written anew"
+face   = "idea"
+
+[fields.examples]
+example = '[{given = "", get = ""}]'
+says = "what has to be true for every body of this idea: given this, one gets that"
+show = "table"
+label = "true for every body"
+
+[draw]
+colour = "#8a5a10"

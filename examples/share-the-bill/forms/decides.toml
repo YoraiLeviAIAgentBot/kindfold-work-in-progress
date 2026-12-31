@@ -1,0 +1,7 @@
+is   = "link"
+says = "decides how it is done"
+back = "is decided by"
+
+[draw]
+line   = "arrow"
+colour = "#8a5a10"

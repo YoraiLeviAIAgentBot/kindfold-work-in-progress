@@ -1,0 +1,9 @@
+is = "step"
+name = "let the agent “trial” live with it for a day"
+order = 4
+reads = [
+  "release",
+  {to = "packages/start-stop-and-update", says = "only README.md"},
+]
+check = "each row of “It works” was seen by a person; no fault on the page"
+hands_on = "a version that carried real talks"

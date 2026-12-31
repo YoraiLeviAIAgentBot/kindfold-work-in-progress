@@ -1,0 +1,46 @@
+is = "part"
+name = "Codex"
+runs_in = ["driver-of-the-harness"]
+made_with = ["TypeScript"]
+status = "planned"
+promise = "A refused step comes back with your words; a word can also be steered in at the next gap."
+order = 4
+cant = "a web search doesn’t ask the hook; a step can’t be moved into the background by order"
+open = [
+  "Do hooks run under its app-server? First, because all else hangs on it",
+  "Is a steered word read before the next step, or only at the next question to the model?",
+  "Does breaking off stop the running command?",
+]
+started = "codex app-server"
+stored = [
+  {what = "my conversation, my login, my notes", where = "home/, CODEX_HOME", how_long = "hole: nothing about deleting found in the list of its settings (read 31 December 2026)", peoples_words = true, in_the_copy = "yes, and the copy is as good as a key"},
+]
+
+[if]
+"hooks aren’t asked under its app-server" = "then it is driven by typed keys, like Gemini CLI; that is the first thing to be tested"
+"the thought ended a moment before the words came" = "refused, because the number of the turn doesn’t fit; the words wake the agent instead"
+"a web search runs" = "it doesn’t ask our hook; the words come before the next step"
+"it isn’t allowed to do something" = "it doesn’t ask; the step fails, and the agent is told"
+
+[files]
+"src/driver.ts" = "as Claude Code; steers with the number of the turn"
+"src/wire.ts" = "the JSON lines of its app-server"
+"requirements.toml" = "only our hooks, at every step"
+"config.toml" = "makes “commands the agent can use” known, and how long they may wait"
+Containerfile = "the recipe for the image: our base, this harness from its maker, our plug on top; carried out where it runs; never a login in it"
+"version.lock" = "the one version that is installed and was checked"
+"names.toml" = "which addresses its model and its login need: a request; the wall decides"
+"card.toml" = "what it can at each of the five moments; only what a check has seen"
+
+[tests]
+unit = ["the JSON lines, against recorded inputs"]
+contract = [
+  "own_command",
+  "got_told_once",
+  "too_late_not_lost",
+  "read_when_card_says",
+  "back_not_done",
+  "end_leaves_step",
+  "listen_stays",
+]
+integration = ["version_check", "hook_heard", "no_updates"]

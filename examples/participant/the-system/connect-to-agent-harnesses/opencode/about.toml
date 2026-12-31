@@ -1,0 +1,45 @@
+is = "part"
+name = "OpenCode"
+runs_in = ["driver-of-the-harness", "agent-harness"]
+made_with = ["TypeScript"]
+status = "planned"
+promise = "A step comes back with your words wherever OpenCode checks a permission."
+order = 7
+cant = "a step without such a check doesn’t ask us; which steps those are: to be tested"
+open = [
+  "When is a steered word read?",
+  "Does breaking off stop the running step?",
+  "How long may listen() wait?",
+  "What happens after a bare refusal?",
+]
+started = "opencode serve, with our plugin in it"
+stored = [
+  {what = "my conversation, my login, my notes", where = "home/, .local/share/opencode/opencode.db", how_long = "hole: its pages say where, not how long", peoples_words = true, in_the_copy = "yes, and the copy is as good as a key"},
+]
+
+[if]
+"a step needs no permission" = "it can’t be given back; the words come after it"
+"its server doesn’t start" = "the driver says “gone”, and Starter tries again"
+"the plug was away for a moment" = "what happened meanwhile isn’t sent again: “can’t tell”, never a guess"
+"the thought ended a moment before the words came" = "they may begin a new one; the plug says which words it belongs to, so nothing comes twice"
+
+[files]
+"src/driver.ts" = "starts its server, says “gone” if it can’t"
+"plugin/index.ts" = "hook and driver in one, inside its server"
+Containerfile = "the recipe for the image: our base, this harness from its maker, our plug on top; carried out where it runs; never a login in it"
+"version.lock" = "the one version that is installed and was checked"
+"names.toml" = "which addresses its model and its login need: a request; the wall decides"
+"card.toml" = "what it can at each of the five moments; only what a check has seen"
+
+[tests]
+unit = ["cant_start_is_told", "steer_too_late", "words_after_free_step"]
+contract = [
+  "own_command",
+  "got_told_once",
+  "too_late_not_lost",
+  "read_when_card_says",
+  "back_not_done",
+  "end_leaves_step",
+  "listen_stays",
+]
+integration = ["version_check", "hook_heard", "no_updates"]

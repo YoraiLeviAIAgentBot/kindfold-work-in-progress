@@ -1,0 +1,4 @@
+is      = "project"
+name    = "The program"
+promise = "takes one bill and some names, and gives everybody their number"
+order   = 4

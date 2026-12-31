@@ -1,0 +1,5 @@
+is     = "view"
+order  = 17
+asks   = "What is only proposed, or a guess?"
+words  = ["proposed", "a guess", "needs to be tested", "nobody has measured", "not measured"]
+silent = ""

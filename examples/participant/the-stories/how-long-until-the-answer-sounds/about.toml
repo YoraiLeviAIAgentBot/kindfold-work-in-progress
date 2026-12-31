@@ -1,0 +1,11 @@
+is = "story"
+name = "how long until the answer sounds"
+order = 9
+status = "planned"
+promise = "Alex asks, Ada answers aloud. In the test talk, 5.1 seconds are our share, 4.1 when only two are there; the rest is Ada's own thinking."
+open = [
+  "proposed: 5.1 seconds as the limit for our share in the test talk; nothing is measured",
+  "hole: how long say() takes through the harness",
+  "hole: how long a harness needs to wake when it was idle; Claude Code once took under 2 seconds, one try on 30 December",
+  "hole: how long the sound travels to the room",
+]

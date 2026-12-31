@@ -1,0 +1,12 @@
+is = "job"
+name = "the work"
+promise = "What somebody opens for one job, step by step, and how they see that the step is done. After ICM."
+order = 4
+
+[why]
+"the result lies with the part, not with the job" = "ICM lets each step write into its own folder. Here the code, the answer or the card belongs to the part. A second place would soon say something else."
+"a job holds no facts" = "It only says what to open. If a job explained a part, there would be two explanations."
+"a path means one page" = "A folder in “reads” means its about.toml and its README.md, not what lies deeper; inside.md is named by itself."
+
+[draw]
+wide = true

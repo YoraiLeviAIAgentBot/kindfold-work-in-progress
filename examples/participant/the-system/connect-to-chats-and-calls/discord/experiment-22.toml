@@ -1,0 +1,8 @@
+is = "experiment"
+name = "experiment 22"
+order = 800
+promise = "Does a full channel really give no answer?"
+takes = "line"
+can_change = "contracts: contracts-between-the-parts/between-adapter-and-room · connect to chats and calls: node/discord/src/voice_room.ts, python/room_adapters/mock/plug.py"
+good_enough = "silence each time"
+if_not = "we use what it says instead of waiting 20 s"

@@ -1,0 +1,7 @@
+is = "idea"
+name = "One idea, many bodies"
+promise = "an idea stands once; each program says which idea it makes real, and is held against it"
+order = 4
+examples = [
+  { given = "one rule, a program in Python and one in JavaScript", get = "both are run against the same examples" },
+]

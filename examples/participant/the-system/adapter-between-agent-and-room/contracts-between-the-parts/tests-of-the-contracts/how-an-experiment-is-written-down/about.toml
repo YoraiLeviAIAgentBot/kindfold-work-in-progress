@@ -1,0 +1,25 @@
+is = "test"
+name = "how an experiment is written down"
+made_with = ["Python"]
+status = "planned"
+promise = "We understand it, can repeat it, and notice when it is too old."
+order = 1
+
+[files]
+"experiment.py" = "run, again, compare, judge, due, freeze"
+"freeze.py" = "nobody bends the border"
+"stamp.py" = "notes what really ran"
+"compare.py" = "two runs side by side"
+"due.py" = "which answers are old"
+"guard.py" = "finds keys, names, voices"
+"INDEX.md" = "all experiments, made by experiment.py: answer, day, what hangs on it"
+"watch.md" = "found, not tried yet: day, link, which experiment"
+
+[folders]
+"experiments/NUMBER-NAME/ in the folder of what it tests" = "question.md, setup/, run.py and judge.py are fixed before the first run; runs/ keeps one folder for each start, never deleted; answer.md is the page"
+
+[why]
+"the tool lies here, an experiment lies with what it tests" = "What changes together lies together; the tool is the same for all."
+
+[tests]
+unit = ["each with a planted mistake"]

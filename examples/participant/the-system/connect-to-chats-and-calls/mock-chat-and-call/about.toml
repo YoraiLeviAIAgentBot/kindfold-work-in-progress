@@ -1,0 +1,15 @@
+is = "part"
+name = "mock chat and call"
+made_with = ["Python"]
+runs_in = ["room-program", "mock-room"]
+status = "planned"
+promise = "people out of a script: they speak, stutter, drop out"
+order = 2
+
+[files]
+"python/room_adapters/mock/plug.py" = "MockRoom: fills the room contract like a real room; one seat for each adapter. Installed: Seat, which passes everything on to the service"
+"python/room_adapters/mock/service.py" = "MockRoomService: one room for all installed agents; it alone plays the script"
+
+[if]
+"it is gone" = "no test of the adapter with people in it can run; no real room notices"
+"the script lets it die" = "that is the test: the adapter has to do what it does when a real room dies"

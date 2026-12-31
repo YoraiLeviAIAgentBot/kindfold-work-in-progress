@@ -1,0 +1,5 @@
+is         = "part"
+name       = "Work out the shares"
+promise    = "one total in, one share for each person out"
+order      = 2
+makes_real = "split-evenly"

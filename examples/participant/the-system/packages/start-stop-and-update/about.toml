@@ -1,0 +1,93 @@
+is = "part"
+name = "start stop and update"
+runs_in = [
+  "start-stop-and-update",
+  "participant-command",
+]
+made_with = ["Python"]
+status = "planned"
+promise = "Starts me again after a crash; after a stop, never by itself."
+order = 1
+stored = [
+  {what = "start-list.toml, room-numbers.toml, package.lock", where = "the folder of this agent", how_long = "until a person changes them", peoples_words = false, in_the_copy = "yes"},
+  {what = "a copy of home/ before each exchange", where = "the folder of this agent", how_long = "7 days", peoples_words = true, in_the_copy = "no"},
+  {what = "keys", where = "the computer’s password store; for one program in memory only", how_long = "as long as the store keeps them", peoples_words = false, in_the_copy = "no: the store has its own copy"},
+]
+
+[values]
+"start again" = "3 times in 5 minutes"
+
+[why]
+"harness and adapter in two containers" = "The adapter stays in the room when only the harness is exchanged."
+"keys lie in the computer’s password store" = "Each is put in as a file for one program, in memory only."
+
+[if]
+"an answer is missing in the start list" = "nothing starts, and it says which"
+"the harness dies" = "the adapter stays in the room; the harness is started again"
+"an exchange breaks off in the middle" = "the lock file says at which step; it goes on or goes back"
+
+[files]
+"start-list.example.toml" = "the five answers: which rooms, who may come in, which languages, may sound leave, what may it do"
+"start_list.py" = "reads the five answers; one missing: no start"
+"new.py" = "proposed: makes the folders of a new agent, writes down its harness and version, copies the example of the start list"
+"starter.py" = "start and stop; holds the lock, so there are never two adapters for one agent"
+"exchange.py" = "a new version comes in, no line lost, and a way back"
+
+[tests]
+unit = [
+  "no_address",
+  "no_product",
+  "start_list",
+  "list_wrong",
+  "names_as_in_the_example",
+  "address_changed",
+]
+integration = [
+  "start_from_nothing",
+  "slow_first_start",
+  "two_starts",
+  "order_changed",
+  "starter_dies",
+  "store_locked",
+  "harness_killed",
+  "harness_dies_often",
+  "both_too_big_at_boot",
+  "too_big_together",
+  "stopped_stays_off",
+  "off_in_a_call",
+  "off_between_turns",
+  "off_order",
+  "nothing_left",
+  "stop_says_goodbye",
+  "stop_wakes_me",
+  "nothing_to_do",
+  "goodbye_is_heard",
+  "more_time",
+  "stop_wont_end",
+  "stop_leaves_rooms",
+  "stop_without_adapter",
+  "stop_killed_between",
+  "stop_adapter_dies",
+  "stop_all_dead",
+  "stop_one_of_two",
+  "list_adds_noa",
+  "room_added_in_call",
+  "removed_while_off",
+  "removed_while_inside",
+  "last_room_gone",
+  "one_account_two_rooms",
+  "room_container_killed",
+  "link_again",
+  "exchange",
+  "exchange_killed",
+  "exchange_while_off",
+  "exchange_adapter",
+  "exchange_silent",
+  "copy_is_whole",
+  "back_again",
+  "back_with_login",
+  "back_keeps_words",
+  "own_container_stays",
+  "other_contract",
+  "slow_schema",
+]

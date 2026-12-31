@@ -1,0 +1,35 @@
+is     = "kind"
+like   = "thing"
+says   = "one thing a program can be asked to do"
+face   = "code"
+drop   = ["promise"]
+
+[fields.takes]
+says = "what it is given"
+show = "code"
+label = "takes"
+
+[fields.gives]
+says = "what comes back"
+show = "code"
+label = "gives"
+
+[fields.made_with]
+says = "the language or technology of this body"
+show = "text"
+label = "made with"
+
+[fields.calls]
+says  = "for kindfold try: the function to call; left out, it has the name of its file"
+show  = "code"
+label = "called by"
+
+[draw]
+as     = "row"
+colour = "#0b6b3a"
+
+# a function needs no file of its own: it is found in the pseudocode of the concept that holds it
+[found]
+in      = ["inside.md", "README.md"]
+of      = ["part", "class"]
+pattern = '^(?:async )?def (?P<name>\w+)\((?P<takes>.*?)\)[^\S\n]*:?(?:[^\S\n]*\n?[^\S\n]*#[^\S\n]*(?P<promise>[^\n]*))?'

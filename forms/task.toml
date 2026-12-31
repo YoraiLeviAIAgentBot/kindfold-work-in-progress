@@ -1,0 +1,19 @@
+is   = "kind"
+like = "thing"
+says = "something one of us still has to do, or has done"
+face = "design"
+must = ["who"]
+
+[fields.who]
+says  = "who does it"
+show  = "text"
+label = "who"
+
+[fields.done]
+says  = "what we saw when it was done; left out as long as it is open"
+show  = "text"
+label = "done, because we saw"
+
+[draw]
+as     = "row"
+colour = "#b3261e"

@@ -1,0 +1,5 @@
+is = "part"
+name = "The website"
+promise = "a first page from the README, and every example behind it"
+talks_to = [{ to = "draw", says = "one page for each example" }]
+order = 16

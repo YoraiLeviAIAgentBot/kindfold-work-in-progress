@@ -1,0 +1,8 @@
+is   = "link"
+says = "the experiments that belong before its end"
+back = "is tried in"
+to   = ["experiment"]
+
+[draw]
+line   = "dashed"
+colour = "#b3261e"

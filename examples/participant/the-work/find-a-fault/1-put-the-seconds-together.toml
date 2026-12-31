@@ -1,0 +1,11 @@
+is = "step"
+name = "put the seconds together: ask what_happened by the number, or by the room and the minutes; the first name that is missing is the place, the longest time is what was late"
+order = 1
+reads = [
+  "how-a-word-travels",
+  {to = "is-c4-enough-one-case-through-all-levels/seconds", says = "only seconds.toml"},
+  "log-without-anyones-words",
+  {to = "log-without-anyones-words", says = "only inside.md"},
+]
+check = "the last stop the word reached is known"
+hands_on = "the name of one part"

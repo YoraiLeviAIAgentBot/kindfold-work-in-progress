@@ -1,0 +1,19 @@
+is = "program"
+name = "room program"
+order = 13
+promise = "Carries words and sound between one account’s chats and calls and the adapter."
+started_by = ["restart-parts-that-died"]
+how_many = "one for each account, with all its rooms"
+runs_where = "container ada-adapter; code from others always in ada-room-ACCOUNT, then started by start-stop-and-update"
+talks_to = [
+  {to = "restart-parts-that-died", says = "I’m alive; back: which rooms are mine", over = "unix socket watch.sock", keeps = "between-adapter-and-its-sound-parts"},
+  {to = "adapter", says = "messages, who came and left; back: enter, leave, write", over = "unix socket control.sock", keeps = "between-adapter-and-room"},
+  {to = "calls-chats-and-people", says = "the chat or call itself", over = "the net, only the addresses on its card", no_contract = "the maker’s own way of talking"},
+]
+
+[if_it_dies]
+noticed_by = "restart-parts-that-died"
+after = "3 seconds without a sign of life, or the connection closes"
+started_again_by = "restart-parts-that-died, on the adapter’s word; given up after 3 times in 10 minutes; in a container of its own: start-stop-and-update"
+lost = "written posts are fetched where the room can; in a call, sound; a phone call may end, and nobody is rung again"
+agent_is_told = "couldn’t hear, from when to when; or: the call broke off"

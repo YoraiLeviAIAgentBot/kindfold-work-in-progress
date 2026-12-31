@@ -1,0 +1,6 @@
+is = "part"
+name = "Check"
+promise = "names every broken promise, with file and field"
+makes_real = "a-form-says-what-must-be-said"
+talks_to = [{ to = "read", says = "one world" }]
+order = 12

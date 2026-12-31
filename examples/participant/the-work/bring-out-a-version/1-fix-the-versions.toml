@@ -1,0 +1,9 @@
+is = "step"
+name = "fix the versions"
+order = 1
+reads = [
+  "claude-code",
+  "release",
+]
+check = "every foreign thing has one number or checksum, never “latest”"
+hands_on = "version.lock"

@@ -1,0 +1,31 @@
+is = "part"
+name = "log without anyone’s words"
+makes_real = ["words-stay-only-as-long-as-needed"]
+made_with = ["Python", "SQLite"]
+runs_in = ["adapter"]
+status = "planned"
+promise = "keeps what happened, never a word that was said; nobody waits for it"
+keeps = [
+  "what-was-said",
+]
+order = 3
+code = "log.py"
+tests = [
+  "no_words",
+  "slow_disk",
+  "too_old",
+  "every_stop_leaves_a_row",
+  "asked_by_time",
+  "unknown_name",
+]
+closes = ["C5"]
+stored = [
+  {what = "what happened: numbers, times, names of parts and rooms", where = "adapter/log.sqlite", how_long = "7 days, a setting", peoples_words = false, in_the_copy = "yes"},
+]
+
+[files]
+"log.py" = "Log: never a word that was said; nobody waits for it"
+"tests/unit/test_log.py" = "this part alone"
+
+[if]
+"it is full or dead" = "everything goes on without it"
